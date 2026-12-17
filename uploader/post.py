@@ -165,6 +165,8 @@ def main():
         due = datetime.datetime.fromisoformat(p["time"].replace("Z", "+00:00"))
         if due > NOW:
             continue
+        if (NOW - due).total_seconds() > 36 * 3600 and not p.get("force"):
+            continue  # too old: don't flood the channel with a backlog (set "force": true to post anyway)
         rf = qf[:-5] + ".result.json"
         file_changed = False
         res = json.load(open(rf)) if os.path.exists(rf) else {}
