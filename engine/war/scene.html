@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;background:#fff;overflow:hidden}svg{display:block}</style></head>
+<body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../lib.js"></script>
+<script>
+const RED="#E0403A", SEA="#9fd3f0", GREY="#8a949c";
+const F='font-family="Arial Black, Arial, sans-serif" font-weight="900"';
+function tag(x,y,txt,sc,bg,fg,fs){fs=fs||44;const w=txt.length*fs*.68+50;
+  return `<g transform="translate(${x} ${y}) scale(${sc})"><rect x="${-w/2}" y="${-fs*.8}" width="${w}" height="${fs*1.3}" rx="${fs*.65}" fill="${bg}" stroke="${INK}" stroke-width="5"/><text text-anchor="middle" y="${fs*.28}" ${F} font-size="${fs}" fill="${fg}">${txt}</text></g>`;}
+function bigText(x,y,txt,sc,fs,color){fs=fs||110;const w=txt.length*fs*.62;
+  return `<g transform="translate(${x} ${y}) scale(${sc})"><text text-anchor="middle" ${F} font-size="${fs}" fill="${color||INK}" stroke="#fff" stroke-width="14" paint-order="stroke">${txt}</text><rect x="${-w/2}" y="${fs*.2}" width="${w}" height="16" rx="8" fill="${Y}"/></g>`;}
+function clock(x,y,r,mins,sc,label){
+  const h=(Math.floor(mins/60)%12+(mins%60)/60)*30, m=(mins%60)*6;
+  let g=`<g transform="translate(${x} ${y}) scale(${sc})"><circle r="${r}" fill="#fff" stroke="${INK}" stroke-width="${r*.08}"/>`;
+  for(let i=0;i<12;i++){const a=rad(i*30);g+=`<line x1="${Math.sin(a)*r*.78}" y1="${-Math.cos(a)*r*.78}" x2="${Math.sin(a)*r*.9}" y2="${-Math.cos(a)*r*.9}" stroke="${INK}" stroke-width="${i%3?4:8}" stroke-linecap="round"/>`;}
+  g+=`<line x1="0" y1="0" x2="${Math.sin(rad(h))*r*.5}" y2="${-Math.cos(rad(h))*r*.5}" stroke="${INK}" stroke-width="${r*.09}" stroke-linecap="round"/>`;
+  g+=`<line x1="0" y1="0" x2="${Math.sin(rad(m))*r*.75}" y2="${-Math.cos(rad(m))*r*.75}" stroke="${Y}" stroke-width="${r*.06}" stroke-linecap="round"/><circle r="${r*.07}" fill="${INK}"/>`;
+  if(label){const hh=Math.floor(mins/60), mm=String(Math.floor(mins%60)).padStart(2,"0"); g+=`<g transform="translate(0 ${r+70})"><rect x="-110" y="-48" width="220" height="70" rx="35" fill="${INK}"/><text text-anchor="middle" y="6" ${F} font-size="46" fill="${Y}">${hh}:${mm}</text></g>`;}
+  return g+`</g>`;
+}
+function stopwatch(x,y,sc,k){
+  let g=`<g transform="translate(${x} ${y}) scale(${sc})"><rect x="-28" y="-235" width="56" height="45" rx="10" fill="${INK}"/><rect x="-55" y="-255" width="110" height="30" rx="12" fill="${Y}" stroke="${INK}" stroke-width="6"/>`;
+  g+=`<circle r="200" fill="#fff" stroke="${INK}" stroke-width="16"/>`;
+  const a=k*360*38/60;
+  g+=`<path d="M0 0 L0 -170 A170 170 0 ${a>180?1:0} 1 ${Math.sin(rad(a))*170} ${-Math.cos(rad(a))*170} Z" fill="${Y}" opacity=".85"/>`;
+  g+=`<line x1="0" y1="0" x2="${Math.sin(rad(a))*175}" y2="${-Math.cos(rad(a))*175}" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><circle r="16" fill="${INK}"/>`;
+  g+=`<text y="110" text-anchor="middle" ${F} font-size="64" fill="${INK}" stroke="#fff" stroke-width="10" paint-order="stroke">${Math.round(38*k)} MIN</text>`;
+  return g+`</g>`;
+}
+function palace(x,y,sc,whiteFlag,shake){
+  let g=`<g transform="translate(${x+shake} ${y}) scale(${sc})" opacity=".95">`;
+  g+=`<rect x="-200" y="-380" width="400" height="380" fill="#f7f1e3" stroke="${GREY}" stroke-width="8"/>`;
+  g+=`<path d="M-90 -380 A90 90 0 0 1 90 -380Z" fill="#f7f1e3" stroke="${GREY}" stroke-width="8"/>`;
+  for(const cx of [-130,-45,45,130]) g+=`<path d="M${cx-22} -80 v-90 a22 22 0 0 1 44 0 v90z" fill="#e6dcc6" stroke="${GREY}" stroke-width="6"/>`;
+  for(const cx of [-130,-45,45,130]) g+=`<path d="M${cx-22} -220 v-70 a22 22 0 0 1 44 0 v70z" fill="#e6dcc6" stroke="${GREY}" stroke-width="6"/>`;
+  g+=`<line x1="0" y1="-470" x2="0" y2="-600" stroke="${GREY}" stroke-width="8"/>`;
+  g+=`<path d="M0 -600 L110 -575 L0 -540Z" fill="${whiteFlag?"#fff":RED}" stroke="${INK}" stroke-width="5"/>`;
+  return g+`</g>`;
+}
+function crown(x,y,sc){return `<g transform="translate(${x} ${y}) scale(${sc})"><path d="M-80 0 L-90 -80 L-45 -40 L0 -100 L45 -40 L90 -80 L80 0Z" fill="${Y}" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/><circle cx="0" cy="-30" r="12" fill="${RED}" stroke="${INK}" stroke-width="4"/></g>`;}
+function ship(x,y,sc,t,fire){
+  let g=`<g transform="translate(${x} ${y+Math.sin(t*3+x)*6}) scale(${sc})">`;
+  g+=`<rect x="-40" y="-120" width="34" height="70" fill="${INK}"/><rect x="10" y="-100" width="34" height="50" fill="${INK}"/>`;
+  g+=`<rect x="-100" y="-60" width="170" height="50" fill="#d9dee2" stroke="${INK}" stroke-width="7"/>`;
+  g+=`<line x1="70" y1="-35" x2="150" y2="-55" stroke="${INK}" stroke-width="14" stroke-linecap="round"/>`;
+  g+=`<path d="M-170 -12 L170 -12 L130 50 L-140 50Z" fill="${GREY}" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/>`;
+  if(fire>0) g+=`<circle cx="175" cy="-60" r="${40*fire}" fill="#fff" stroke="${INK}" stroke-width="5" opacity="${fire}"/><circle cx="160" cy="-75" r="${28*fire}" fill="#fff" stroke="${INK}" stroke-width="5" opacity="${fire}"/>`;
+  return g+`</g>`;
+}
+function boom(x,y,sc,rot){
+  let pts="";for(let i=0;i<16;i++){const r=i%2?70:140, a=rad(i*22.5);pts+=`${Math.cos(a)*r},${Math.sin(a)*r} `;}
+  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${sc})"><polygon points="${pts}" fill="${Y}" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/><text y="20" text-anchor="middle" ${F} font-size="58" fill="${RED}" stroke="${INK}" stroke-width="3">BOOM!</text></g>`;
+}
+function island(x,y,sc){
+  return `<g transform="translate(${x} ${y}) scale(${sc})"><ellipse cx="0" cy="40" rx="330" ry="70" fill="${SEA}" opacity=".6"/><path d="M-210 40 C-200 -30 -90 -60 0 -50 C110 -60 210 -20 220 40 Z" fill="#f3d27a" stroke="${INK}" stroke-width="8"/>
+  <path d="M60 -50 q-10 -80 10 -150" stroke="#7a5a2c" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M70 -200 q-70 -30 -120 20 M70 -200 q60 -40 120 10 M70 -200 q-20 -60 -80 -60 M70 -200 q40 -60 100 -50" stroke="#3c9a4c" stroke-width="22" fill="none" stroke-linecap="round"/></g>`;
+}
+function bar(x,y,w,label,col,sc){
+  return `<g transform="translate(${x} ${y})"><text y="-22" ${F} font-size="48" fill="${INK}">${label}</text><rect x="0" y="0" width="${w*sc}" height="80" rx="20" fill="${col}" stroke="${INK}" stroke-width="7"/></g>`;
+}
+
+window.render=function(t){
+  let g=`<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".62" stop-color="#f4f4f4"/><stop offset="1" stop-color="#dcdcdc"/></linearGradient></defs>`;
+  g+=`<rect width="1080" height="1920" fill="url(#bg)"/><line x1="0" y1="1500" x2="1080" y2="1500" stroke="#cfcfcf" stroke-width="4"/>`;
+
+  // ---- scene 0: stopwatch
+  const sw=pop(prog(t,.3,.7))*(1-ease(prog(t,S(1)-.2,S(1)+.2)));
+  if(sw>.01) g+=stopwatch(540,560,sw,ease(prog(t,.6,3.2)));
+
+  // ---- palace + sultan (S1..S4)
+  const pal=pop(prog(t,S(1)+.1,S(1)+.5))*(1-ease(prog(t,S(5)-.1,S(5)+.3)));
+  const bombing=t>S(3)+3.0&&t<S(4)+.6;
+  const shake=bombing?Math.sin(t*60)*6:0;
+  if(pal>.01) g+=palace(920,1500,1.1*pal,t>S(4)+.9,shake);
+
+  // ---- island + 1896
+  const isl=pop(prog(t,S(1)+.4,S(1)+.8))*(1-ease(prog(t,S(2)-.2,S(2)+.1)));
+  if(isl>.01){ g+=island(500,560,isl)+tag(500,330,"ZANZIBAR · 1896",isl,"#fff",INK,48); }
+  const na=pop(prog(t,S(1)+3.6,S(1)+3.9))*(1-ease(prog(t,S(2)-.2,S(2)+.1)));
+  if(na>.01) g+=`<g transform="translate(500 560) rotate(-12) scale(${na})"><rect x="-260" y="-55" width="520" height="100" rx="12" fill="none" stroke="${RED}" stroke-width="10"/><text y="22" text-anchor="middle" ${F} font-size="58" fill="${RED}">NOT APPROVED</text></g>`;
+
+  // ---- deadline: scroll + clock
+  const sc=pop(prog(t,S(2)+.2,S(2)+.5))*(1-ease(prog(t,S(3)-.25,S(3)+.05)));
+  if(sc>.01) g+=`<g transform="translate(470 620) scale(${sc}) rotate(-4)"><rect x="-230" y="-110" width="460" height="220" rx="16" fill="#fdf6e0" stroke="${INK}" stroke-width="8"/><circle cx="-230" cy="-110" r="22" fill="#e8dcb4" stroke="${INK}" stroke-width="6"/><circle cx="230" cy="110" r="22" fill="#e8dcb4" stroke="${INK}" stroke-width="6"/><text y="-20" text-anchor="middle" ${F} font-size="54" fill="${INK}">LEAVE BY</text><text y="62" text-anchor="middle" ${F} font-size="72" fill="${RED}">9:00 AM</text></g>`;
+  const cl=pop(prog(t,S(2)+.6,S(2)+.9))*(1-ease(prog(t,S(5)-.1,S(5)+.2)));
+  if(cl>.01){
+    let mins=8*60+55+5*ease(prog(t,S(2)+1.5,S(2)+3.2));
+    mins+=2*ease(prog(t,S(3)+1.0,S(3)+1.5));
+    mins+=38*ease(prog(t,S(4)+.2,S(4)+1.6));
+    g+=clock(920,330,95,mins,cl,true);
+  }
+
+  // ---- ships + booms
+  const sh=ease(prog(t,S(3)+1.6,S(3)+2.6))*(1-ease(prog(t,S(5)-.1,S(5)+.3)));
+  if(sh>.01){
+    g+=`<rect x="0" y="${470}" width="${700}" height="120" fill="${SEA}" opacity="${.7*sh}"/>`;
+    for(const [i,sx] of [[0,170],[1,470]]){
+      const f=bombing?Math.max(0,Math.sin((t-S(3)-3.0)*7+i*1.7)):0;
+      g+=ship(lerp(-300,sx,sh),515,.85,t,f>.6?f:0);
+    }
+  }
+  if(bombing){
+    for(let i=0;i<3;i++){const k=((t-S(3)-3.0)*1.6+i*.33)%1; g+=boom(880+((i*71)%3)*55, 1090+i*110, .5+.45*Math.sin(k*Math.PI), i*15-10);}
+  }
+  // white flag + 38 MIN stamp
+  const st=pop(prog(t,S(4)+1.7,S(4)+2.0))*(1-ease(prog(t,S(5)-.1,S(5)+.2)));
+  if(st>.01) g+=bigText(420,400,"38 MINUTES!",st,80);
+
+  // ---- lunch comparison
+  const lc=ease(prog(t,S(5)+.2,S(5)+.6))*(1-ease(prog(t,S(6)-.1,S(6)+.2)));
+  if(lc>.01){ g+=bar(140,430,800,"LUNCH BREAK · 60 MIN",Y,ease(prog(t,S(5)+.3,S(5)+1.0))*lc)+bar(140,640,800*38/60,"SHORTEST WAR · 38 MIN",RED,ease(prog(t,S(5)+.6,S(5)+1.3))*lc); }
+  const fl=pop(prog(t,S(6)+.1,S(6)+.4));
+  if(fl>.01) g+=tag(540,520,"FOLLOW FOR MORE",fl,Y,INK,58);
+
+  // ---- sultan
+  if(pal>.01){
+    let sf={lookX:-.6,lookY:0,lid:.35,brow:.3,mouth:"smile",eyeScale:1}, sa={l:[30,10],r:[30,10]}, sx=740;
+    if(t>S(1)+3.5) {sf.lookX=-.8; sf.brow=.6;}
+    if(t>S(3)-.1&&t<S(3)+3.0){ sa={l:[25,-95],r:[25,-95]}; sf={lookX:-.9,lookY:0,lid:.4,brow:-.5,mouth:"tired",eyeScale:1}; }
+    if(t>=S(3)+3.0){ sf={lookX:-.8,lookY:-.3,lid:0,brow:1,mouth:"shock",eyeScale:1.3}; sa={l:[140,160],r:[140,160]}; }
+    const run=ease(prog(t,S(4)+.2,S(4)+1.4)); sx+=run*500;
+    if(run>0){ sf.lookX=.9; }
+    const bob=Math.sin(t*3.2)*4;
+    g+=`<g transform="translate(0 ${bob})">`+stick({x:sx,ground:1500,scale:.72*pal,arms:sa,face:sf,tilt:run>0?8:0})+crown(sx,1500-(865+140)*.72*pal+18,.75*pal)+`</g>`;
+    if(t>S(3)-.1&&t<S(3)+1.6){ const k=pop(prog(t,S(3),S(3)+.25)); g+=`<g transform="translate(${sx-190} 690) scale(${k})"><path d="M-110 -60 h220 a20 20 0 0 1 20 20 v70 a20 20 0 0 1 -20 20 h-120 l-30 40 l-5 -40 h-65 a20 20 0 0 1 -20 -20 v-70 a20 20 0 0 1 20 -20z" fill="#fff" stroke="${INK}" stroke-width="7"/><text y="10" text-anchor="middle" ${F} font-size="60" fill="${INK}">NOPE.</text></g>`; }
+  }
+
+  // ---- narrator
+  const nIn=pop(prog(t,0,.45));
+  let arms={l:[12,6],r:[12,6]}, fc={lookX:.6,lookY:-.2,lid:0,brow:0,mouth:"smile",eyeScale:1}, tilt=0;
+  if(t<S(1)){ const k=ease(prog(t,1.0,1.3)); fc.mouth=k>.4?"o":"smile"; fc.eyeScale=1+.25*k; fc.brow=k; fc.lookX=.4; fc.lookY=-.6; }
+  if(t>S(1)&&t<S(3)){ const k=ease(prog(t,S(1)+.4,S(1)+.8)); arms.r=[lerp(12,100,k),lerp(6,95,k)]; fc.lookX=.9; }
+  if(t>S(3)+2.8&&t<S(4)+.8){ arms={l:[120,150],r:[120,150]}; fc={lookX:.6,lookY:0,lid:0,brow:1,mouth:"shock",eyeScale:1.3}; }
+  if(t>S(4)+.8&&t<S(5)){ fc={lookX:.8,lookY:0,lid:0,brow:.8,mouth:"o",eyeScale:1.15}; }
+  if(t>S(5)&&t<S(6)){ fc={lookX:0,lookY:0,lid:0,brow:.6,mouth:"shock",eyeScale:1}; tilt=Math.sin(t*14)*4; arms={l:[30,40],r:[30,40]}; }
+  if(t>S(6)){ const w=ease(prog(t,S(6),S(6)+.3)); arms.l=[lerp(12,95,w),lerp(6,150+Math.sin(t*12)*22,w)]; fc={lookX:0,lookY:0,lid:0,brow:.5,mouth:"smile",eyeScale:1.05}; }
+  for(const b of [2.7,8.2,13.4,23.2,26.0]) if(t>b&&t<b+.14) fc.lid=Math.max(fc.lid,1-Math.abs((t-b-.07)/.07));
+  const bob=Math.sin(t*3.2)*4;
+  g+=`<g transform="translate(0 ${bob}) translate(230 1500) scale(${nIn*.8}) translate(-230 -1500)">`+stick({x:230,ground:1500,scale:1,arms,face:fc,tilt})+`</g>`;
+
+  g+=`<g opacity=".9"><rect x="370" y="110" width="340" height="70" rx="35" fill="${INK}"/><text x="540" y="158" text-anchor="middle" ${F} font-size="36" fill="${Y}">STICK FACTS</text></g>`;
+  g+=captions(t);
+  document.getElementById("s").innerHTML=g;
+};
+render(0);
+</script>
+</body></html>
