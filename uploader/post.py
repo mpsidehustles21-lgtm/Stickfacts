@@ -132,26 +132,43 @@ def tiktok_token():
     return r["access_token"]
 
 
+def _tiktok_put(upload_url, video_path):
+    size = os.path.getsize(video_path)
+    with open(video_path, "rb") as f:
+        http("PUT", upload_url, f.read(), {"Content-Type": "video/mp4",
+                                            "Content-Range": f"bytes 0-{size - 1}/{size}"})
+
+
 def post_tiktok(p, video_path):
+    """Direct post when TikTok allows it; otherwise send to the owner's TikTok inbox as a draft
+    (unaudited apps can only direct-post to private accounts)."""
     tok = tiktok_token()
     if not tok:
         return None
     h = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8"}
-    info = http("POST", "https://open.tiktokapis.com/v2/post/publish/creator_info/query/", {}, h)
-    allowed = info.get("data", {}).get("privacy_level_options", [])
-    want = os.environ.get("TT_PRIVACY", "PUBLIC_TO_EVERYONE")
-    privacy = want if want in allowed else ("SELF_ONLY" if "SELF_ONLY" in allowed else (allowed or ["SELF_ONLY"])[0])
     size = os.path.getsize(video_path)
-    init = http("POST", "https://open.tiktokapis.com/v2/post/publish/video/init/", {
-        "post_info": {"title": p["caption"][:2200], "privacy_level": privacy, "is_aigc": True,
-                      "disable_comment": False, "disable_duet": False, "disable_stitch": False},
-        "source_info": {"source": "FILE_UPLOAD", "video_size": size, "chunk_size": size, "total_chunk_count": 1},
-    }, h)
-    d = init["data"]
-    with open(video_path, "rb") as f:
-        http("PUT", d["upload_url"], f.read(), {"Content-Type": "video/mp4",
-                                                 "Content-Range": f"bytes 0-{size - 1}/{size}"})
-    return {"publish_id": d["publish_id"], "privacy": privacy}
+    src = {"source": "FILE_UPLOAD", "video_size": size, "chunk_size": size, "total_chunk_count": 1}
+    mode = os.environ.get("TT_MODE", "auto")  # auto | direct | inbox
+    if mode in ("auto", "direct"):
+        try:
+            info = http("POST", "https://open.tiktokapis.com/v2/post/publish/creator_info/query/", {}, h)
+            allowed = info.get("data", {}).get("privacy_level_options", [])
+            want = os.environ.get("TT_PRIVACY") or "PUBLIC_TO_EVERYONE"
+            privacy = want if want in allowed else (allowed or ["SELF_ONLY"])[0]
+            init = http("POST", "https://open.tiktokapis.com/v2/post/publish/video/init/", {
+                "post_info": {"title": p["caption"][:2200], "privacy_level": privacy, "is_aigc": True,
+                              "disable_comment": False, "disable_duet": False, "disable_stitch": False},
+                "source_info": src}, h)
+            _tiktok_put(init["data"]["upload_url"], video_path)
+            return {"mode": "direct", "publish_id": init["data"]["publish_id"], "privacy": privacy}
+        except RuntimeError as e:
+            if mode == "direct" or "unaudited" not in str(e):
+                raise
+            log("TikTok direct post not allowed yet (app not audited); sending to inbox as a draft")
+    init = http("POST", "https://open.tiktokapis.com/v2/post/publish/inbox/video/init/", {"source_info": src}, h)
+    _tiktok_put(init["data"]["upload_url"], video_path)
+    return {"mode": "inbox_draft", "publish_id": init["data"]["publish_id"],
+            "note": "Open TikTok inbox notification to finish posting; paste the caption from posts/*.json"}
 
 
 POSTERS = {"youtube": "file", "instagram": "url", "tiktok": "file"}
