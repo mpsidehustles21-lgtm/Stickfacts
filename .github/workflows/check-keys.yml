@@ -13,11 +13,13 @@ jobs:
       TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
       TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
       TT_REFRESH_TOKEN: ${{ secrets.TT_REFRESH_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - name: Report keys
         run: |
-          for n in YT_CLIENT_ID YT_CLIENT_SECRET YT_REFRESH_TOKEN TT_CLIENT_KEY TT_CLIENT_SECRET TT_REFRESH_TOKEN; do
+          for n in YT_CLIENT_ID YT_CLIENT_SECRET YT_REFRESH_TOKEN TT_CLIENT_KEY TT_CLIENT_SECRET TT_REFRESH_TOKEN IG_USER_ID IG_ACCESS_TOKEN; do
             v="${!n}"; if [ -n "$v" ]; then echo "KEYCHECK $n: set (${#v} chars, starts ${v:0:3})"; else echo "KEYCHECK $n: MISSING"; fi
           done
           if [ -n "$YT_CLIENT_ID" ] && [ -n "$YT_CLIENT_SECRET" ] && [ -n "$YT_REFRESH_TOKEN" ]; then
@@ -29,3 +31,10 @@ jobs:
       - name: TikTok upload status
         if: always()
         run: python3 uploader/tt_status.py
+      - name: Instagram account
+        if: always()
+        run: |
+          if [ -n "$IG_ACCESS_TOKEN" ]; then
+            curl -s "https://graph.instagram.com/v21.0/me?fields=user_id,username,account_type&access_token=$IG_ACCESS_TOKEN" \
+              | python3 -c "import json,sys,os;d=json.load(sys.stdin);print('IGCHECK',{k:d.get(k) for k in ('username','account_type','user_id')},'error:',d.get('error',{}).get('message'),'| matches IG_USER_ID:',str(d.get('user_id'))==os.environ.get('IG_USER_ID'))"
+          fi
