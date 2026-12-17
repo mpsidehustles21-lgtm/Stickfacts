@@ -129,6 +129,8 @@ def tiktok_token():
         return None
     r = http("POST", "https://open.tiktokapis.com/v2/oauth/token/", {
         "client_key": k[0], "client_secret": k[1], "grant_type": "refresh_token", "refresh_token": k[2]})
+    if "access_token" not in r:
+        raise RuntimeError(f"TikTok refresh failed: {r.get('error')} {r.get('error_description')}")
     return r["access_token"]
 
 
