@@ -1,0 +1,122 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0}svg{display:block}</style></head><body>
+<svg id="s" width="2560" height="1440" viewBox="0 0 2560 1440" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../lib.js"></script>
+<script>
+const OC="#F4A38A", OCD="#D9775C", RED="#E0403A", BLUE="#2F7DE1";
+const HEART="M0 35 C-70 -5 -45 -65 0 -30 C45 -65 70 -5 0 35Z";
+const DROP="M0 -90 C30 -40 65 -5 65 30 A65 65 0 0 1 -65 30 C-65 -5 -30 -40 0 -90Z";
+
+function heart(x,y,sc,beat,stopped){
+  const b=stopped?1:1+0.1*Math.max(0,Math.sin(beat));
+  return `<g transform="translate(${x} ${y}) scale(${sc*b})"><path d="${HEART}" fill="${stopped?"#b9b9b9":RED}" stroke="${INK}" stroke-width="7"/>`+
+   (stopped?"":`<path d="M-30 -15 q8 -14 20 -10" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"/>`)+`</g>`;
+}
+function tag(x,y,txt,sc,bg,fg,fs){
+  fs=fs||44; const w=txt.length*fs*.68+50;
+  return `<g transform="translate(${x} ${y}) scale(${sc})"><rect x="${-w/2}" y="${-fs*.8}" width="${w}" height="${fs*1.3}" rx="${fs*.65}" fill="${bg}" stroke="${INK}" stroke-width="5"/><text text-anchor="middle" y="${fs*.28}" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="${fs}" fill="${fg}">${txt}</text></g>`;
+}
+function bigText(x,y,txt,sc,fs,color){
+  fs=fs||110; const w=txt.length*fs*.62;
+  return `<g transform="translate(${x} ${y}) scale(${sc})"><text text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="${fs}" fill="${color||INK}" stroke="#fff" stroke-width="14" paint-order="stroke">${txt}</text><rect x="${-w/2}" y="${fs*.2}" width="${w}" height="16" rx="8" fill="${Y}"/></g>`;
+}
+function drop(x,y,sc,col,top,bottom){
+  return `<g transform="translate(${x} ${y}) scale(${sc})"><path d="${DROP}" fill="${col}" stroke="${INK}" stroke-width="8"/><path d="M-30 10 q0 -25 18 -40" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" opacity=".7"/>`+
+  `<text y="60" text-anchor="middle" font-family="Arial Black, Arial" font-weight="900" font-size="44" fill="#fff">${top}</text>`+
+  `<text y="175" text-anchor="middle" font-family="Arial Black, Arial" font-weight="900" font-size="52" fill="${INK}" stroke="#fff" stroke-width="10" paint-order="stroke">${bottom}</text></g>`;
+}
+
+function octo(o,t){
+  // o: x, y(ground), sc, swim(0..1), lift, xray(0..1), hearts[3] visibility, stopped, mood: happy|shock|tired, wave
+  let g=`<g transform="translate(${o.x} ${o.y-o.lift}) scale(${o.sc})"><g transform="translate(0 -336)">`;
+  if(o.lift<5) g+=`<ellipse cx="0" cy="340" rx="190" ry="24" fill="#000" opacity=".10"/>`;
+  else g+=`<ellipse cx="0" cy="${340+o.lift/o.sc}" rx="${190-o.lift*.15}" ry="20" fill="#000" opacity="${.1*(1-o.lift/600)}"/>`;
+  const n=8, sw=o.swim;
+  const paths=[];
+  for(let i=0;i<n;i++){
+    const u=(i/(n-1))*2-1; let pts=[];
+    for(let k=0;k<=6;k++){
+      const kk=k/6;
+      let x=u*(70+kk*lerp(140,30,sw)) + Math.sin(t*4+k*.9+i*1.3)*lerp(16,10,sw)*kk;
+      let y=110+k*lerp(37,48,sw);
+      if(o.wave&&i===n-1){ const w=o.wave; x+=w*(kk*kk*90); y-=w*kk*kk*(160+Math.sin(t*10)*25); }
+      if(sw<.5&&k===6) x+=u*25*(1-sw*2);
+      pts.push([x,y]);
+    }
+    let d=`M${pts[0][0]} ${pts[0][1]}`;
+    for(let k=1;k<pts.length-1;k++){const mx=(pts[k][0]+pts[k+1][0])/2, my=(pts[k][1]+pts[k+1][1])/2; d+=` Q${pts[k][0]} ${pts[k][1]} ${mx} ${my}`;}
+    paths.push(d);
+  }
+  for(const d of paths) g+=`<path d="${d}" stroke="${INK}" stroke-width="40" fill="none" stroke-linecap="round"/>`;
+  for(const d of paths) g+=`<path d="${d}" stroke="${OC}" stroke-width="27" fill="none" stroke-linecap="round"/>`;
+  // mantle
+  g+=`<path d="M-150 60 C-175 -120 -95 -230 0 -230 C95 -230 175 -120 150 60 C130 130 -130 130 -150 60Z" fill="${OC}" stroke="${INK}" stroke-width="9"/>`;
+  g+=`<ellipse cx="-70" cy="-150" rx="30" ry="18" fill="#fff" opacity=".45" transform="rotate(-30 -70 -150)"/>`;
+  g+=`<circle cx="-100" cy="-60" r="14" fill="${OCD}" opacity=".6"/><circle cx="95" cy="-100" r="10" fill="${OCD}" opacity=".6"/><circle cx="60" cy="-170" r="8" fill="${OCD}" opacity=".6"/>`;
+  // xray window
+  if(o.xray>0){
+    g+=`<ellipse cx="0" cy="-95" rx="125" ry="105" fill="#fff" opacity="${.75*o.xray}" stroke="${INK}" stroke-width="5" stroke-dasharray="14 12" stroke-opacity="${o.xray}"/>`;
+    const H=o.hearts;
+    if(H[0]>0) g+=heart(-68,-75,.62*H[0],t*9,false);
+    if(H[1]>0) g+=heart(68,-75,.62*H[1],t*9+1,false);
+    if(H[2]>0) g+=heart(0,-125,.95*H[2],t*7,o.stopped);
+  }
+  // face
+  const ex=52, ey=40;
+  const sc=o.mood==="shock"?1.2:1;
+  for(const s of [-1,1]){
+    g+=`<ellipse cx="${s*ex}" cy="${ey}" rx="${30*sc}" ry="${36*sc}" fill="#fff" stroke="${INK}" stroke-width="6"/>`;
+    g+=`<circle cx="${s*ex+(o.look||0)*9}" cy="${ey+5}" r="${15*sc}" fill="${INK}"/><circle cx="${s*ex+(o.look||0)*9+5}" cy="${ey-1}" r="5" fill="#fff"/>`;
+    if(o.mood==="tired"){ g+=`<rect x="${s*ex-34}" y="${ey-40}" width="68" height="38" fill="${OC}"/><line x1="${s*ex-30}" y1="${ey-2}" x2="${s*ex+30}" y2="${ey-2}" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`; }
+  }
+  if(o.mood==="happy") g+=`<path d="M-22 92 Q0 112 22 92" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  if(o.mood==="shock") g+=`<ellipse cx="0" cy="100" rx="13" ry="17" fill="${INK}"/>`;
+  if(o.mood==="tired") g+=`<path d="M-20 104 Q0 92 20 104" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M150 -150 q10 20 0 30 q-10 -10 0 -30Z" fill="#7cc4ff" stroke="${INK}" stroke-width="4"/>`;
+  return g+`</g></g>`;
+}
+
+
+const SAFE=location.search.includes("safe");
+let g=`<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e2e2e2"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="${Y}" stop-opacity=".6"/><stop offset="1" stop-color="${Y}" stop-opacity="0"/></radialGradient></defs>`;
+g+=`<rect width="2560" height="1440" fill="url(#bg)"/>`;
+// faint doodle dots
+for(let i=0;i<70;i++){const x=(i*397)%2560, y=(i*233)%1440; g+=`<circle cx="${x}" cy="${y}" r="${4+(i%3)*2}" fill="${i%4?"#d8d8d8":Y}" opacity=".7"/>`;}
+// center band
+g+=`<rect x="0" y="560" width="2560" height="320" fill="#fff" opacity=".55"/>`;
+// logo mark (head + bulb), scaled into safe area left part
+g+=`<g transform="translate(350 470) scale(.66)">`;
+{// glow + rays behind bulb
+g+=`<circle cx="690" cy="250" r="170" fill="url(#glow)"/>`;
+for(let i=0;i<7;i++){const a=(-160+i*30)*Math.PI/180; g+=`<line x1="${690+Math.cos(a)*105}" y1="${250+Math.sin(a)*105}" x2="${690+Math.cos(a)*150}" y2="${250+Math.sin(a)*150}" stroke="${Y}" stroke-width="16" stroke-linecap="round"/>`;}
+// bulb
+g+=`<g transform="translate(690 250)"><path d="M-62 10 C-62 -70 62 -70 62 10 C62 45 32 60 28 90 L-28 90 C-32 60 -62 45 -62 10Z" fill="${Y}" stroke="${INK}" stroke-width="10" stroke-linejoin="round"/>
+<path d="M-18 88 L-18 40 Q0 20 18 40 L18 88" stroke="${INK}" stroke-width="7" fill="none"/>
+<rect x="-32" y="92" width="64" height="20" rx="6" fill="#fff" stroke="${INK}" stroke-width="8"/><rect x="-28" y="114" width="56" height="18" rx="6" fill="#fff" stroke="${INK}" stroke-width="8"/>
+<path d="M-36 -20 q6 -26 30 -32" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".8"/></g>`;
+// head
+g+=`<g transform="translate(420 395)">
+<line x1="0" y1="150" x2="0" y2="215" stroke="${INK}" stroke-width="22" stroke-linecap="round"/>
+<path d="M95 135 Q190 90 222 -5" stroke="${INK}" stroke-width="20" fill="none" stroke-linecap="round"/><circle cx="222" cy="-5" r="20" fill="${INK}"/>
+<circle r="165" fill="#fff" stroke="${INK}" stroke-width="13"/>`;
+for(const s of [-1,1]){const cx=s*48,cy=-15;
+ g+=`<ellipse cx="${cx}" cy="${cy}" rx="36" ry="44" fill="#fff" stroke="${INK}" stroke-width="8"/><circle cx="${cx+12}" cy="${cy-6}" r="19" fill="${INK}"/><circle cx="${cx+18}" cy="${cy-12}" r="6" fill="#fff"/>
+ <path d="M${cx-26} ${cy-68+(s>0?-10:0)} Q${cx} ${cy-84+(s>0?-10:0)} ${cx+26} ${cy-70+(s>0?-12:0)}" stroke="${INK}" stroke-width="10" fill="none" stroke-linecap="round"/>`;}
+g+=`<path d="M-50 62 Q5 118 58 58" stroke="${INK}" stroke-width="10" fill="${INK}" stroke-linejoin="round"/><path d="M-30 78 Q5 104 38 76" fill="#d9534f"/></g>`;
+}
+g+=`</g>`;
+// wordmark
+g+=`<text x="1490" y="745" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="136" fill="${INK}" stroke="#fff" stroke-width="22" paint-order="stroke" stroke-linejoin="round" letter-spacing="4">STICK FACTS</text>`;
+g+=`<rect x="1030" y="790" width="920" height="84" rx="42" fill="${Y}" stroke="${INK}" stroke-width="7"/>`;
+g+=`<text x="1490" y="846" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="42" fill="${INK}" letter-spacing="3">MIND-BLOWING FACTS IN 60 SECONDS</text>`;
+// left side: stick figure shocked with brain
+const face1={lookX:.6,lookY:-.4,lid:0,brow:1,mouth:"shock",eyeScale:1.25};
+g+=`<g transform="translate(-40 0)">`+stick({x:240,ground:1330,scale:.95,arms:{l:[120,150],r:[120,150]},face:face1,tilt:-6})+`</g>`;
+g+=brain(250,290,.8,1,false);
+// right side: octopus + stick figure pointing
+g+=octo({x:2330,y:1330,sc:.95,swim:0,lift:0,xray:0,hearts:[0,0,0],stopped:false,mood:"happy",wave:.8,look:-.6},1.2);
+g+=heart(2140,330,.9,0)+heart(2330,260,1.1,0)+heart(2500,340,.9,0);
+// ground line
+g+=`<line x1="0" y1="1330" x2="2560" y2="1330" stroke="#cfcfcf" stroke-width="5"/>`;
+if(SAFE){g+=`<rect x="507" y="508" width="1546" height="423" fill="none" stroke="red" stroke-width="6" stroke-dasharray="20 14"/>`;}
+document.getElementById("s").innerHTML=g;
+</script></body></html>
