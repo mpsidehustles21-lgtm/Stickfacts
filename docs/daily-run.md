@@ -8,7 +8,7 @@ The channel owner asked for this: **make 2 new videos every day, any kind of fac
 - Rendering: Playwright + Chromium are pre-installed; `ffmpeg` too.
 
 ## 2. Pick 2 facts
-- Read `docs/made.md` (never repeat a topic) and `docs/ideas.md` (backlog; you may add new ideas).
+- Read `docs/made.md` (never repeat a topic) and `docs/ideas.md` (backlog; you may add new ideas). If its **Next up** section lists ideas for today, make exactly those and remove them from the list.
 - Mix categories across days: animals, space, human body, history, food, geography, science, technology, weird laws, record-breakers, everyday objects.
 - Only facts that are true and well-sourced. Check each one (web search if available). Prefer surprising, visual, "wait, what?" facts; avoid gore, tragedy played for laughs, politics, and medical advice.
 - Look at `posts/stats.json` (YouTube views per video) once it exists: make more of the kinds of topics that get the most views.

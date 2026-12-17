@@ -1,9 +1,14 @@
 # Idea backlog (verified-sounding; re-check before making)
 
+## Next up (make these first, in this order; remove a line once made)
+- 2026-12-18 morning: Cleopatra lived closer in time to the Moon landing (1969) than to the building of the Great Pyramid (~2560 BC; Cleopatra ~30 BC). Timeline visual, ending "History is way longer than you think."
+- 2026-12-18 night: Wombats poop cubes (gut walls shape them; they stack ~80-100 a night to mark territory). Confused stick figure + magnifier.
+
+## Backlog
+
 - More trees on Earth (~3 trillion) than stars in the Milky Way (100-400 billion)
 - Lightning is about 5x hotter than the Sun's surface
 - The Eiffel Tower grows up to ~15 cm in summer (thermal expansion)
-- Sea otters hold hands while sleeping so they don't drift apart
 - Butterflies taste with their feet
 - A cumulus cloud can weigh ~500 tonnes
 - Koalas sleep up to 22 hours a day
