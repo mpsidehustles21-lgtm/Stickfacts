@@ -1,0 +1,119 @@
+const Y="#F2B705", YD="#C98F00", INK="#111";
+const T=JSON.parse(decodeURIComponent(location.hash.slice(1)||"%7B%7D"));const S=i=>T.segs[i].start, E=i=>T.segs[i].end;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,k)=>a+(b-a)*k;
+const ease=k=>{k=clamp(k);return k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2};
+const pop=k=>{k=clamp(k);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(k-1,3)+c1*Math.pow(k-1,2)};
+const prog=(t,a,b)=>clamp((t-a)/(b-a));
+const rad=d=>d*Math.PI/180;
+
+function limb(x,y,a1,l1,a2,l2,w){ // angles in deg, 0 = straight down
+  const x1=x+Math.sin(rad(a1))*l1, y1=y+Math.cos(rad(a1))*l1;
+  const x2=x1+Math.sin(rad(a2))*l2, y2=y1+Math.cos(rad(a2))*l2;
+  return {d:`M${x} ${y} Q${x1} ${y1} ${x2} ${y2}`,x:x2,y:y2,w};
+}
+
+function face(p){
+  // p: lookX lookY lid(0 open..1 closed) brow(-1 sad .. 1 raised) mouth: smile|o|shock|tired eyeScale
+  const es=p.eyeScale||1, ex=34, ey=-10, rx=26*es, ry=32*es;
+  let g="";
+  for(const s of [-1,1]){
+    const cx=s*ex, cy=ey;
+    g+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#fff" stroke="${INK}" stroke-width="6"/>`;
+    if(p.dizzy){ g+=`<path d="M${cx} ${cy} m-3 0 a3 3 0 1 1 6 0 a7 7 0 1 1 -13 0 a11 11 0 1 1 22 0 a15 15 0 1 1 -30 0" stroke="${INK}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`; }
+    else{
+    g+=`<circle cx="${cx+p.lookX*9}" cy="${cy+p.lookY*10+4}" r="${13*es}" fill="${INK}"/>`;
+    g+=`<circle cx="${cx+p.lookX*9+4}" cy="${cy+p.lookY*10}" r="${4*es}" fill="#fff"/>`;}
+    if(p.lid>0){ // eyelid from top
+      const h=ry*2*p.lid;
+      g+=`<clipPath id="c${s}"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/></clipPath>`;
+      g+=`<rect clip-path="url(#c${s})" x="${cx-rx-4}" y="${cy-ry-4}" width="${rx*2+8}" height="${h+4}" fill="#e9e9e9"/>`;
+      g+=`<line x1="${cx-rx}" y1="${cy-ry+h}" x2="${cx+rx}" y2="${cy-ry+h}" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`;
+    }
+    // brows
+    const by=cy-ry-18-p.brow*10, tilt=p.brow<0? -s*10*(-p.brow): s*4*p.brow;
+    g+=`<path d="M${cx-20} ${by+tilt} Q${cx} ${by-8} ${cx+20} ${by-tilt}" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  }
+  const my=52;
+  if(p.mouth==="smile") g+=`<path d="M-30 ${my-4} Q0 ${my+22} 30 ${my-4}" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  if(p.mouth==="o") g+=`<ellipse cx="0" cy="${my+4}" rx="14" ry="18" fill="${INK}"/>`;
+  if(p.mouth==="shock") g+=`<path d="M-26 ${my-8} Q0 ${my-16} 26 ${my-8} Q22 ${my+34} 0 ${my+34} Q-22 ${my+34} -26 ${my-8}Z" fill="${INK}"/><path d="M-12 ${my+24} Q0 ${my+16} 12 ${my+24}" stroke="#d9534f" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+  if(p.mouth==="tired") g+=`<path d="M-24 ${my+12} Q0 ${my-2} 24 ${my+12}" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  if(p.mouth==="yawn") g+=`<ellipse cx="0" cy="${my+10}" rx="20" ry="28" fill="${INK}"/>`;
+  return g;
+}
+
+function stick(c){
+  // c: x, ground, scale, slump(0..1), sit(0..1), tilt, arms{l,r}, face
+  const s=c.scale, sl=c.slump||0, si=c.sit||0;
+  const dy=si*330;
+  const hipY=-400+dy, neckY=-720+sl*40+dy, headY=-865+sl*55+dy, R=140;
+  const lean=sl*-18;
+  let g=`<g transform="translate(${c.x} ${c.ground}) scale(${s})">`;
+  g+=`<ellipse cx="${si*120}" cy="8" rx="${150+si*120}" ry="22" fill="#000" opacity=".10"/>`;
+  const legs=[limb(0,hipY,lerp(-11,128,si),190,lerp(-3,28,si),200),limb(0,hipY,lerp(11,112,si),200,lerp(3,40,si),200)];
+  for(const L of legs) g+=`<path d="${L.d}" stroke="${INK}" stroke-width="16" fill="none" stroke-linecap="round"/>`;
+  g+=`<path d="M${legs[0].x+10} ${legs[0].y-6} q-50 0 -50 -6 q0 -26 44 -26 Z" fill="${INK}" transform="rotate(${si*-0} ${legs[0].x} ${legs[0].y})"/>`;
+  g+=`<path d="M${legs[1].x-10} ${legs[1].y-6} q50 0 50 -6 q0 -26 -44 -26 Z" fill="${INK}" />`;
+  g+=`<path d="M0 ${hipY} Q${lean} ${(hipY+neckY)/2} ${lean*1.4} ${neckY}" stroke="${INK}" stroke-width="16" fill="none" stroke-linecap="round"/>`;
+  const sh=[lean*1.3, neckY+40];
+  for(const [side,k] of [[-1,"l"],[1,"r"]]){
+    const [a1,a2]=c.arms[k];
+    const A=limb(sh[0],sh[1],side*a1,150,side*a2,140);
+    g+=`<path d="${A.d}" stroke="${INK}" stroke-width="14" fill="none" stroke-linecap="round"/>`;
+    g+=`<circle cx="${A.x}" cy="${A.y}" r="20" fill="${INK}"/>`;
+  }
+  g+=`<g transform="translate(${lean*1.5} ${headY}) rotate(${c.tilt||0})">`;
+  g+=`<circle r="${R}" fill="#fff" stroke="${INK}" stroke-width="9"/>`;
+  g+=face(c.face);
+  g+=`</g></g>`;
+  return g;
+}
+
+function brain(x,y,sc,glow,grey){
+  const f=grey?"#d9d2bd":Y, st=grey?"#9c9480":YD;
+  let g=`<g transform="translate(${x} ${y}) scale(${sc})">`;
+  if(glow>0){
+    g+=`<circle r="${230}" fill="url(#glow)" opacity="${glow}"/>`;
+    for(let i=0;i<12;i++){const a=i*30, r1=165, r2=165+55*glow;
+      g+=`<line x1="${Math.cos(rad(a))*r1}" y1="${Math.sin(rad(a))*r1}" x2="${Math.cos(rad(a))*r2}" y2="${Math.sin(rad(a))*r2}" stroke="${Y}" stroke-width="10" stroke-linecap="round" opacity="${glow}"/>`;}
+  }
+  g+=`<path d="M-120 20 C-150 -40 -110 -100 -55 -100 C-40 -135 30 -135 45 -105 C100 -110 145 -60 125 0 C150 40 115 90 70 85 C50 110 -10 115 -30 90 C-80 105 -135 75 -120 20Z" fill="${f}" stroke="${INK}" stroke-width="8"/>`;
+  const sq=[ "M-80 -40 q20 -25 45 -5 q15 20 40 0","M-90 30 q25 -20 45 5 q20 25 45 0 q20 -20 45 5","M10 -80 q10 30 40 20 q25 -10 40 20","M-20 60 q15 -20 35 0 q15 15 35 -5","M0 -100 L0 95"];
+  for(const d of sq) g+=`<path d="${d}" stroke="${st}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  return g+`</g>`;
+}
+
+function battery(x,y,sc,level){
+  let g=`<g transform="translate(${x} ${y}) scale(${sc})">`;
+  g+=`<rect x="-70" y="-130" width="140" height="250" rx="22" fill="#fff" stroke="${INK}" stroke-width="10"/>`;
+  g+=`<rect x="-28" y="-150" width="56" height="22" rx="6" fill="${INK}"/>`;
+  const h=214*level;
+  g+=`<rect x="-52" y="${102-h}" width="104" height="${h}" rx="10" fill="${level<.85?"#E8743B":Y}"/>`;
+  g+=`<path d="M10 -60 L-25 10 L5 10 L-10 70 L30 -5 L0 -5 Z" fill="${INK}" opacity=".85"/>`;
+  return g+`</g>`;
+}
+
+function label(x,y,txt,sc,color){
+  return `<g transform="translate(${x} ${y}) scale(${sc})"><text text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="130" fill="${color||INK}" stroke="#fff" stroke-width="14" paint-order="stroke">${txt}</text><rect x="-95" y="22" width="190" height="16" rx="8" fill="${Y}"/></g>`;
+}
+
+function captions(t){
+  let out="";
+  for(const sg of (T.segs||[])){
+    if(t<sg.start||t>sg.end+0.25) continue;
+    const words=sg.text.split(" "); const chunks=[];
+    let cur=[];for(const w of words){if(cur.length&&(cur.join(' ')+' '+w).length>16){chunks.push(cur);cur=[];}cur.push(w);}if(cur.length)chunks.push(cur);
+    const total=sg.text.length; let acc=0;
+    for(const ch of chunks){
+      const len=ch.join(" ").length+1;
+      const a=sg.start+(sg.end-sg.start)*acc/total, b=sg.start+(sg.end-sg.start)*(acc+len)/total; acc+=len;
+      if(t>=a&&(t<b||ch===chunks[chunks.length-1])){
+        const k=pop(prog(t,a,a+.15));
+        out=`<g transform="translate(540 1720) scale(${0.85+0.15*k})"><text text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="70" fill="#fff" stroke="${INK}" stroke-width="16" paint-order="stroke" stroke-linejoin="round">${ch.join(" ").toUpperCase()}</text></g>`;
+      }
+    }
+  }
+  return out;
+}
+

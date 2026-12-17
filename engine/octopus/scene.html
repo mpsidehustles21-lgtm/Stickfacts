@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;background:#fff;overflow:hidden}svg{display:block}</style></head>
+<body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../lib.js"></script>
+<script>
+const OC="#F4A38A", OCD="#D9775C", RED="#E0403A", BLUE="#2F7DE1";
+const HEART="M0 35 C-70 -5 -45 -65 0 -30 C45 -65 70 -5 0 35Z";
+const DROP="M0 -90 C30 -40 65 -5 65 30 A65 65 0 0 1 -65 30 C-65 -5 -30 -40 0 -90Z";
+
+function heart(x,y,sc,beat,stopped){
+  const b=stopped?1:1+0.1*Math.max(0,Math.sin(beat));
+  return `<g transform="translate(${x} ${y}) scale(${sc*b})"><path d="${HEART}" fill="${stopped?"#b9b9b9":RED}" stroke="${INK}" stroke-width="7"/>`+
+   (stopped?"":`<path d="M-30 -15 q8 -14 20 -10" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"/>`)+`</g>`;
+}
+function tag(x,y,txt,sc,bg,fg,fs){
+  fs=fs||44; const w=txt.length*fs*.68+50;
+  return `<g transform="translate(${x} ${y}) scale(${sc})"><rect x="${-w/2}" y="${-fs*.8}" width="${w}" height="${fs*1.3}" rx="${fs*.65}" fill="${bg}" stroke="${INK}" stroke-width="5"/><text text-anchor="middle" y="${fs*.28}" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="${fs}" fill="${fg}">${txt}</text></g>`;
+}
+function bigText(x,y,txt,sc,fs,color){
+  fs=fs||110; const w=txt.length*fs*.62;
+  return `<g transform="translate(${x} ${y}) scale(${sc})"><text text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="${fs}" fill="${color||INK}" stroke="#fff" stroke-width="14" paint-order="stroke">${txt}</text><rect x="${-w/2}" y="${fs*.2}" width="${w}" height="16" rx="8" fill="${Y}"/></g>`;
+}
+function drop(x,y,sc,col,top,bottom){
+  return `<g transform="translate(${x} ${y}) scale(${sc})"><path d="${DROP}" fill="${col}" stroke="${INK}" stroke-width="8"/><path d="M-30 10 q0 -25 18 -40" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" opacity=".7"/>`+
+  `<text y="60" text-anchor="middle" font-family="Arial Black, Arial" font-weight="900" font-size="44" fill="#fff">${top}</text>`+
+  `<text y="175" text-anchor="middle" font-family="Arial Black, Arial" font-weight="900" font-size="52" fill="${INK}" stroke="#fff" stroke-width="10" paint-order="stroke">${bottom}</text></g>`;
+}
+
+function octo(o,t){
+  // o: x, y(ground), sc, swim(0..1), lift, xray(0..1), hearts[3] visibility, stopped, mood: happy|shock|tired, wave
+  let g=`<g transform="translate(${o.x} ${o.y-o.lift}) scale(${o.sc})"><g transform="translate(0 -336)">`;
+  if(o.lift<5) g+=`<ellipse cx="0" cy="340" rx="190" ry="24" fill="#000" opacity=".10"/>`;
+  else g+=`<ellipse cx="0" cy="${340+o.lift/o.sc}" rx="${190-o.lift*.15}" ry="20" fill="#000" opacity="${.1*(1-o.lift/600)}"/>`;
+  const n=8, sw=o.swim;
+  const paths=[];
+  for(let i=0;i<n;i++){
+    const u=(i/(n-1))*2-1; let pts=[];
+    for(let k=0;k<=6;k++){
+      const kk=k/6;
+      let x=u*(70+kk*lerp(140,30,sw)) + Math.sin(t*4+k*.9+i*1.3)*lerp(16,10,sw)*kk;
+      let y=110+k*lerp(37,48,sw);
+      if(o.wave&&i===n-1){ const w=o.wave; x+=w*(kk*kk*90); y-=w*kk*kk*(160+Math.sin(t*10)*25); }
+      if(sw<.5&&k===6) x+=u*25*(1-sw*2);
+      pts.push([x,y]);
+    }
+    let d=`M${pts[0][0]} ${pts[0][1]}`;
+    for(let k=1;k<pts.length-1;k++){const mx=(pts[k][0]+pts[k+1][0])/2, my=(pts[k][1]+pts[k+1][1])/2; d+=` Q${pts[k][0]} ${pts[k][1]} ${mx} ${my}`;}
+    paths.push(d);
+  }
+  for(const d of paths) g+=`<path d="${d}" stroke="${INK}" stroke-width="40" fill="none" stroke-linecap="round"/>`;
+  for(const d of paths) g+=`<path d="${d}" stroke="${OC}" stroke-width="27" fill="none" stroke-linecap="round"/>`;
+  // mantle
+  g+=`<path d="M-150 60 C-175 -120 -95 -230 0 -230 C95 -230 175 -120 150 60 C130 130 -130 130 -150 60Z" fill="${OC}" stroke="${INK}" stroke-width="9"/>`;
+  g+=`<ellipse cx="-70" cy="-150" rx="30" ry="18" fill="#fff" opacity=".45" transform="rotate(-30 -70 -150)"/>`;
+  g+=`<circle cx="-100" cy="-60" r="14" fill="${OCD}" opacity=".6"/><circle cx="95" cy="-100" r="10" fill="${OCD}" opacity=".6"/><circle cx="60" cy="-170" r="8" fill="${OCD}" opacity=".6"/>`;
+  // xray window
+  if(o.xray>0){
+    g+=`<ellipse cx="0" cy="-95" rx="125" ry="105" fill="#fff" opacity="${.75*o.xray}" stroke="${INK}" stroke-width="5" stroke-dasharray="14 12" stroke-opacity="${o.xray}"/>`;
+    const H=o.hearts;
+    if(H[0]>0) g+=heart(-68,-75,.62*H[0],t*9,false);
+    if(H[1]>0) g+=heart(68,-75,.62*H[1],t*9+1,false);
+    if(H[2]>0) g+=heart(0,-125,.95*H[2],t*7,o.stopped);
+  }
+  // face
+  const ex=52, ey=40;
+  const sc=o.mood==="shock"?1.2:1;
+  for(const s of [-1,1]){
+    g+=`<ellipse cx="${s*ex}" cy="${ey}" rx="${30*sc}" ry="${36*sc}" fill="#fff" stroke="${INK}" stroke-width="6"/>`;
+    g+=`<circle cx="${s*ex+(o.look||0)*9}" cy="${ey+5}" r="${15*sc}" fill="${INK}"/><circle cx="${s*ex+(o.look||0)*9+5}" cy="${ey-1}" r="5" fill="#fff"/>`;
+    if(o.mood==="tired"){ g+=`<rect x="${s*ex-34}" y="${ey-40}" width="68" height="38" fill="${OC}"/><line x1="${s*ex-30}" y1="${ey-2}" x2="${s*ex+30}" y2="${ey-2}" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`; }
+  }
+  if(o.mood==="happy") g+=`<path d="M-22 92 Q0 112 22 92" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  if(o.mood==="shock") g+=`<ellipse cx="0" cy="100" rx="13" ry="17" fill="${INK}"/>`;
+  if(o.mood==="tired") g+=`<path d="M-20 104 Q0 92 20 104" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M150 -150 q10 20 0 30 q-10 -10 0 -30Z" fill="#7cc4ff" stroke="${INK}" stroke-width="4"/>`;
+  return g+`</g></g>`;
+}
+
+window.render=function(t){
+  let g=`<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".62" stop-color="#f4f4f4"/><stop offset="1" stop-color="#dcdcdc"/></linearGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="${Y}" stop-opacity=".55"/><stop offset="1" stop-color="${Y}" stop-opacity="0"/></radialGradient></defs>`;
+  g+=`<rect width="1080" height="1920" fill="url(#bg)"/><line x1="0" y1="1500" x2="1080" y2="1500" stroke="#cfcfcf" stroke-width="4"/>`;
+
+  // ---------- octopus state
+  const oIn=pop(prog(t,.5,.9));
+  const xray=ease(prog(t,S(1),S(1)+.4))*(1-ease(prog(t,S(3)+.2,S(3)+.6))) + ease(prog(t,S(5)+1.4,S(5)+1.8))*(1-ease(prog(t,S(7),S(7)+.4)));
+  let hearts=[pop(prog(t,S(1)+.5,S(1)+.8)),pop(prog(t,S(1)+1.0,S(1)+1.3)),pop(prog(t,S(2)+.3,S(2)+.6))];
+  if(t>S(5)) hearts=[1,1,1];
+  const up=ease(prog(t,S(5)+.3,S(5)+1.4)), down=ease(prog(t,S(6)+.1,S(6)+1.1));
+  const lift=(up*(1-down))*480;
+  const swim=up*(1-down);
+  const stopped=t>S(5)+1.5&&t<S(6)+.6;
+  const crawl=ease(prog(t,S(6)+1.0,E(6)));
+  let ox=740-crawl*90 + Math.sin(t*5)*6*crawl;
+  let mood="happy";
+  if(t>S(3)+.9&&t<S(4)) mood="shock";
+  if(stopped) mood="tired";
+  const wave=(t>.9&&t<2.4?Math.max(0,Math.sin((t-.9)*Math.PI/1.5)):0) + (t>S(7)?Math.min(1,(t-S(7))*3):0);
+  g+=`<g transform="translate(${ox} 1500) scale(${oIn}) translate(${-ox} -1500)">`+octo({x:ox,y:1500,sc:.9,swim,lift,xray,hearts,stopped,mood,wave,look:t<S(1)?-.7:0},t)+`</g>`;
+
+  // ---------- stick figure
+  const sIn=pop(prog(t,0,.45));
+  let arms={l:[12,6],r:[12,6]}, fc={lookX:.7,lookY:0,lid:0,brow:0,mouth:"smile",eyeScale:1}, tilt=0, slump=0, rot=0;
+  // hook: shock at 3 hearts
+  const sh0=ease(prog(t,1.2,1.5))*(1-ease(prog(t,2.6,2.9)));
+  if(sh0>0){fc.mouth=sh0>.4?"o":"smile"; fc.eyeScale=1+.2*sh0; fc.brow=sh0; arms.l=[lerp(12,60,sh0),lerp(6,150,sh0)]; arms.r=[lerp(12,60,sh0),lerp(6,150,sh0)];}
+  // "weirdest part" - look at camera, raised brow
+  if(t>2.9&&t<S(1)){ fc.lookX=0; fc.brow=.8; fc.mouth="smile"; tilt=6; }
+  // point at hearts
+  const pt=ease(prog(t,S(1)+.2,S(1)+.6))*(1-ease(prog(t,S(3)-.2,S(3)+.2)));
+  if(pt>0){arms.r=[lerp(12,110,pt),lerp(6,100,pt)]; fc.lookX=.8; fc.lookY=-.3*pt; fc.brow=.4*pt;}
+  // faint on blue -> dazed sit-down
+  const fall=ease(prog(t,S(3)+1.0,S(3)+1.4)), rise=ease(prog(t,S(4)+3.2,S(4)+3.8));
+  let sit=0;
+  if(t>S(3)+.7){ fc.mouth="shock"; fc.eyeScale=1.3; fc.brow=1; fc.lookX=.8; arms.l=[60,150]; arms.r=[60,150]; }
+  if(fall>0){
+    sit=fall*(1-rise); tilt=-12*sit;
+    if(fall>.6&&rise<.4){ fc={lookX:0,lookY:-.6,lid:0,brow:-.3,mouth:"o",eyeScale:.9,dizzy:true}; arms.l=[35,20]; arms.r=[35,20]; }
+  }
+  if(rise>.4){ fc={lookX:.5,lookY:-.2,lid:0,brow:.3,mouth:"smile",eyeScale:1}; arms={l:[12,6],r:[12,6]}; }
+  // swim part: look up shocked
+  if(t>S(5)+.3&&t<S(6)+.4){ fc.lookY=-1; fc.lookX=.6; fc.mouth="o"; fc.brow=1; fc.eyeScale=1.15; }
+  if(t>S(6)+.4&&t<S(7)){ fc.lookY=0; fc.lookX=.8; fc.mouth="smile"; fc.brow=.2; }
+  // wave goodbye
+  if(t>S(7)){ const w=ease(prog(t,S(7),S(7)+.3)); arms.l=[lerp(12,95,w),lerp(6,150+Math.sin(t*12)*22,w)]; fc={lookX:0,lookY:0,lid:0,brow:.5,mouth:"smile",eyeScale:1.05}; }
+  // blinks
+  for(const b of [3.6,9.2,16.4,24.1,27.0]) if(t>b&&t<b+.14&&fc.lid<1) fc.lid=Math.max(fc.lid,1-Math.abs((t-b-.07)/.07));
+  const bob=Math.sin(t*3.2)*4*(1-sit);
+  const sx=230, sScale=.8;
+  g+=`<g transform="translate(0 ${bob}) translate(${sx} 1500) rotate(${rot}) scale(${sIn*sScale}) translate(${-sx} -1500)">`+stick({x:sx,ground:1500,scale:1,arms,face:fc,tilt,slump,sit})+`</g>`;
+  if(fall>.6&&rise<.3){
+    for(let i=0;i<3;i++){const a=t*4+i*2.1; g+=`<text text-anchor="middle" x="${sx-20+Math.cos(a)*110}" y="${1500-(865-330)*sScale-130+Math.sin(a)*26}" font-size="56" fill="${Y}" stroke="${INK}" stroke-width="3" font-family="Arial Black">★</text>`;}
+  }
+  // ---------- overlays
+  const l3=pop(prog(t,1.2,1.5))*(1-ease(prog(t,S(1)-.3,S(1))));
+  if(l3>.01){ g+=bigText(740,560,"3 HEARTS",l3,100); g+=heart(600,680,.8*l3,t*8)+heart(740,680,.8*l3,t*8+1)+heart(880,680,.8*l3,t*8+2); }
+  const tg1=pop(prog(t,S(1)+.7,S(1)+1.0))*(1-ease(prog(t,S(3)-.2,S(3)+.1)));
+  if(tg1>.01){ g+=tag(560,760,"GILLS",tg1,"#fff",INK,40)+tag(920,760,"GILLS",tg1,"#fff",INK,40); }
+  const tg2=pop(prog(t,S(2)+.5,S(2)+.8))*(1-ease(prog(t,S(3)-.2,S(3)+.1)));
+  if(tg2>.01){ g+=tag(740,640,"BODY",tg2,Y,INK,48); }
+  const bd=pop(prog(t,S(3)+.8,S(3)+1.1))*(1-ease(prog(t,S(4)+.6,S(4)+.9)));
+  if(bd>.01){ g+=drop(540,560,1.6*bd,BLUE,"","")+bigText(540,330,"BLUE BLOOD!",bd,90); }
+  const cu=pop(prog(t,S(4)+.9,S(4)+1.2))*(1-ease(prog(t,S(5)-.2,S(5)+.1)));
+  const fe=pop(prog(t,S(4)+3.0,S(4)+3.3))*(1-ease(prog(t,S(5)-.2,S(5)+.1)));
+  if(cu>.01) g+=drop(760,560,cu,BLUE,"Cu","COPPER")+tag(760,380,"OCTOPUS",cu,"#fff",INK,40);
+  if(fe>.01) g+=drop(320,560,fe,RED,"Fe","IRON")+tag(320,380,"HUMANS",fe,"#fff",INK,40);
+  const st=pop(prog(t,S(5)+1.6,S(5)+1.9))*(1-ease(prog(t,S(6)+.4,S(6)+.7)));
+  if(st>.01) g+=tag(740,420,"HEART STOPPED",st,"#fff",RED,40);
+  const cr=pop(prog(t,S(6)+1.2,S(6)+1.5))*(1-ease(prog(t,S(7)-.2,S(7)+.1)));
+  if(cr>.01) g+=bigText(540,520,"CRAWL &gt; SWIM",cr,92);
+  const fl=pop(prog(t,S(7)+.1,S(7)+.4));
+  if(fl>.01) g+=tag(540,520,"FOLLOW FOR MORE",fl,Y,INK,58);
+
+  g+=`<g opacity=".9"><rect x="370" y="110" width="340" height="70" rx="35" fill="${INK}"/><text x="540" y="158" text-anchor="middle" font-family="Arial Black, Arial" font-weight="900" font-size="36" fill="${Y}">STICK FACTS</text></g>`;
+  g+=captions(t);
+  document.getElementById("s").innerHTML=g;
+};
+render(0);
+</script>
+</body></html>
