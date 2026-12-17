@@ -1,13 +1,12 @@
-# Connect Instagram to the uploader (one time, ~15 min)
+# Instagram connection (done 2026-12-17)
 
-1. **Instagram app** (phone): log in as **Stick Facts** -> Settings -> *Account type and tools* -> **Switch to professional account** -> **Creator** (any category, e.g. "Education"). Skip connecting Facebook if asked.
-2. **developers.facebook.com** (PC): log in with Facebook (create a developer account if asked) -> **My Apps** -> **Create app**.
-   - App name `Stick Facts Uploader`, your email.
-   - Use case: **Manage messaging & content on Instagram**. Business portfolio: "I don't want to connect a business portfolio yet". Create.
-3. In the app: **Instagram** (or *Use cases -> Customize*) -> **API setup with Instagram login**.
-   - Section **Generate access tokens** -> **Add account** -> log in as Stick Facts -> allow.
-   - Next to the account: copy the **Instagram user ID** (a number) and click **Generate token** -> copy the **access token** (starts `IG`). Don't share either in chat.
-4. GitHub -> repo **Settings -> Secrets and variables -> Actions -> Repository secrets -> New repository secret**:
-   - `IG_USER_ID` = the number
-   - `IG_ACCESS_TOKEN` = the token
-5. The token lasts **60 days**. Generate a new one in the same place before then and update the secret.
+Connected through a Meta developer app ("Stick Facts Uploader") using **Instagram API with Unified login**:
+
+1. Instagram account switched to a professional (Creator) account.
+2. A Facebook account was needed to log in to developers.facebook.com.
+3. The app needed a **business portfolio** ("Stick Facts") before the Unified login setup would open.
+4. Redirect URL: `https://mpsidehustles21-lgtm.github.io/Stickfacts/`; configuration with a **system-user access token** (never expires), permissions `instagram_basic` + `instagram_content_publish`.
+5. The Instagram account was added as **Instagram Tester** (App roles) and accepted the invite, then *Add account* -> *Generate token*.
+6. GitHub repository secrets: `IG_USER_ID` (Instagram account ID) and `IG_ACCESS_TOKEN` (starts `EAA`).
+
+The uploader uses `graph.facebook.com` for these tokens (`graph.instagram.com` for `IG...` tokens). Run the key check to see the `IGCHECK` line.
