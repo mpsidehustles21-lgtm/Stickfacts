@@ -1,0 +1,30 @@
+name: Check keys
+on:
+  push:
+    paths: ["uploader/check-keys.txt"]
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - name: YT_CLIENT_ID is set
+        continue-on-error: true
+        run: test -n "$YT_CLIENT_ID" && [[ "$YT_CLIENT_ID" == *.apps.googleusercontent.com ]]
+      - name: YT_CLIENT_SECRET is set
+        continue-on-error: true
+        run: test -n "$YT_CLIENT_SECRET" && [[ "$YT_CLIENT_SECRET" == GOCSPX-* ]]
+      - name: YT_REFRESH_TOKEN is set
+        continue-on-error: true
+        run: test -n "$YT_REFRESH_TOKEN" && [[ "$YT_REFRESH_TOKEN" == 1//* ]]
+      - name: YouTube keys work
+        continue-on-error: true
+        run: |
+          code=$(curl -s -o /tmp/r.json -w "%{http_code}" https://oauth2.googleapis.com/token \
+            --data-urlencode "client_id=$YT_CLIENT_ID" --data-urlencode "client_secret=$YT_CLIENT_SECRET" \
+            --data-urlencode "refresh_token=$YT_REFRESH_TOKEN" -d grant_type=refresh_token)
+          python3 -c "import json;d=json.load(open('/tmp/r.json'));print('error:',d.get('error'),d.get('error_description'));print('scopes:',d.get('scope'))"
+          test "$code" = "200"
