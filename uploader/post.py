@@ -1,0 +1,213 @@
+"""Stick Facts uploader.
+
+Posts queued videos (posts/*.json) whose time has come to YouTube, Instagram and TikTok,
+using each platform's own API. Runs in GitHub Actions; keys come from repository secrets.
+A platform whose keys are missing is skipped (the post stays queued for it).
+
+Queue file (posts/<slug>.json):
+{
+  "video": "videos/<slug>.mp4",
+  "title": "...",              # YouTube title, max 100 chars
+  "caption": "...",            # description / caption with hashtags
+  "tags": ["facts", "..."],
+  "platforms": ["youtube", "instagram", "tiktok"],
+  "time": "2026-12-18T07:00:00Z",   # post at or after this time (UTC)
+  "slot": "07"                 # hour slot label, used for the timing experiment
+}
+Results are written to posts/<slug>.result.json.
+"""
+import json, os, sys, time, glob, datetime, urllib.request, urllib.parse, urllib.error
+
+REPO = os.environ.get("GITHUB_REPOSITORY", "")
+BRANCH = os.environ.get("GITHUB_REF_NAME", "main")
+NOW = datetime.datetime.now(datetime.timezone.utc)
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+def http(method, url, data=None, headers=None, raw=False, timeout=300):
+    headers = dict(headers or {})
+    body = None
+    if data is not None:
+        if isinstance(data, (bytes, bytearray)):
+            body = data
+        elif headers.get("Content-Type", "").startswith("application/json"):
+            body = json.dumps(data).encode()
+        else:
+            body = urllib.parse.urlencode(data).encode()
+            headers.setdefault("Content-Type", "application/x-www-form-urlencoded")
+    req = urllib.request.Request(url, data=body, method=method, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            content = r.read()
+            if raw:
+                return r, content
+            return json.loads(content or b"{}")
+    except urllib.error.HTTPError as e:
+        msg = e.read().decode(errors="replace")[:2000]
+        raise RuntimeError(f"{method} {url.split('?')[0]} -> HTTP {e.code}: {msg}")
+
+
+def env(*names):
+    vals = [os.environ.get(n, "").strip() for n in names]
+    return vals if all(vals) else None
+
+
+# ---------------- YouTube ----------------
+def youtube_token():
+    k = env("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")
+    if not k:
+        return None
+    r = http("POST", "https://oauth2.googleapis.com/token", {
+        "client_id": k[0], "client_secret": k[1], "refresh_token": k[2], "grant_type": "refresh_token"})
+    return r["access_token"]
+
+
+def post_youtube(p, video_path):
+    tok = youtube_token()
+    if not tok:
+        return None
+    meta = {
+        "snippet": {"title": p["title"][:100], "description": p["caption"][:5000],
+                    "tags": p.get("tags", [])[:15], "categoryId": "27"},
+        "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False,
+                   "containsSyntheticMedia": True},
+    }
+    size = os.path.getsize(video_path)
+    resp, _ = http("POST",
+                   "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+                   meta, {"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8",
+                          "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)}, raw=True)
+    upload_url = resp.headers["Location"]
+    with open(video_path, "rb") as f:
+        r = http("PUT", upload_url, f.read(), {"Authorization": f"Bearer {tok}", "Content-Type": "video/mp4"})
+    vid = r["id"]
+    return {"id": vid, "url": f"https://youtube.com/shorts/{vid}", "privacy": r.get("status", {}).get("privacyStatus")}
+
+
+def youtube_stats(ids):
+    tok = youtube_token()
+    if not tok or not ids:
+        return {}
+    out = {}
+    for i in range(0, len(ids), 50):
+        r = http("GET", "https://www.googleapis.com/youtube/v3/videos?part=statistics&id=" + ",".join(ids[i:i + 50]),
+                 headers={"Authorization": f"Bearer {tok}"})
+        for it in r.get("items", []):
+            out[it["id"]] = {k: int(v) for k, v in it["statistics"].items() if v.isdigit()}
+    return out
+
+
+# ---------------- Instagram (Instagram API with Instagram Login) ----------------
+def post_instagram(p, video_url):
+    k = env("IG_USER_ID", "IG_ACCESS_TOKEN")
+    if not k:
+        return None
+    uid, tok = k
+    base = "https://graph.instagram.com/v21.0"
+    c = http("POST", f"{base}/{uid}/media", {"media_type": "REELS", "video_url": video_url,
+                                              "caption": p["caption"][:2200], "share_to_feed": "true",
+                                              "access_token": tok})
+    cid = c["id"]
+    for _ in range(60):
+        s = http("GET", f"{base}/{cid}?fields=status_code,status&access_token={urllib.parse.quote(tok)}")
+        if s.get("status_code") == "FINISHED":
+            break
+        if s.get("status_code") in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Instagram processing failed: {s}")
+        time.sleep(10)
+    r = http("POST", f"{base}/{uid}/media_publish", {"creation_id": cid, "access_token": tok})
+    return {"id": r["id"]}
+
+
+# ---------------- TikTok (Content Posting API, direct post) ----------------
+def tiktok_token():
+    k = env("TT_CLIENT_KEY", "TT_CLIENT_SECRET", "TT_REFRESH_TOKEN")
+    if not k:
+        return None
+    r = http("POST", "https://open.tiktokapis.com/v2/oauth/token/", {
+        "client_key": k[0], "client_secret": k[1], "grant_type": "refresh_token", "refresh_token": k[2]})
+    return r["access_token"]
+
+
+def post_tiktok(p, video_path):
+    tok = tiktok_token()
+    if not tok:
+        return None
+    h = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8"}
+    info = http("POST", "https://open.tiktokapis.com/v2/post/publish/creator_info/query/", {}, h)
+    allowed = info.get("data", {}).get("privacy_level_options", [])
+    want = os.environ.get("TT_PRIVACY", "PUBLIC_TO_EVERYONE")
+    privacy = want if want in allowed else ("SELF_ONLY" if "SELF_ONLY" in allowed else (allowed or ["SELF_ONLY"])[0])
+    size = os.path.getsize(video_path)
+    init = http("POST", "https://open.tiktokapis.com/v2/post/publish/video/init/", {
+        "post_info": {"title": p["caption"][:2200], "privacy_level": privacy, "is_aigc": True,
+                      "disable_comment": False, "disable_duet": False, "disable_stitch": False},
+        "source_info": {"source": "FILE_UPLOAD", "video_size": size, "chunk_size": size, "total_chunk_count": 1},
+    }, h)
+    d = init["data"]
+    with open(video_path, "rb") as f:
+        http("PUT", d["upload_url"], f.read(), {"Content-Type": "video/mp4",
+                                                 "Content-Range": f"bytes 0-{size - 1}/{size}"})
+    return {"publish_id": d["publish_id"], "privacy": privacy}
+
+
+POSTERS = {"youtube": "file", "instagram": "url", "tiktok": "file"}
+
+
+def main():
+    for qf in sorted(glob.glob("posts/*.json")):
+        if qf.endswith(".result.json") or qf.endswith("stats.json"):
+            continue
+        p = json.load(open(qf))
+        due = datetime.datetime.fromisoformat(p["time"].replace("Z", "+00:00"))
+        if due > NOW:
+            continue
+        rf = qf[:-5] + ".result.json"
+        file_changed = False
+        res = json.load(open(rf)) if os.path.exists(rf) else {}
+        video_path = p["video"]
+        video_url = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{video_path}"
+        for plat in p.get("platforms", []):
+            if res.get(plat, {}).get("ok"):
+                continue
+            try:
+                fn = {"youtube": post_youtube, "instagram": post_instagram, "tiktok": post_tiktok}[plat]
+                out = fn(p, video_url if POSTERS[plat] == "url" else video_path)
+                if out is None:
+                    log(f"{qf}: {plat} skipped (no keys yet)")
+                    continue
+                res[plat] = {"ok": True, "at": NOW.isoformat(), **out}
+                log(f"{qf}: {plat} posted {out}")
+            except Exception as e:
+                tries = res.get(plat, {}).get("tries", 0) + 1
+                res[plat] = {"ok": False, "tries": tries, "error": str(e)[:1500], "at": NOW.isoformat()}
+                log(f"{qf}: {plat} FAILED: {e}")
+            file_changed = True
+        if file_changed:
+            json.dump(res, open(rf, "w"), indent=1)
+
+    # stats for the timing experiment
+    ids, slot_of = [], {}
+    for rf in glob.glob("posts/*.result.json"):
+        r = json.load(open(rf))
+        yt = r.get("youtube", {})
+        if yt.get("ok") and yt.get("id"):
+            ids.append(yt["id"])
+            q = json.load(open(rf.replace(".result.json", ".json")))
+            slot_of[yt["id"]] = {"post": os.path.basename(rf)[:-12], "slot": q.get("slot"), "time": q.get("time")}
+    try:
+        st = youtube_stats(ids)
+    except Exception as e:
+        log("stats failed:", e)
+        st = {}
+    if st:
+        json.dump({"updated": NOW.isoformat(),
+                   "videos": [{**slot_of[i], "youtube_id": i, **st.get(i, {})} for i in ids]},
+                  open("posts/stats.json", "w"), indent=1)
+
+
+if __name__ == "__main__":
+    main()
