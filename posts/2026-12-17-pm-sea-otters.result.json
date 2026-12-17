@@ -12,5 +12,10 @@
   "mode": "inbox_draft",
   "publish_id": "v_inbox_file~v2.7720346272468600850",
   "note": "Open TikTok inbox notification to finish posting; paste the caption from posts/*.json"
+ },
+ "instagram": {
+  "ok": true,
+  "at": "2026-12-17T19:48:05.518230+00:00",
+  "id": "18133788356294260"
  }
 }
