@@ -21,7 +21,7 @@ The channel owner asked for this: **make 2 new videos every day, any kind of fac
 ## 4. Queue it
 - Copy the mp4 to `videos/<slug>.mp4`. Slug: `YYYY-MM-DD-am-topic` / `YYYY-MM-DD-pm-topic`.
 - Write `posts/<slug>.json` (format at the top of `uploader/post.py`): title (<= 100 chars, ends with `#shorts`), caption with 4-6 hashtags incl. `#stickfacts`, platforms `["youtube","instagram","tiktok"]`, `time` in UTC, `slot`.
-- **Timing experiment** (owner wants the best times found by testing). Morning slots (UTC): 06, 08, 10. Night slots (UTC): 17, 19, 21. Owner is roughly UTC+1.
+- **Timing experiment** (owner wants the best times found by testing). Morning slots (UTC): 06, 08, 10. Night slots (UTC): 17, 19, 21. Owner is in UTC+2 (e.g. 06 UTC = 08:00 their time, 19 UTC = 21:00).
   - Until each slot has been used 4 times: rotate through the slots in order (look at earlier `posts/*.json` to see which were used).
   - After that: compare average YouTube views per slot in `posts/stats.json` (only videos at least 48 h old). Use the best morning and best night slot most days, but 1 day in 4 try another slot.
   - Add a random 0-20 minutes to the time.
