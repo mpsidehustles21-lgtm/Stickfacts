@@ -7,9 +7,10 @@
   "privacy": "public"
  },
  "tiktok": {
-  "ok": false,
-  "tries": 1,
-  "error": "POST https://open.tiktokapis.com/v2/post/publish/video/init/ -> HTTP 403: {\"error\":{\"code\":\"unaudited_client_can_only_post_to_private_accounts\",\"message\":\"Please review our integration guidelines at https://developers.tiktok.com/doc/content-sharing-guidelines/\",\"log_id\":\"202612180213138482BC7BAF946C6689D5\"}}",
-  "at": "2026-12-17T18:13:12.931068+00:00"
+  "ok": true,
+  "at": "2026-12-17T18:14:54.431247+00:00",
+  "mode": "inbox_draft",
+  "publish_id": "v_inbox_file~v2.7720337790902306823",
+  "note": "Open TikTok inbox notification to finish posting; paste the caption from posts/*.json"
  }
 }
