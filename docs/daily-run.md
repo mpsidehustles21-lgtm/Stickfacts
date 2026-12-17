@@ -3,7 +3,7 @@
 The channel owner asked for this: **make 2 new videos every day, any kind of fact, be creative, queue one for the morning and one for the night, experiment with posting times, and grow the channel.** Posting to YouTube/TikTok/Instagram at the queued time is already approved; nothing needs confirming each day.
 
 ## 1. Set up (fresh container)
-- Repository: `mpsidehustles21-lgtm/StickFacts` (attach with push access, clone to `/home/user/stickfacts-repo`).
+- Repository: `mpsidehustles21-lgtm/Stickfacts` (attach with push access, clone to `/home/user/stickfacts-repo`).
 - Voice: `pip install kokoro-onnx soundfile`, then download `kokoro-v1.0.onnx` and `voices-v1.0.bin` from `https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/` into `/home/user/kokoro`. Voice `am_michael`, speed 1.05.
 - Rendering: Playwright + Chromium are pre-installed; `ffmpeg` too.
 
