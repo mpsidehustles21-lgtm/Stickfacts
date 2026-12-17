@@ -3,6 +3,9 @@ import glob, json, sys
 sys.path.insert(0, "uploader")
 import post
 tok = post.tiktok_token()
+u = post.http("GET", "https://open.tiktokapis.com/v2/user/info/?fields=display_name,avatar_url",
+              headers={"Authorization": f"Bearer {tok}"})
+print("TTUSER", u.get("data", {}).get("user", {}).get("display_name"))
 for rf in glob.glob("posts/*.result.json"):
     tt = json.load(open(rf)).get("tiktok", {})
     if tt.get("publish_id"):
