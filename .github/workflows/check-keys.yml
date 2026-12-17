@@ -14,6 +14,7 @@ jobs:
       TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
       TT_REFRESH_TOKEN: ${{ secrets.TT_REFRESH_TOKEN }}
     steps:
+      - uses: actions/checkout@v4
       - name: Report keys
         run: |
           for n in YT_CLIENT_ID YT_CLIENT_SECRET YT_REFRESH_TOKEN TT_CLIENT_KEY TT_CLIENT_SECRET TT_REFRESH_TOKEN; do
@@ -25,3 +26,6 @@ jobs:
               --data-urlencode "refresh_token=$YT_REFRESH_TOKEN" -d grant_type=refresh_token)
             echo "KEYCHECK google token: HTTP $code $(python3 -c "import json;d=json.load(open('/tmp/r.json'));print(d.get('error',''),d.get('error_description',''),d.get('scope',''))")"
           fi
+      - name: TikTok upload status
+        if: always()
+        run: python3 uploader/tt_status.py
