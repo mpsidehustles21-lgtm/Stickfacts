@@ -5,5 +5,12 @@
   "id": "vHtMPcKEAUk",
   "url": "https://youtube.com/shorts/vHtMPcKEAUk",
   "privacy": "public"
+ },
+ "tiktok": {
+  "ok": true,
+  "at": "2026-12-17T18:47:49.545006+00:00",
+  "mode": "inbox_draft",
+  "publish_id": "v_inbox_file~v2.7720346272468600850",
+  "note": "Open TikTok inbox notification to finish posting; paste the caption from posts/*.json"
  }
 }
