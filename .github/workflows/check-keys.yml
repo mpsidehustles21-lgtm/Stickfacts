@@ -35,6 +35,7 @@ jobs:
         if: always()
         run: |
           if [ -n "$IG_ACCESS_TOKEN" ]; then
-            curl -s "https://graph.instagram.com/v21.0/me?fields=user_id,username,account_type&access_token=$IG_ACCESS_TOKEN" \
-              | python3 -c "import json,sys,os;d=json.load(sys.stdin);print('IGCHECK',{k:d.get(k) for k in ('username','account_type','user_id')},'error:',d.get('error',{}).get('message'),'| matches IG_USER_ID:',str(d.get('user_id'))==os.environ.get('IG_USER_ID'))"
+            case "$IG_ACCESS_TOKEN" in IG*) H=graph.instagram.com; U="me?fields=user_id,username,account_type";; *) H=graph.facebook.com; U="$IG_USER_ID?fields=id,username";; esac
+            curl -s "https://$H/v21.0/$U&access_token=$IG_ACCESS_TOKEN" \
+              | python3 -c "import json,sys,os;d=json.load(sys.stdin);i=str(d.get('user_id') or d.get('id'));print('IGCHECK host=$H',{k:d.get(k) for k in ('username','account_type','user_id','id')},'error:',d.get('error',{}).get('message'),'| matches IG_USER_ID:',i==os.environ.get('IG_USER_ID'))"
           fi

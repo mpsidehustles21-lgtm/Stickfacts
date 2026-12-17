@@ -106,7 +106,8 @@ def post_instagram(p, video_url):
     if not k:
         return None
     uid, tok = k
-    base = "https://graph.instagram.com/v21.0"
+    # "IG..." tokens = Instagram Login; others (system-user / Facebook tokens) use the Facebook Graph host
+    base = "https://graph.instagram.com/v21.0" if tok.startswith("IG") else "https://graph.facebook.com/v21.0"
     c = http("POST", f"{base}/{uid}/media", {"media_type": "REELS", "video_url": video_url,
                                               "caption": p["caption"][:2200], "share_to_feed": "true",
                                               "access_token": tok})
