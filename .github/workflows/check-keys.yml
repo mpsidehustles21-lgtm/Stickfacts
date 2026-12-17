@@ -10,10 +10,13 @@ jobs:
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
+      TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
+      TT_REFRESH_TOKEN: ${{ secrets.TT_REFRESH_TOKEN }}
     steps:
       - name: Report keys
         run: |
-          for n in YT_CLIENT_ID YT_CLIENT_SECRET YT_REFRESH_TOKEN; do
+          for n in YT_CLIENT_ID YT_CLIENT_SECRET YT_REFRESH_TOKEN TT_CLIENT_KEY TT_CLIENT_SECRET TT_REFRESH_TOKEN; do
             v="${!n}"; if [ -n "$v" ]; then echo "KEYCHECK $n: set (${#v} chars, starts ${v:0:3})"; else echo "KEYCHECK $n: MISSING"; fi
           done
           if [ -n "$YT_CLIENT_ID" ] && [ -n "$YT_CLIENT_SECRET" ] && [ -n "$YT_REFRESH_TOKEN" ]; then
