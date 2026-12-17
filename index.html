@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stick Facts</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f4f4f4;color:#111;margin:0;padding:24px}
+.card{max-width:640px;margin:0 auto;background:#fff;border:4px solid #111;border-radius:18px;padding:24px}
+h1{margin:0 0 6px}.pill{display:inline-block;background:#F2B705;border:3px solid #111;border-radius:30px;padding:4px 14px;font-weight:900}
+input{width:100%;box-sizing:border-box;font-size:18px;padding:10px;border:3px solid #111;border-radius:10px;margin:8px 0}
+button{font-size:18px;font-weight:900;padding:12px 18px;border:3px solid #111;border-radius:12px;background:#F2B705;cursor:pointer}
+code{display:block;word-break:break-all;background:#111;color:#F2B705;padding:14px;border-radius:10px;font-size:16px;margin:10px 0}
+.muted{color:#555;font-size:14px}a{color:#111}
+</style></head><body><div class="card">
+<img src="brand/stickfacts_logo.png" alt="" width="96" style="float:right">
+<h1>Stick Facts</h1><p><span class="pill">Fun facts, stick figures</span></p>
+<p>Short animated fact videos. <a href="docs/privacy.html">Privacy Policy</a> · <a href="docs/terms.html">Terms of Service</a></p>
+<div id="tt"></div>
+</div>
+<script>
+const REDIRECT="https://mpsidehustles21-lgtm.github.io/Stickfacts/";
+const q=new URLSearchParams(location.search), box=document.getElementById("tt");
+if(q.get("code")){
+  box.innerHTML=`<h2>✅ TikTok sign-in worked</h2><p>Your code (works once, for a few minutes):</p><code id="c"></code>
+  <button id="cp">Copy code</button><p class="muted">Scopes granted: <span id="s"></span></p>
+  <p>Now go to PowerShell and paste it in place of <b>YOUR_CODE</b>. Do not share it in chat.</p>`;
+  document.getElementById("c").textContent=q.get("code");
+  document.getElementById("s").textContent=q.get("scopes")||"";
+  document.getElementById("cp").onclick=()=>{navigator.clipboard.writeText(q.get("code"));document.getElementById("cp").textContent="Copied ✔"};
+}else if(q.get("error")){
+  box.innerHTML=`<h2>❌ TikTok returned an error</h2><code></code>`;
+  box.querySelector("code").textContent=q.get("error")+": "+(q.get("error_description")||"");
+}else{
+  box.innerHTML=`<h2>Connect TikTok (owner only)</h2><p>Paste your <b>Client key</b> (sandbox), then sign in with your TikTok account.</p>
+  <input id="k" placeholder="Client key"><button id="go">Sign in with TikTok</button>`;
+  document.getElementById("go").onclick=()=>{
+    const k=document.getElementById("k").value.trim(); if(!k) return;
+    location.href="https://www.tiktok.com/v2/auth/authorize/?client_key="+encodeURIComponent(k)+
+      "&scope=user.info.basic,video.upload,video.publish&response_type=code&redirect_uri="+encodeURIComponent(REDIRECT)+"&state=stickfacts";
+  };
+}
+</script></body></html>
