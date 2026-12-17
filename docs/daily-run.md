@@ -28,4 +28,6 @@ The channel owner asked for this: **make 2 new videos every day, any kind of fac
 - Append both videos to `docs/made.md` (date, slug, fact, slot) and commit + push to `main`. The GitHub Actions workflow posts them when due.
 
 ## 5. Report
+TikTok: until TikTok audits the app, TikTok videos arrive in the owner's TikTok inbox as drafts and the owner posts them by hand. So always include each video's TikTok caption (ready to paste) and its queued time in the summary.
+
 Finish with a short summary: the 2 facts, their queued times, and anything that failed (including posting errors in `posts/*.result.json`, e.g. missing keys or expired tokens, which the owner must fix).
