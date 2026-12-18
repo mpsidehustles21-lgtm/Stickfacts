@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;background:#fff;overflow:hidden}svg{display:block}</style></head>
+<body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../lib.js"></script>
+<script>
+const F='font-family="Arial Black, Arial, sans-serif" font-weight="900"';
+const SURF=1180;
+function tag(x,y,txt,sc,bg,fg,fs){fs=fs||44;const w=txt.length*fs*.68+50;
+  return `<g transform="translate(${x} ${y}) scale(${sc})"><rect x="${-w/2}" y="${-fs*.8}" width="${w}" height="${fs*1.3}" rx="${fs*.65}" fill="${bg}" stroke="${INK}" stroke-width="5"/><text text-anchor="middle" y="${fs*.28}" ${F} font-size="${fs}" fill="${fg}">${txt}</text></g>`;}
+function bigText(x,y,txt,sc,fs,color){fs=fs||110;const w=txt.length*fs*.62;
+  return `<g transform="translate(${x} ${y}) scale(${sc})"><text text-anchor="middle" ${F} font-size="${fs}" fill="${color||INK}" stroke="#fff" stroke-width="14" paint-order="stroke">${txt}</text><rect x="${-w/2}" y="${fs*.2}" width="${w}" height="16" rx="8" fill="${Y}"/></g>`;}
+
+
+const WB="#8b6b4a", WBL="#b08d66", POO="#6b4a2e";
+function wombat(x,y,s,blink){ return `<g transform="translate(${x} ${y}) scale(${s})">
+ <ellipse cx="0" cy="8" rx="150" ry="20" fill="#000" opacity=".15"/>
+ <path d="M-80 0 v16 M-40 4 v14 M45 4 v14 M85 0 v16" stroke="${INK}" stroke-width="26" stroke-linecap="round"/>
+ <ellipse cx="0" cy="-60" rx="125" ry="78" fill="${WB}" stroke="${INK}" stroke-width="8"/>
+ <ellipse cx="-10" cy="-35" rx="80" ry="35" fill="${WBL}"/>
+ <circle cx="105" cy="-80" r="62" fill="${WB}" stroke="${INK}" stroke-width="8"/>
+ <circle cx="80" cy="-138" r="16" fill="${WB}" stroke="${INK}" stroke-width="6"/><circle cx="125" cy="-136" r="16" fill="${WB}" stroke="${INK}" stroke-width="6"/>
+ <ellipse cx="152" cy="-70" rx="26" ry="20" fill="#2b2b2b" stroke="${INK}" stroke-width="5"/>
+ ${blink?`<path d="M100 -95 q10 7 20 0" stroke="${INK}" stroke-width="5" fill="none"/>`:`<circle cx="110" cy="-95" r="9" fill="${INK}"/><circle cx="113" cy="-98" r="3" fill="#fff"/>`}
+ <path d="M128 -48 q14 8 26 -2" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/></g>`; }
+function cube(x,y,s,rot){ return `<g transform="translate(${x} ${y}) scale(${s}) rotate(${rot||0})"><rect x="-24" y="-24" width="48" height="48" rx="9" fill="${POO}" stroke="${INK}" stroke-width="5"/><path d="M-14 -14 h14" stroke="#8d6644" stroke-width="5" stroke-linecap="round"/></g>`; }
+window.render=function(t){
+  const END=T.dur, F='font-family="Arial Black, Arial, sans-serif" font-weight="900"';
+  const CAM=cam(t,{focus:[[S(3)+.2,540,930,1.02,S(4)-.1]],shake:[[S(0)+1.2,.7],[S(4)+2.2,1]]});
+  let g=`<defs>${boilDefs(t)}${headDefs()}</defs>`;
+  const lab=ease(prog(t,S(2),S(2)+.5))*(1-ease(prog(t,S(4),S(4)+.5)));
+  g+=`<g transform="${CAM}"><g transform="translate(540 960) scale(1.22) translate(-540 -960)">`+bgImage("bg_bush.png",.03)+(lab>.01?`<g opacity="${lab}">`+bgImage("bg_lab.png",0)+`</g>`:"")+`</g>`;
+  g+=`<g filter="url(#boil)">`;
+  // ---- wombat + cubes (bush scenes) ----
+  const inBush=1-lab;
+  const WX=400, WY=900, blink=(t%3.1)<.13;
+  if(inBush>.01){
+    g+=`<g opacity="${inBush}">`;
+    // log + rock for line 5
+    const rk=vis(t,S(5),S(6)+.1);
+    if(rk>.01){ g+=`<g transform="translate(820 900) scale(${rk})"><path d="M-120 0 Q-130 -90 -40 -110 Q60 -130 110 -70 Q140 -30 120 0Z" fill="#9a958c" stroke="${INK}" stroke-width="8"/></g>`;
+      for(let i=0;i<3;i++){ const k=pop(prog(t,S(5)+.5+i*.35,S(5)+.8+i*.35)); if(k>.01) g+=cube(770+i*55,(i==1?738:788),k); }
+      // ball rolls off, cube stays
+      const bk=prog(t,S(5)+2.6,S(5)+3.8); if(bk>0&&bk<1){ const bx=870+bk*260, by=780+Math.pow(bk,2)*120; g+=`<circle cx="${bx}" cy="${by}" r="24" fill="${POO}" stroke="${INK}" stroke-width="5"/>`; }
+    }
+    g+=wombat(WX,WY,1.3,blink);
+    // cube popping out behind (line 0) and more cubes (lines 1, 4)
+    const c0=1+.35*Math.sin(Math.PI*prog(t,S(0)+1.1,S(0)+1.45));
+    if(t<S(2)+.3||t>S(6)) g+=cube(WX-215,WY-34,c0*1.3);
+    if(t>S(4)-.2&&t<S(5)){ const n=Math.min(15,Math.floor(ease(prog(t,S(4)+.3,S(4)+3.0))*15));
+      const spots=[[0,0],[56,0],[112,0],[168,0],[224,0],[28,-50],[84,-50],[140,-50],[196,-50],[56,-100],[112,-100],[168,-100],[84,-150],[140,-150],[112,-200]];
+      for(let i=0;i<n;i++) g+=cube(660+spots[i][0]*1.1,WY-22+spots[i][1]*1.1,1.1,(i*37)%9-4);
+      const cnt=Math.round(100*ease(prog(t,S(4)+.3,S(4)+3.0))); if(t>S(4)+.2&&t<S(5)) g+=bigText(540,330,`${cnt} CUBES`,pop(prog(t,S(4)+.2,S(4)+.5)),96);
+    }
+    g+=`</g>`;
+  }
+  // ---- lab scenes: magnified cube + gut diagram ----
+  if(lab>.01){
+    g+=`<g opacity="${lab}">`;
+    g+=`<rect x="60" y="560" width="960" height="460" rx="36" fill="#fff" opacity=".88" stroke="${INK}" stroke-width="6"/>`;
+    // line 2: question marks around a big cube
+    if(t<S(3)+.2){ g+=cube(540,790,2.6*pop(prog(t,S(2)+.2,S(2)+.5)),Math.sin(t*2)*6);
+      for(let i=0;i<4;i++){ const k=vis(t,S(2)+.8+i*.3); g+=exclaim(300+i*160,700+(i%2)*90,k*.6,"?"); } }
+    // line 3: gut tube squeezing a round blob into a cube
+    if(t>S(3)){ const k=prog(t,S(3)+.4,S(3)+3.4), x=160+k*760;
+      g+=`<path d="M120 790 C300 700 420 880 540 790 S780 700 960 790" stroke="#f2a7a7" stroke-width="150" fill="none" stroke-linecap="round" opacity=".9"/><path d="M120 790 C300 700 420 880 540 790 S780 700 960 790" stroke="${INK}" stroke-width="6" fill="none" stroke-dasharray="18 14" opacity=".35"/>`;
+      const sq=clamp((k-.25)/.5), r=lerp(36,8,sq), y=790+Math.sin(k*Math.PI*2)*45*(1-k);
+      g+=`<rect x="${x-36}" y="${y-36}" width="72" height="72" rx="${r}" fill="${POO}" stroke="${INK}" stroke-width="6"/>`;
+      g+=tag(540,960,"STIFF + STRETCHY GUT WALLS",vis(t,S(3)+1.2),"#fff",INK,40);
+      for(const [xx,yy] of [[330,700],[750,700],[330,880],[750,880]]) g+=`<path d="M${xx} ${yy} l0 ${yy<790?24:-24}" stroke="${INK}" stroke-width="8" stroke-linecap="round" opacity="${vis(t,S(3)+1.0)}" marker-end=""/>`;
+    }
+    g+=`</g>`;
+  }
+  g+=`</g>`;
+  g+=tag(540,470,"CUBES DON'T ROLL!",vis(t,S(5)+3.0,S(6)-.1),Y,INK,54);
+  g+=tag(540,470,"SCIENTISTS: ???",vis(t,S(2)+.6,S(3)-.1),"#fff",INK,52);
+
+  // ---- characters ----
+  g+=`<g filter="url(#boil)">`;
+  const nPose=poseAt(t,[[0,"present"],[S(1),"point"],[S(2),"shrug"],[S(3),"think"],[S(3)+2.5,"pointUp"],[S(4),"up"],[S(5),"point"],[S(6),"wave"],[END-.35,"present"]]);
+  let nf={lookX:.6,lookY:-.2,lid:0,brow:.4,mouth:"smile",eyeScale:1.1}, nt=0;
+  if(t>S(3)&&t<S(3)+2.5){ nf.lookY=-.6; nt=-6; }
+  if(t>S(4)&&t<S(5)) { nf.eyeScale=1.3; nf.brow=1; }
+  if(t>S(6)&&t<END-.35){ nf.lookX=0; nf.lookY=0; }
+  g+=`<g transform="translate(200 2060) scale(.95) translate(-200 -2060)">`+actor({x:200,ground:2060,scale:1,arms:nPose,face:nf,tilt:nt,t,cap:Y,hs:1.2,shade:true,hands:true},[[S(4)+.05,110]])+`</g>`;
+  const sPose=poseAt(t,[[0,"crossed"],[S(0)+1.2,"up"],[S(1),"facepalm"],[S(2),"think"],[S(3)+1.0,"crossed"],[S(4)+2.2,"up"],[S(5),"crossed"],[S(5)+3.0,"shrug"],[S(6),"wave"],[END-.35,"crossed"]]);
+  let sf={lookX:-.7,lookY:-.1,lid:.35,brow:-.4,mouth:"tired",eyeScale:1};
+  if(t>S(0)+1.2&&t<S(1)) sf={lookX:-.6,lookY:-.2,lid:0,brow:1,mouth:"shock",eyeScale:1.35};
+  if(t>S(1)&&t<S(2)) sf={lookX:-.4,lookY:.2,lid:.5,brow:-.6,mouth:"tired",eyeScale:1};
+  if(t>S(2)&&t<S(3)+1.0) sf={lookX:-.4,lookY:-.6,lid:.2,brow:.4,mouth:"o",eyeScale:1.05};
+  if(t>S(4)+2.2&&t<S(5)) sf={lookX:-.5,lookY:-.4,lid:0,brow:1,mouth:"shock",eyeScale:1.4};
+  if(t>S(5)+3.0) sf={lookX:-.2,lookY:0,lid:0,brow:.5,mouth:"smile",eyeScale:1.05};
+  if(t>END-.35) sf={lookX:-.7,lookY:-.1,lid:.35,brow:-.4,mouth:"tired",eyeScale:1};
+  g+=`<g transform="translate(890 2080) scale(.88) translate(-890 -2080)">`+actor({x:890,ground:2080,scale:1,arms:sPose,face:sf,tilt:-4,t,talk:false,glasses:true,tuft:true,hs:1.2,shade:true,hands:true},[[S(0)+1.25,120],[S(4)+2.25,130]])+`</g>`;
+  g+=`</g>`;
+  g+=bubble(790,1080,"WAIT, WHAT?!",vis(t,S(0)+1.3,S(1)-.05),70,110,50);
+  g+=bubble(820,1080,"EWW!",vis(t,S(1)+.2,S(2)-.1),50,110,60);
+  g+=bubble(800,1080,"100?!",vis(t,S(4)+2.3,S(5)-.1),60,110,62);
+  g+=sweat(1010,1190,prog(t,S(4)+2.4,S(4)+3.4));
+  g+=exclaim(1020,1160,vis(t,S(3)+2.6,S(4)-.1),"!");
+  g+=`</g>`;
+  g+=vignette();
+  const hook=(k)=>`<g transform="translate(540 330) scale(${k})"><text text-anchor="middle" ${F} font-size="92" fill="#fff" stroke="${INK}" stroke-width="18" paint-order="stroke" stroke-linejoin="round">WOMBATS POOP</text><text text-anchor="middle" y="125" ${F} font-size="124" fill="${Y}" stroke="${INK}" stroke-width="18" paint-order="stroke" stroke-linejoin="round">CUBES?!</text></g>`;
+  const hk=1-ease(prog(t,S(0)+1.9,S(0)+2.2)); if(hk>.01) g+=hook(hk*(1.12-.12*ease(prog(t,0,.35))));
+  const lk=pop(prog(t,END-.5,END-.2)); if(lk>.01) g+=hook(lk*1.12);
+  g+=tag(540,400,"FOLLOW FOR MORE",vis(t,S(6)+.1,END-.6),Y,INK,58);
+  g+=`<g><rect x="370" y="110" width="340" height="70" rx="35" fill="${INK}"/><text x="540" y="158" text-anchor="middle" ${F} font-size="36" fill="${Y}">STICK FACTS</text></g>`;
+  g+=captions(t)+progressBar(t);
+  document.getElementById("s").innerHTML=g;
+};
+render(0);
+</script>
+</body></html>

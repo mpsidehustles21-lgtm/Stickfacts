@@ -1,0 +1,10 @@
+{"mood":"upbeat","seed":21,
+ "lines":[
+  {"say":"Okay... wombats poop cubes.","cap":"Okay... wombats poop *cubes.*"},
+  {"say":"Like, actual little cubes!","cap":"Like, actual little *cubes!*"},
+  {"say":"For years, scientists had no idea how they did it.","cap":"For years, *scientists* had no idea how they did it."},
+  {"say":"Turns out, the walls of their gut stretch differently, and squeeze it into corners.","cap":"Turns out, their gut walls stretch differently and squeeze it into *corners.*"},
+  {"say":"And one wombat can make up to a hundred of them in a single night!","cap":"And one wombat can make up to *100* of them in a single night!"},
+  {"say":"They leave them on rocks and logs to mark their turf. And hey, cubes don't roll away!","cap":"They leave them on *rocks* and logs to mark their turf. And hey, cubes don't *roll* away!"},
+  {"say":"Follow for more Stick Facts!"}
+ ]}

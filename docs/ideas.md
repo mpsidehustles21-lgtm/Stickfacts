@@ -1,7 +1,6 @@
 # Idea backlog (verified-sounding; re-check before making)
 
 ## Next up (make these first, in this order; remove a line once made)
-- 2026-12-18 night: Wombats poop cubes (gut walls shape them; they stack ~80-100 a night to mark territory). Confused stick figure + magnifier.
 
 ## Backlog
 
