@@ -12,9 +12,7 @@
   "id": "18121484330604305"
  },
  "tiktok": {
-  "ok": false,
-  "tries": 4,
-  "error": "TikTok refresh failed: invalid_grant Refresh token is invalid or expired. (reconnect TikTok: docs/setup-tiktok.md)",
-  "at": "2026-12-18T17:21:12.678157+00:00"
+  "ok": true,
+  "mode": "posted manually by the owner"
  }
 }
