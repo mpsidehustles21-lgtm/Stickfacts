@@ -1,0 +1,10 @@
+{"mood":"mystery","seed":7,
+ "lines":[
+  {"say":"Okay... Cleopatra lived closer to the Moon landing than to the building of the Great Pyramid.","cap":"Okay... *Cleopatra* lived closer to the *Moon* *landing* than to the building of the Great Pyramid."},
+  {"say":"The Great Pyramid went up around twenty-five sixty B.C.","cap":"The Great Pyramid went up around *2560* *BC.*"},
+  {"say":"Cleopatra? She showed up way later. Around sixty-nine B.C.","cap":"Cleopatra? She showed up way later. Around *69* *BC.*"},
+  {"say":"That's about twenty-five hundred years after the pyramid!","cap":"That's about *2,500* *years* after the pyramid!"},
+  {"say":"And the Moon landing, in nineteen sixty-nine? Only about two thousand years after her.","cap":"And the Moon landing, in *1969?* Only about *2,000* *years* after her."},
+  {"say":"So yeah... to Cleopatra, the pyramids were already ancient history.","cap":"So yeah... to Cleopatra, the pyramids were already *ancient* *history.*"},
+  {"say":"Follow for more Stick Facts!"}
+ ]}

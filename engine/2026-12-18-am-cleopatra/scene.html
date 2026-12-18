@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;background:#fff;overflow:hidden}svg{display:block}</style></head>
+<body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../lib.js"></script>
+<script>
+const F='font-family="Arial Black, Arial, sans-serif" font-weight="900"';
+const SURF=1180;
+function tag(x,y,txt,sc,bg,fg,fs){fs=fs||44;const w=txt.length*fs*.68+50;
+  return `<g transform="translate(${x} ${y}) scale(${sc})"><rect x="${-w/2}" y="${-fs*.8}" width="${w}" height="${fs*1.3}" rx="${fs*.65}" fill="${bg}" stroke="${INK}" stroke-width="5"/><text text-anchor="middle" y="${fs*.28}" ${F} font-size="${fs}" fill="${fg}">${txt}</text></g>`;}
+function bigText(x,y,txt,sc,fs,color){fs=fs||110;const w=txt.length*fs*.62;
+  return `<g transform="translate(${x} ${y}) scale(${sc})"><text text-anchor="middle" ${F} font-size="${fs}" fill="${color||INK}" stroke="#fff" stroke-width="14" paint-order="stroke">${txt}</text><rect x="${-w/2}" y="${fs*.2}" width="${w}" height="16" rx="8" fill="${Y}"/></g>`;}
+
+function pyramidIcon(x,y,s){ return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-60 40 L0 -55 L60 40Z" fill="#E8C170" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><path d="M-40 8 H40 M-22 -22 H22 M-48 25 H48" stroke="#b8893a" stroke-width="5"/></g>`; }
+function cleoIcon(x,y,s){ return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-56 45 L-56 -8 Q-58 -66 0 -68 Q58 -66 56 -8 L56 45 L32 45 L32 0 L-32 0 L-32 45Z" fill="${INK}"/><circle r="44" fill="url(#headShade)" stroke="${INK}" stroke-width="6"/><path d="M-50 -22 Q0 -48 50 -22 Q50 -40 0 -62 Q-50 -40 -50 -22Z" fill="${INK}"/><path d="M-46 -20 Q0 -42 46 -20" stroke="${Y}" stroke-width="9" fill="none"/><circle cx="0" cy="-34" r="7" fill="#3b7dd8" stroke="${INK}" stroke-width="3"/><ellipse cx="-16" cy="2" rx="7" ry="9" fill="${INK}"/><ellipse cx="16" cy="2" rx="7" ry="9" fill="${INK}"/><path d="M-24 -2 L-8 -2 L-2 -8 M24 -2 L8 -2 L2 -8" stroke="${INK}" stroke-width="4" fill="none"/><path d="M-12 22 Q0 30 12 22" stroke="#c0392b" stroke-width="5" fill="none" stroke-linecap="round"/></g>`; }
+function moonIcon(x,y,s){ return `<g transform="translate(${x} ${y}) scale(${s})"><circle r="48" fill="#d9d9de" stroke="${INK}" stroke-width="7"/><circle cx="-16" cy="-10" r="10" fill="#b7b7bf"/><circle cx="18" cy="14" r="13" fill="#b7b7bf"/><circle cx="12" cy="-22" r="6" fill="#b7b7bf"/><line x1="10" y1="-46" x2="10" y2="-100" stroke="${INK}" stroke-width="6"/><path d="M10 -100 H52 V-74 H10Z" fill="#fff" stroke="${INK}" stroke-width="5"/><path d="M10 -100 H30 V-88 H10Z" fill="#3b5bdb"/><path d="M10 -82 H52 M10 -76 H52" stroke="#e03131" stroke-width="3"/></g>`; }
+function bracket(x1,x2,y,k,up){ if(k<=.01) return ""; const d=up?20:-20, xe=lerp(x1,x2,ease(k)); return `<path d="M${x1} ${y+d} V${y} H${xe} ${k>.98?`V${y+d}`:""}" stroke="${INK}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`; }
+window.render=function(t){
+  const END=T.dur, F='font-family="Arial Black, Arial, sans-serif" font-weight="900"';
+  const XP=110, XC=110+860*2491/4529, XM=970, LY=770;
+  const CAM=cam(t,{focus:[[S(1)+.1,540,930,1.02,S(2)-.1],[S(4)+.4,540,930,1.02,S(5)-.1]],shake:[[S(3)+1.0,.8],[S(4)+3.4,1]]});
+  let g=`<defs>${boilDefs(t)}${headDefs()}</defs>`;
+  const mo=ease(prog(t,S(4),S(4)+.5))*(1-ease(prog(t,S(5),S(5)+.5)));
+  g+=`<g transform="${CAM}"><g transform="translate(540 960) scale(1.22) translate(-540 -960)">`+bgImage("bg_desert.png",.03)+(mo>.01?`<g opacity="${mo}">`+bgImage("bg_moon.png",.0)+`</g>`:"")+`</g>`;
+  // timeline panel
+  g+=`<rect x="40" y="600" width="1000" height="320" rx="34" fill="#fff" opacity=".86" stroke="${INK}" stroke-width="6"/>`;
+  g+=`<g filter="url(#boil)">`;
+  g+=`<line x1="${XP}" y1="${LY}" x2="${XM}" y2="${LY}" stroke="${INK}" stroke-width="10" stroke-linecap="round"/>`;
+  for(const x of [XP,XC,XM]) g+=`<circle cx="${x}" cy="${LY}" r="13" fill="${Y}" stroke="${INK}" stroke-width="6"/>`;
+  const hl=(a,b)=>1+.18*pop(prog(t,a,a+.3))*(1-ease(prog(t,b,b+.3)));
+  g+=pyramidIcon(XP+20,690,hl(S(1),S(2))*.95)+cleoIcon(XC,682,hl(S(2),S(3))*.95)+moonIcon(XM-25,700,hl(S(4)+.6,S(5))*.85);
+  const lab=(x,txt,k)=>k>.01?`<g transform="translate(${x} 850) scale(${k})"><text text-anchor="middle" ${F} font-size="46" fill="${INK}">${txt}</text></g>`:"";
+  g+=lab(XP+25,"2560 BC",vis(t,S(1)+1.0))+lab(XC,"69 BC",vis(t,S(2)+1.7))+lab(XM-30,"1969",vis(t,S(4)+1.2));
+  g+=bracket(XP,XC,630,prog(t,S(3)+.2,S(3)+1.0),true)+bracket(XC,XM,900,prog(t,S(4)+2.8,S(4)+3.4),false);
+  g+=`</g>`;
+  g+=tag((XP+XC)/2,560,"≈ 2,500 YEARS",vis(t,S(3)+1.0),"#fff",INK,46);
+  g+=tag((XC+XM)/2,990,"≈ 2,000 YEARS",vis(t,S(4)+3.4),Y,INK,46);
+
+  // narrator
+  g+=`<g filter="url(#boil)">`;
+  const nPose=poseAt(t,[[0,"present"],[S(1),"pointUp"],[S(2),"point"],[S(3)+.9,"up"],[S(4),"think"],[S(4)+3.3,"shrug"],[S(5),"present"],[S(6),"wave"],[END-.35,"present"]]);
+  let nf={lookX:.6,lookY:-.3,lid:0,brow:.4,mouth:"smile",eyeScale:1.1}, nt=0;
+  if(t>S(1)&&t<S(2)) { nf.lookX=-.2; nf.lookY=-.8; }
+  if(t>S(3)+.9&&t<S(4)) { nf.eyeScale=1.3; nf.brow=1; }
+  if(t>S(4)&&t<S(4)+3.3){ nf.lookY=-.6; nf.lookX=.4; nt=-6; }
+  if(t>S(6)&&t<END-.35){ nf.lookX=0; nf.lookY=0; }
+  g+=`<g transform="translate(200 2060) scale(.95) translate(-200 -2060)">`+actor({x:200,ground:2060,scale:1,arms:nPose,face:nf,tilt:nt,t,cap:Y,hs:1.2,shade:true,hands:true},[[S(3)+.95,120]])+`</g>`;
+  // sceptic
+  const sPose=poseAt(t,[[0,"crossed"],[S(0)+3.2,"up"],[S(1)+.3,"crossed"],[S(2),"think"],[S(3)+.9,"up"],[S(4),"crossed"],[S(4)+3.4,"up"],[S(5)+1.4,"facepalm"],[S(6),"wave"],[END-.35,"crossed"]]);
+  let sf={lookX:-.7,lookY:-.2,lid:.35,brow:-.4,mouth:"tired",eyeScale:1};
+  if(t>S(0)+3.2&&t<S(1)+.3) sf={lookX:-.6,lookY:-.3,lid:0,brow:1,mouth:"shock",eyeScale:1.35};
+  if(t>S(2)&&t<S(3)+.9) sf={lookX:-.4,lookY:-.6,lid:.2,brow:.4,mouth:"tired",eyeScale:1};
+  if(t>S(3)+.9&&t<S(4)) sf={lookX:-.6,lookY:-.4,lid:0,brow:1,mouth:"o",eyeScale:1.3};
+  if(t>S(4)+3.4&&t<S(6)) sf={lookX:-.5,lookY:-.4,lid:0,brow:1,mouth:"shock",eyeScale:1.4};
+  if(t>S(6)&&t<END-.35) sf={lookX:-.2,lookY:0,lid:0,brow:.4,mouth:"smile",eyeScale:1.05};
+  g+=`<g transform="translate(890 2080) scale(.88) translate(-890 -2080)">`+actor({x:890,ground:2080,scale:1,arms:sPose,face:sf,tilt:-4,t,talk:false,glasses:true,tuft:true,hs:1.2,shade:true,hands:true},[[S(0)+3.25,110],[S(3)+.95,140]])+`</g>`;
+  g+=`</g>`;
+  g+=bubble(790,1080,"WAIT, WHAT?!",vis(t,S(0)+3.3,S(1)+.6),70,110,50);
+  g+=exclaim(1020,1160,vis(t,S(3)+.95,S(4)-.1),"!");
+  g+=bubble(800,1080,"NO WAY!",vis(t,S(4)+3.5,S(5)+.8),60,110,56);
+  g+=sweat(1010,1190,prog(t,S(4)+3.6,S(4)+4.6));
+  g+=stars(890,1150,vis(t,S(5)+1.5,S(6)-.1),t);
+  g+=`</g>`;
+  g+=vignette();
+  // titles
+  const hook=(k)=>`<g transform="translate(540 330) scale(${k})"><text text-anchor="middle" ${F} font-size="104" fill="#fff" stroke="${INK}" stroke-width="18" paint-order="stroke" stroke-linejoin="round">CLEOPATRA</text><text text-anchor="middle" y="118" ${F} font-size="104" fill="${Y}" stroke="${INK}" stroke-width="18" paint-order="stroke" stroke-linejoin="round">vs THE MOON?!</text></g>`;
+  const hk=1-ease(prog(t,S(0)+3.0,S(0)+3.3)); if(hk>.01) g+=hook(hk*(1.12-.12*ease(prog(t,0,.35))));
+  const lk=pop(prog(t,END-.5,END-.2)); if(lk>.01) g+=hook(lk*1.12);
+  g+=bigText(540,420,"ANCIENT HISTORY",vis(t,S(5)+2.0,S(6)-.1),88);
+  g+=tag(540,400,"FOLLOW FOR MORE",vis(t,S(6)+.1,END-.6),Y,INK,58);
+  g+=`<g><rect x="370" y="110" width="340" height="70" rx="35" fill="${INK}"/><text x="540" y="158" text-anchor="middle" ${F} font-size="36" fill="${Y}">STICK FACTS</text></g>`;
+  g+=captions(t)+progressBar(t);
+  document.getElementById("s").innerHTML=g;
+};
+render(0);
+</script>
+</body></html>
