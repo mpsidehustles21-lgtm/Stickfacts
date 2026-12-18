@@ -21,7 +21,7 @@ const q=new URLSearchParams(location.search), box=document.getElementById("tt");
 if(q.get("code")){
   box.innerHTML=`<h2>✅ TikTok sign-in worked</h2><p>Your code (works once, for a few minutes):</p><code id="c"></code>
   <button id="cp">Copy code</button><p class="muted">Scopes granted: <span id="s"></span></p>
-  <p>Now go to PowerShell and paste it in place of <b>YOUR_CODE</b>. Do not share it in chat.</p>`;
+  <p>Next: open <a href="https://github.com/mpsidehustles21-lgtm/Stickfacts/actions/workflows/tiktok-connect.yml">Connect TikTok on GitHub</a>, click <b>Run workflow</b>, paste the code and run it. Do not share the code in chat.</p>`;
   document.getElementById("c").textContent=q.get("code");
   document.getElementById("s").textContent=q.get("scopes")||"";
   document.getElementById("cp").onclick=()=>{navigator.clipboard.writeText(q.get("code"));document.getElementById("cp").textContent="Copied ✔"};
