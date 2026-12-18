@@ -131,7 +131,13 @@ def tiktok_token():
     r = http("POST", "https://open.tiktokapis.com/v2/oauth/token/", {
         "client_key": k[0], "client_secret": k[1], "grant_type": "refresh_token", "refresh_token": k[2]})
     if "access_token" not in r:
-        raise RuntimeError(f"TikTok refresh failed: {r.get('error')} {r.get('error_description')}")
+        raise RuntimeError(f"TikTok refresh failed: {r.get('error')} {r.get('error_description')} (reconnect TikTok: docs/setup-tiktok.md)")
+    # TikTok can replace the refresh token on every refresh. Hand the new one to the workflow,
+    # which writes it back into the repository secret (never into the repository itself).
+    new = r.get("refresh_token")
+    if new and new != k[2] and os.environ.get("RUNNER_TEMP"):
+        with open(os.path.join(os.environ["RUNNER_TEMP"], "tt_new_refresh"), "w") as fh:
+            fh.write(new)
     return r["access_token"]
 
 

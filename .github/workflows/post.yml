@@ -30,6 +30,17 @@ jobs:
           TT_REFRESH_TOKEN: ${{ secrets.TT_REFRESH_TOKEN }}
           TT_PRIVACY: ${{ vars.TT_PRIVACY }}
         run: python uploader/post.py
+      - name: Keep the newest TikTok token in the repository secret
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GH_SECRETS_PAT }}
+        run: |
+          f="$RUNNER_TEMP/tt_new_refresh"
+          if [ -s "$f" ]; then
+            if [ -n "$GH_TOKEN" ]; then gh secret set TT_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" < "$f" && echo "TikTok token updated";
+            else echo "::warning::TikTok gave a new token but GH_SECRETS_PAT is not set, so it could not be saved"; fi
+            rm -f "$f"
+          fi
       - name: Save results
         run: |
           git config user.name "stickfacts-bot"

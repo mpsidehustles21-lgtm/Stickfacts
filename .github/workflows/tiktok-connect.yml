@@ -1,0 +1,33 @@
+name: Connect TikTok
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "Code from the Stick Facts TikTok sign-in page"
+        required: true
+permissions:
+  contents: read
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exchange code
+        env:
+          TT_CODE: ${{ inputs.code }}
+          TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
+          TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
+        run: |
+          echo "::add-mask::$TT_CODE"
+          python uploader/tt_connect.py
+      - name: Save to the repository secret
+        env:
+          GH_TOKEN: ${{ secrets.GH_SECRETS_PAT }}
+        run: |
+          f="$RUNNER_TEMP/tt_new_refresh"
+          if [ -z "$GH_TOKEN" ]; then echo "::error::Add the GH_SECRETS_PAT secret first (docs/setup-tiktok.md)"; rm -f "$f"; exit 1; fi
+          gh secret set TT_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" < "$f" && echo "Saved."
+          rm -f "$f"
