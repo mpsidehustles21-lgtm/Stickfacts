@@ -36,6 +36,7 @@ Work in `engine/<slug>/`. Reference examples: `engine/2026-12-18-am-cleopatra/` 
   - Until each slot has been used 4 times: rotate through the slots in order (look at earlier `posts/*.json` to see which were used).
   - After that: compare average YouTube views per slot in `posts/stats.json` (only videos at least 48 h old). Use the best morning and best night slot most days, but 1 day in 4 try another slot.
   - Add a random 0-20 minutes to the time.
+- GitHub's scheduled uploader check often runs 30-60+ minutes late. So after queueing, schedule a message to this session (send_later) for 2 minutes after each post time; when it arrives, if that post has no `.result.json` yet, start the uploader by committing a small change to its `posts/*.json` (e.g. a `note` field) and pushing.
 - Append both videos to `docs/made.md` (date, slug, fact, slot) and commit + push to `main`. The GitHub Actions workflow posts them when due.
 
 ## 5. Report
