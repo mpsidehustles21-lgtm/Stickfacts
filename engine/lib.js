@@ -39,6 +39,10 @@ function face(p){
   if(p.mouth==="o") g+=`<ellipse cx="0" cy="${my+4}" rx="14" ry="18" fill="${INK}"/>`;
   if(p.mouth==="shock") g+=`<path d="M-26 ${my-8} Q0 ${my-16} 26 ${my-8} Q22 ${my+34} 0 ${my+34} Q-22 ${my+34} -26 ${my-8}Z" fill="${INK}"/><path d="M-12 ${my+24} Q0 ${my+16} 12 ${my+24}" stroke="#d9534f" stroke-width="8" fill="none" stroke-linecap="round"/>`;
   if(p.mouth==="tired") g+=`<path d="M-24 ${my+12} Q0 ${my-2} 24 ${my+12}" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  if(p.mouth==="talk"){ const o=clamp(p.open||0); // lip-sync: open amount 0..1
+    if(o<.12) g+=`<path d="M-30 ${my-4} Q0 ${my+22} 30 ${my-4}" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+    else { const w=26-o*6, h=8+o*30; g+=`<path d="M${-w} ${my-2} Q0 ${my+4} ${w} ${my-2} Q${w*.8} ${my+h} 0 ${my+h} Q${-w*.8} ${my+h} ${-w} ${my-2}Z" fill="${INK}"/>`;
+      if(o>.45) g+=`<path d="M-10 ${my+h-6} Q0 ${my+h-14} 10 ${my+h-6}" stroke="#d9534f" stroke-width="7" fill="none" stroke-linecap="round"/>`; } }
   if(p.mouth==="yawn") g+=`<ellipse cx="0" cy="${my+10}" rx="20" ry="28" fill="${INK}"/>`;
   return g;
 }
@@ -65,7 +69,11 @@ function stick(c){
   }
   g+=`<g transform="translate(${lean*1.5} ${headY}) rotate(${c.tilt||0})">`;
   g+=`<circle r="${R}" fill="#fff" stroke="${INK}" stroke-width="9"/>`;
-  g+=face(c.face);
+  let fc=c.face;
+  if(c.t!==undefined){ fc=Object.assign({},fc);
+    if(c.talk!==false&&fc.mouth==="smile"&&speaking(c.t)) { fc.mouth="talk"; fc.open=talkOpen(c.t); }
+    const ph=(c.t+(c.x%7)*.37)%3.4; if(ph<.14&&!fc.dizzy) fc.lid=Math.max(fc.lid||0,1-Math.abs((ph-.07)/.07)); }
+  g+=face(fc);
   g+=`</g></g>`;
   return g;
 }
@@ -99,6 +107,7 @@ function label(x,y,txt,sc,color){
 }
 
 function captions(t){
+  if(T.segs&&T.segs.length&&T.segs[0].words) return captions2(t);
   let out="";
   for(const sg of (T.segs||[])){
     if(t<sg.start||t>sg.end+0.25) continue;
@@ -117,3 +126,33 @@ function captions(t){
   return out;
 }
 
+
+// ---------- v2 helpers ----------
+function talkOpen(t){ const e=T.env; if(!e) return 0; const i=t*30, a=e[Math.floor(i)]||0, b=e[Math.floor(i)+1]||0; return clamp(lerp(a,b,i%1)*1.15); }
+function speaking(t){ for(const sg of (T.segs||[])) if(t>=sg.start-.05&&t<=sg.end+.05) return true; return false; }
+function segAt(t){ let k=-1; (T.segs||[]).forEach((sg,i)=>{ if(t>=sg.start-.2) k=i; }); return k; }
+// Camera: gentle punch-in on every new line, slow drift, optional shakes [[time,strength]] and focus points [[time,x,y,zoom]].
+function cam(t,o){ o=o||{}; const i=segAt(t); let z=1, fx=o.cx||540, fy=o.cy||960;
+  if(i>=0){ const k=ease(prog(t,T.segs[i].start-.15,T.segs[i].start+.25)); const zs=[1,1.06,1.02,1.08]; const prev=i>0?zs[(i-1)%4]:1; z=lerp(prev,zs[i%4],k); }
+  for(const f of (o.focus||[])){ const k=ease(prog(t,f[0],f[0]+.5)); const k2=f[4]!==undefined?1-ease(prog(t,f[4],f[4]+.5)):1; const kk=k*k2; fx=lerp(fx,f[1],kk); fy=lerp(fy,f[2],kk); z*=lerp(1,f[3],kk); }
+  z*=1+.012*Math.sin(t*.7); let sx=Math.sin(t*.5)*6, sy=Math.cos(t*.43)*5;
+  for(const [st,str] of (o.shake||[])){ const k=prog(t,st,st+.35); if(k>0&&k<1){ const a=(1-k)*str*22; sx+=Math.sin(t*93)*a; sy+=Math.cos(t*71)*a; } }
+  return `translate(${540+sx} ${960+sy}) scale(${z}) translate(${-fx} ${-fy+(fy-960)*0})`; }
+// Hand-drawn line wobble ("boil"): put boilDefs(t) inside <defs>, then filter="url(#boil)" on the drawing group.
+function boilDefs(t){ const seed=Math.floor(t*8)%5+1; return `<filter id="boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="${seed}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>`; }
+// Progress bar along the bottom (keeps people watching to the end)
+function progressBar(t){ const k=clamp(t/(T.dur||1)); return `<rect x="0" y="1904" width="1080" height="16" fill="#000" opacity=".12"/><rect x="0" y="1904" width="${1080*k}" height="16" fill="${Y}"/>`; }
+
+function captions2(t){
+  for(const sg of T.segs){
+    if(t<sg.start-.05||t>sg.end+.3) continue;
+    const W=sg.words, chunks=[]; let cur=[];
+    for(const w of W){ const txt=cur.map(x=>x[0]).join(" "); if(cur.length&&(txt+" "+w[0]).length>17){chunks.push(cur);cur=[];} cur.push(w); } if(cur.length) chunks.push(cur);
+    let ch=chunks[0]; for(const c of chunks) if(t>=c[0][1]-.05) ch=c;
+    const k=pop(prog(t,ch[0][1]-.05,ch[0][1]+.12));
+    let sp=""; for(const w of ch){ const emph=/^\*.*\*[^\w]*$/.test(w[0]); const word=w[0].replace(/\*/g,"").toUpperCase(); const now=t>=w[1]&&t<w[2]+.04;
+      sp+=`<tspan fill="${now||emph?Y:"#fff"}" ${now?'font-size="86"':''}>${word} </tspan>`; }
+    return `<g transform="translate(540 1715) scale(${0.85+0.15*k}) rotate(${(segAt(t)%2?1:-1)*1.2})"><text text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="76" stroke="${INK}" stroke-width="18" paint-order="stroke" stroke-linejoin="round">${sp}</text></g>`;
+  }
+  return "";
+}
