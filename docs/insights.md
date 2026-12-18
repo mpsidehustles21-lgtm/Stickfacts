@@ -2,6 +2,21 @@
 
 Owner-reported numbers until the stats connection is set up. Newest first.
 
+- 2026-12-18 20:30 UTC+2, owner screenshots (first full stats check):
+  | Video | YouTube | Instagram | TikTok |
+  |---|---|---|---|
+  | Octopus 3 hearts (v1, 1d) | 1K, 7 likes | 134 | 126 |
+  | Shortest war (v1, 1d) | 697, 7 likes | - | 140 |
+  | Sea otters (v1, 1d) | 965, 3 likes | 119 | 134 |
+  | Cleopatra vs Moon (v4, 11-12h) | 240 | **1.3K, 17 likes, 6 shares** | 168 |
+  | Wombat cubes (v4, 1h) | 242 | 6 | 41 |
+  Lessons:
+  - Instagram: the comparison video got ~10x the others, driven by shares. Shares = reach there. Keep comparisons daily.
+  - YouTube: the first three (white background) videos reached 700-1K in their first day; Cleopatra is at 240 after 11h.
+    Too early to blame the v4 style (YouTube often pushes Shorts in waves). Re-check at 24-48h before changing anything.
+  - Zero comments on every platform: every caption must end with an easy question to answer.
+  - TikTok: 0 followers and no bio yet; views ~120-170 per video is a normal new-account baseline.
+
 - 2026-12-18: **Cleopatra vs the Moon** (morning, v4 style) = best video so far, **~1.5k views on Instagram** within hours.
   Likely why: a "that can't be right" comparison of famous things, a clear visual (timeline + brackets), history topic, strong 2-line hook.
   Do more of: surprising time/size/number comparisons between famous things ("X is closer to Y than Z", "X is older than Y", "all of X fits inside Y"), shown with a simple visual comparison.
