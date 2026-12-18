@@ -74,6 +74,9 @@ function stick(c){
     if(c.talk!==false&&fc.mouth==="smile"&&speaking(c.t)) { fc.mouth="talk"; fc.open=talkOpen(c.t); }
     const ph=(c.t+(c.x%7)*.37)%3.4; if(ph<.14&&!fc.dizzy) fc.lid=Math.max(fc.lid||0,1-Math.abs((ph-.07)/.07)); }
   g+=face(fc);
+  if(c.glasses){ for(const sx of [-34,34]) g+=`<circle cx="${sx}" cy="-10" r="40" fill="none" stroke="${INK}" stroke-width="7"/>`; g+=`<path d="M-6 -14 Q0 -20 6 -14" stroke="${INK}" stroke-width="7" fill="none"/>`; }
+  if(c.tuft) g+=`<path d="M-20 -136 q-10 -40 10 -60 M0 -139 q0 -45 25 -55 M18 -136 q15 -30 40 -30" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+  if(c.cap) g+=`<path d="M-112 -84 Q-114 -152 0 -155 Q114 -152 112 -84 Z" fill="${c.cap}" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/><path d="M40 -90 Q150 -104 196 -74 Q140 -68 40 -84 Z" fill="${c.cap}" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/><circle cx="0" cy="-156" r="12" fill="${INK}"/>`;
   g+=`</g></g>`;
   return g;
 }
@@ -156,3 +159,38 @@ function captions2(t){
   }
   return "";
 }
+
+// ---------- v3: acting ----------
+const POSES={
+  idle:{l:[12,6],r:[12,6]}, point:{l:[12,6],r:[95,88]}, pointUp:{l:[12,6],r:[160,175]},
+  up:{l:[150,165],r:[150,165]}, shrug:{l:[50,140],r:[50,140]}, think:{l:[22,-88],r:[75,-170]},
+  facepalm:{l:[22,-88],r:[60,-150]}, crossed:{l:[22,-92],r:[22,-92]}, hips:{l:[42,-42],r:[42,-42]},
+  wave:{l:[12,6],r:[100,150]}, present:{l:[70,100],r:[70,100]}
+};
+// keys: [[time,"pose"],...] -> arms, springy blend (overshoot) over 0.28 s; "wave" wiggles.
+function poseAt(t,keys){ let prev=POSES[keys[0][1]], cur=POSES[keys[0][1]], t0=-9, name="idle";
+  for(const [kt,n] of keys){ if(t>=kt){ prev=cur; cur=POSES[n]; t0=kt; name=n; } }
+  const k=pop(prog(t,t0,t0+.28)); const mix=(a,b)=>[lerp(a[0],b[0],k),lerp(a[1],b[1],k)];
+  const arms={l:mix(prev.l,cur.l), r:mix(prev.r,cur.r)};
+  if(name==="wave") arms.r=[arms.r[0],arms.r[1]+Math.sin(t*12)*24*k];
+  return arms; }
+// Squash & stretch jumps: jumps [[time,height]]. Wraps stick() output.
+function actor(c,jumps){ let jy=0, sx=1, sy=1;
+  for(const [jt,h] of (jumps||[])){
+    const pre=prog(c.t,jt-.14,jt), air=prog(c.t,jt,jt+.5), land=prog(c.t,jt+.5,jt+.66);
+    if(c.t>jt-.14&&c.t<jt){ const q=Math.sin(pre*Math.PI); sx+=.10*q; sy-=.12*q; }
+    if(air>0&&air<1){ jy+=h*4*air*(1-air); sx-=.05; sy+=.08; }
+    if(land>0&&land<1){ const q=Math.sin(land*Math.PI); sx+=.12*q; sy-=.14*q; }
+  }
+  const X=c.x, G=c.ground; return `<g transform="translate(${X} ${G-jy}) scale(${sx} ${sy}) translate(${-X} ${-G})">`+stick(c)+`</g>`; }
+
+// Reaction effects (k = 0..1 visibility/scale)
+function exclaim(x,y,k,ch){ if(k<=.01) return ""; return `<g transform="translate(${x} ${y}) scale(${k}) rotate(${Math.sin(k*9)*6})"><text text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="150" fill="${Y}" stroke="${INK}" stroke-width="12" paint-order="stroke">${ch||"!"}</text></g>`; }
+function sweat(x,y,k){ if(k<=.01) return ""; return `<g transform="translate(${x} ${y+k*20}) scale(${Math.min(1,k*1.5)})" opacity="${Math.min(1,(1-k)*3)}"><path d="M0 -30 Q22 0 14 14 Q0 28 -14 14 Q-22 0 0 -30Z" fill="#7cc7f0" stroke="${INK}" stroke-width="5"/></g>`; }
+function stars(x,y,k,t){ if(k<=.01) return ""; let g=""; for(let i=0;i<3;i++){ const a=t*3+i*2.09; g+=`<g transform="translate(${x+Math.cos(a)*90} ${y+Math.sin(a)*30}) scale(${k}) rotate(${t*200})"><path d="M0 -24 L7 -7 L24 -7 L10 4 L15 22 L0 11 L-15 22 L-10 4 L-24 -7 L-7 -7Z" fill="${Y}" stroke="${INK}" stroke-width="4"/></g>`; } return g; }
+function burst(x,y,k){ if(k<=.01||k>=1) return ""; let g=""; for(let i=0;i<10;i++){ const a=i*36*Math.PI/180, r1=60+k*80, r2=r1+40*(1-k); g+=`<line x1="${x+Math.cos(a)*r1}" y1="${y+Math.sin(a)*r1}" x2="${x+Math.cos(a)*r2}" y2="${y+Math.sin(a)*r2}" stroke="${INK}" stroke-width="9" stroke-linecap="round" opacity="${1-k}"/>`; } return g; }
+// Speech bubble; tail points down toward (x+tx, y+ty)
+function bubble(x,y,txt,k,tx,ty,fs){ if(k<=.01) return ""; fs=fs||58; const w=Math.max(160,txt.length*fs*.66+60), h=fs*1.7;
+  tx=tx===undefined?-40:tx; ty=ty===undefined?110:ty;
+  return `<g transform="translate(${x} ${y}) scale(${k})"><path d="M${-w/2+30} ${-h/2} H${w/2-30} Q${w/2} ${-h/2} ${w/2} ${-h/2+30} V${h/2-30} Q${w/2} ${h/2} ${w/2-30} ${h/2} H${tx+30} L${tx} ${ty} L${tx-10} ${h/2} H${-w/2+30} Q${-w/2} ${h/2} ${-w/2} ${h/2-30} V${-h/2+30} Q${-w/2} ${-h/2} ${-w/2+30} ${-h/2}Z" fill="#fff" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><text text-anchor="middle" y="${fs*.36}" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="${fs}" fill="${INK}">${txt}</text></g>`; }
+const vis=(t,a,b,fade)=>pop(prog(t,a,a+.25))*(b===undefined?1:1-ease(prog(t,b,b+(fade||.2))));
