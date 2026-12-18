@@ -3,17 +3,29 @@ script.json: {"voice":"am_puck","speed":1.1,"lines":[{"say":"spoken text","cap":
 Run from the video folder: python3 ../tools/voice.py
 """
 import json, re, numpy as np, soundfile as sf
-from kokoro_onnx import Kokoro
+import os, subprocess
 SR = 24000
 sc = json.load(open("script.json"))
-k = Kokoro("/home/user/kokoro/kokoro-v1.0.onnx", "/home/user/kokoro/voices-v1.0.bin")
+engine = sc.get("engine", "chatterbox")
+if engine == "chatterbox":   # natural voice; falls back to Kokoro if it fails
+    here = os.path.dirname(os.path.abspath(__file__))
+    r = subprocess.run(["/home/user/cbenv/bin/python", os.path.join(here, "cb_lines.py")], env={**os.environ, "HF_HUB_DISABLE_XET": "1"})
+    if r.returncode != 0 or not os.path.exists(f"lines/{len(sc['lines'])-1:02d}.wav"):
+        print("Chatterbox failed, using Kokoro"); engine = "kokoro"
+if engine == "kokoro":
+    from kokoro_onnx import Kokoro
+    k = Kokoro("/home/user/kokoro/kokoro-v1.0.onnx", "/home/user/kokoro/voices-v1.0.bin")
 voice, base = sc.get("voice", "am_puck"), sc.get("speed", 1.1)
 lang = "en-gb" if voice.startswith("b") else "en-us"
 audio, segs, t = [np.zeros(int(SR * .3), np.float32)], [], .3
 for i, ln in enumerate(sc["lines"]):
     sp = base * (1.06 if i % 2 else 1.0) * ln.get("speedx", 1)   # small pace changes sound less robotic
-    a, _ = k.create(ln["say"], voice=voice, speed=sp, lang=lang)
-    a = a.astype(np.float32)
+    if engine == "kokoro":
+        a, _ = k.create(ln["say"], voice=voice, speed=sp, lang=lang)
+    else:
+        a, lsr = sf.read(f"lines/{i:02d}.wav", dtype="float32")
+        if lsr != SR: a = np.interp(np.arange(int(len(a) * SR / lsr)) / SR, np.arange(len(a)) / lsr, a)
+    a = np.asarray(a, dtype=np.float32)
     # trim silence at the ends so timings are tight
     nz = np.where(np.abs(a) > .01)[0]
     a = a[max(nz[0] - 600, 0): nz[-1] + 1200] if len(nz) else a

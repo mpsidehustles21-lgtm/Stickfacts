@@ -59,7 +59,7 @@ music /= np.abs(music).max() + 1e-9
 venv = np.convolve(np.abs(v), np.ones(int(SR*.15)) / int(SR*.15), "same")
 venv = np.pad(venv, (0, N - len(venv)))
 duck = 1 - .55 * np.clip(venv / (np.percentile(venv, 90) + 1e-9), 0, 1)
-music *= duck * .16
+music *= duck * .136   # owner: 15% quieter than .16
 
 # ---------- sound effects ----------
 def sfx(kind):
