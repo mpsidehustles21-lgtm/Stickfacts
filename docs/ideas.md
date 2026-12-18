@@ -3,6 +3,7 @@
 ## Next up (make these first, in this order; remove a line once made)
 
 ## Backlog
+- Comparison ideas (like the Cleopatra hit): Oxford University is older than the Aztec Empire; woolly mammoths were still alive when the Great Pyramid was built; the T. rex lived closer in time to us than to the Stegosaurus; Nintendo was founded before the Ottoman Empire ended (1889 vs 1922); you could fit all the planets between the Earth and the Moon; Saturn would float in a big enough bathtub (less dense than water)
 
 - More trees on Earth (~3 trillion) than stars in the Milky Way (100-400 billion)
 - Lightning is about 5x hotter than the Sun's surface
