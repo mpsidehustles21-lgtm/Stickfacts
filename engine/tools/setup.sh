@@ -18,3 +18,9 @@ sed -i 's/mel_spec = self._mel_filters.to(self.device) @ magnitudes$/mel_spec = 
 sed -i 's/_, (hidden, _) = self.lstm(mels)$/_, (hidden, _) = self.lstm(mels.float())/' $SP/chatterbox/models/voice_encoder/voice_encoder.py
 # Download the model now (Hugging Face; plain HTTP mode)
 HF_HUB_DISABLE_XET=1 /home/user/cbenv/bin/python -c "from chatterbox.tts_turbo import ChatterboxTurboTTS as M; M.from_pretrained(device='cpu'); print('chatterbox ready')"
+# Free AI backgrounds (LCM Dreamshaper v7, MIT licence) in their own venv; reuses torch from cbenv
+if [ ! -x /home/user/imgenv/bin/python ]; then
+  python3 -m venv /home/user/imgenv
+  /home/user/imgenv/bin/pip install -q "diffusers>=0.31" "transformers>=4.45,<5" accelerate safetensors pillow
+fi
+HF_HUB_DISABLE_XET=1 /home/user/imgenv/bin/python -c "from diffusers import DiffusionPipeline as P; P.from_pretrained('SimianLuo/LCM_Dreamshaper_v7'); print('backgrounds ready')"

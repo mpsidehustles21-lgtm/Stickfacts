@@ -4,7 +4,7 @@ The channel owner asked for this: **make 2 new videos every day, any kind of fac
 
 ## 1. Set up (fresh container)
 - Repository: `mpsidehustles21-lgtm/Stickfacts` (attach with push access, clone to `/home/user/stickfacts-repo`).
-- Voice + tools: run `bash engine/tools/setup.sh` (installs the natural voice, Chatterbox Turbo, in `/home/user/cbenv`, plus Kokoro as a fallback; ~5-10 min). Needs Hugging Face access, which this environment allows.
+- Voice, backgrounds + tools: run `bash engine/tools/setup.sh` (natural voice Chatterbox Turbo in `/home/user/cbenv`, Kokoro fallback, and the free local background generator in `/home/user/imgenv`; ~10-15 min). Needs Hugging Face access, which this environment allows. Use `HF_HUB_DISABLE_XET=1` for any Hugging Face download.
 - Rendering: Playwright + Chromium are pre-installed; `ffmpeg` too.
 
 ## 2. Pick 2 facts
@@ -13,14 +13,18 @@ The channel owner asked for this: **make 2 new videos every day, any kind of fac
 - Only facts that are true and well-sourced. Check each one (web search if available). Prefer surprising, visual, "wait, what?" facts; avoid gore, tragedy played for laughs, politics, and medical advice.
 - Look at `posts/stats.json` (YouTube views per video) once it exists: make more of the kinds of topics that get the most views.
 
-## 3. Make each video (25-35 s, 9:16) — "v2" style, approved by the owner 2026-12-18
-Work in `engine/<slug>/`. `engine/otters_v2/` is the reference example: copy its structure.
-- **Script** `script.json`: `{"mood":"upbeat","lines":[{"say":"...","cap":"..."}]}`. 5-8 short lines written the way a person talks (contractions, "Okay...", "Why?", "Like, actual cubes!"; no textbook phrasing). Line 1 is the hook. Last line: "Follow for more Stick Facts!". `say` = spoken text (numbers/years as words); `cap` = caption text with digits, and wrap 1-3 key words in `*stars*` to make them yellow. `mood`: `upbeat` (default), `chill` or `mystery`.
-- **Voice**: `python3 ../tools/voice.py` -> `voice.wav` + `timing.json` (line + word times + mouth envelope). It uses the natural voice (reference `engine/voices/ref_puck.wav`) and falls back to Kokoro by itself.
-- **Scene** `scene.html` using `../lib.js`. Required v2 features (see `engine/otters_v2/scene.html`):
-  - `const CAM=cam(t,{focus:[[start,x,y,zoom,end]],shake:[[time,strength]]})`; wrap all the drawing in `<g transform="${CAM}"><g filter="url(#boil)">...</g></g>` and put `${boilDefs(t)}` in `<defs>`. Keep the STICK FACTS pill, `captions(t)` and `progressBar(t)` outside the camera group.
-  - Pass `t` to every `stick({...,t})` so it lip-syncs and blinks (mouth `smile` becomes talking while the voice speaks).
-  - Something should move or change every 2-3 seconds: props popping in, the narrator reacting (pose/face changes), a camera focus on the key object, a shake on the big reveal. Reuse helpers from `engine/octopus`, `engine/war`, `engine/otters_v2` (tag, bigText, clock, heart, otter...). House style: white-grey background, black line art, mustard-yellow `#F2B705`, "FOLLOW FOR MORE" ending with a wave. Keep zooms gentle (<= 1.06) so nothing important leaves the frame.
+## 3. Make each video (25-35 s, 9:16) — "v4" style, approved by the owner 2026-12-18
+Work in `engine/<slug>/`. Reference examples: `engine/2026-12-18-am-cleopatra/` (timeline + background switch) and `engine/otters_v4/`. Copy their structure. The owner's reference look: painted cartoon backgrounds, big shaded stick-figure heads, characters framed from the knees up, lots of reactions.
+- **Script** `script.json`: `{"mood":"upbeat"|"chill"|"mystery","lines":[{"say":"...","cap":"..."}]}`. 5-8 short lines written the way a person talks (contractions, "Okay...", "Why?", "Like, actual cubes!"; no textbook phrasing). Line 1 is the hook. Last line: "Follow for more Stick Facts!". `say` = spoken text (numbers/years as words); `cap` = caption text with digits; wrap 1-3 key words in `*stars*` to make them yellow.
+- **Voice**: `python3 ../tools/voice.py` -> `voice.wav` + `timing.json` (natural voice, Kokoro fallback).
+- **Backgrounds** (free, ~40 s each): 1-3 per video that fit the fact, e.g. `HF_HUB_DISABLE_XET=1 /home/user/imgenv/bin/python ../tools/bg.py bg_main.png "cartoon desert landscape, three pyramids on the horizon, ..." 11`. Describe a simple place with no people. Look at each one; if it has odd objects, people or a realistic look, try another seed and pick the best. Commit the chosen PNGs with the scene.
+- **Scene** `scene.html` using `../lib.js`. Required:
+  - In `<defs>`: `${boilDefs(t)}${headDefs()}`. Background inside the camera group, scaled up so camera moves never show an edge: `` `<g transform="translate(540 960) scale(1.22) translate(-540 -960)">`+bgImage("bg_main.png",.03)+`</g>` ``. Cross-fade to a second background with an opacity group when the story moves somewhere else.
+  - Camera: `cam(t,{focus:[[start,540,930,1.02,end]],shake:[[time,strength]]})`. Zoom only (keep x = 540), zoom <= 1.03, so nothing gets cropped.
+  - Two characters, framed from the knees up: narrator `actor({x:200,ground:2060,...,t,cap:Y,hs:1.2,shade:true,hands:true},jumps)` scaled .95 on the left; the sceptic `actor({x:890,ground:2080,...,t,talk:false,glasses:true,tuft:true,hs:1.2,shade:true,hands:true},jumps)` scaled .88 on the right. Use `poseAt(t,[[time,"pose"],...])` (point, pointUp, up, shrug, think, facepalm, crossed, hips, wave, present) and face changes; pass `t` so the narrator lip-syncs and both blink.
+  - The sceptic reacts every few seconds: `bubble()` ("WAIT, WHAT?!", "WHY?", "NO WAY!"), `exclaim()`, `sweat()`, `stars()`, jumps. Bubbles go above their head (y ~1010-1080).
+  - The fact itself is shown in the upper-middle area (y 250-1000): icons, a timeline, a counter, a comparison, a magnifier... on a semi-transparent white panel if the background is busy. Something new appears every 2-3 seconds.
+  - Hook: frame 1 already shows a big 2-line title (white + yellow, thick black outline) over the finished picture; the end returns to the same picture and title so the video loops. `vignette()` after the camera group; then the STICK FACTS pill, `captions(t)` and `progressBar(t)`.
 - **Sound**: write `cues.json` with sound effects at the moments things appear: `[[time,"pop"|"whoosh"|"boing"|"ding"|"tick"|"swoosh_up"],...]` (times from `timing.json`; a whoosh into each new line is added automatically). Then `python3 ../tools/mix.py` -> `mix.wav` (voice + made-from-scratch music + effects; no copyrighted audio).
 - Check stills (`STILLS=... node ../render.js stills`) and fix overlaps, then `node ../render.js video` and encode **with `mix.wav`**: `ffmpeg -framerate 30 -i fr/%05d.jpg -i mix.wav -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart out.mp4`. Do not commit `fr/`, stills, `lines/` or wav files.
 

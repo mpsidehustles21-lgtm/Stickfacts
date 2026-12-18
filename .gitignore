@@ -3,3 +3,5 @@ still_*.png
 lines/
 engine/*/voice.wav
 engine/*/mix.wav
+engine/tools/__pycache__/
+engine/*/timing.json
