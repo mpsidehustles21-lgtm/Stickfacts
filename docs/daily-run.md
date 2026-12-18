@@ -4,7 +4,7 @@ The channel owner asked for this: **make 2 new videos every day, any kind of fac
 
 ## 1. Set up (fresh container)
 - Repository: `mpsidehustles21-lgtm/Stickfacts` (attach with push access, clone to `/home/user/stickfacts-repo`).
-- Voice: `pip install kokoro-onnx soundfile`, then download `kokoro-v1.0.onnx` and `voices-v1.0.bin` from `https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/` into `/home/user/kokoro`. Voice `am_michael`, speed 1.05.
+- Voice: `pip install kokoro-onnx soundfile`, then download `kokoro-v1.0.onnx` and `voices-v1.0.bin` from `https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/` into `/home/user/kokoro`. Voice `am_puck`, speed 1.1 (the owner picked it on 2026-12-18; alternate lines at x1.08 speed and put ~0.18 s pauses between lines so it sounds less robotic).
 - Rendering: Playwright + Chromium are pre-installed; `ffmpeg` too.
 
 ## 2. Pick 2 facts
@@ -14,7 +14,7 @@ The channel owner asked for this: **make 2 new videos every day, any kind of fac
 - Look at `posts/stats.json` (YouTube views per video) once it exists: make more of the kinds of topics that get the most views.
 
 ## 3. Make each video (25-35 s, 9:16)
-- Script: 5-8 short lines. Line 1 is the hook (the surprising claim). Last line: "Follow for more Stick Facts!". Spell numbers/years as words in the voice text, but show digits in captions (see `engine/war` for the speak/caption split).
+- Script: 5-8 short lines, written the way a person talks (contractions, "Okay...", "Like, actual cubes!", short punchy sentences; no textbook phrasing). Line 1 is the hook (the surprising claim). Last line: "Follow for more Stick Facts!". Spell numbers/years as words in the voice text, but show digits in captions (see `engine/war` for the speak/caption split).
 - Scene: `engine/<slug>/scene.html` using `../lib.js` (stick figure with faces, poses, sit, captions). Reuse helpers from `engine/octopus` and `engine/war` (tag, bigText, clock, heart, drop...). House style: white-grey background, black line art, mustard-yellow `#F2B705` accent, "STICK FACTS" pill at the top, pop-up captions at the bottom, "FOLLOW FOR MORE" ending with a wave.
 - Check stills (`STILLS=... node ../render.js stills`) and fix overlaps before the full render (`node ../render.js video`), then encode with ffmpeg (see `engine/README.md`). Do not commit `fr/` frames or stills.
 
