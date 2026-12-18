@@ -5,5 +5,17 @@
   "mode": "inbox_draft",
   "publish_id": "v_inbox_file~v2.7720704104615708673",
   "note": "Open TikTok inbox notification to finish posting; paste the caption from posts/*.json"
+ },
+ "youtube": {
+  "ok": true,
+  "at": "2026-12-18T20:53:01.498707+00:00",
+  "id": "5hVnYXwn2q4",
+  "url": "https://youtube.com/shorts/5hVnYXwn2q4",
+  "privacy": "public"
+ },
+ "instagram": {
+  "ok": true,
+  "at": "2026-12-18T20:53:01.498707+00:00",
+  "id": "17925906528534222"
  }
 }
