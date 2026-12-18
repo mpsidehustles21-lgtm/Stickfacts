@@ -1,9 +1,11 @@
 # Idea backlog (verified-sounding; re-check before making)
 
 ## Next up (make these first, in this order; remove a line once made)
+- (owner's idea) **Apple once had more cash than the U.S. government**: in late July 2011 Apple held about $76 billion in cash and securities, while the U.S. Treasury's operating cash balance fell to about $74 billion during the debt-ceiling standoff. Comparison format (two money piles / bars), hook "APPLE vs THE USA?!". Say "for a few days in 2011" and "the Treasury's cash balance" so it stays accurate.
+- (owner's idea) **The debt trap of minimum payments**: owe $5,000 on a credit card at about 22% interest and pay only the minimum (interest + 1%, at least $25) and it takes about 19 years to clear and you pay about $8,000 in interest, so $13,000 in total. Visual: a long timeline or the bill growing; say "on a typical card" since terms vary. Educational fact only, no financial advice. Ending tip: paying more than the minimum cuts years off.
 
 ## Backlog
-- Comparison ideas (like the Cleopatra hit): Oxford University is older than the Aztec Empire; woolly mammoths were still alive when the Great Pyramid was built; the T. rex lived closer in time to us than to the Stegosaurus; Nintendo was founded before the Ottoman Empire ended (1889 vs 1922); you could fit all the planets between the Earth and the Moon; Saturn would float in a big enough bathtub (less dense than water)
+- Comparison ideas (like the Cleopatra hit): Oxford University is older than the Aztec Empire; woolly mammoths were still alive when the Great Pyramid was built; Nintendo was founded before the Ottoman Empire ended (1889 vs 1922); you could fit all the planets between the Earth and the Moon; Saturn would float in a big enough bathtub (less dense than water)
 
 - More trees on Earth (~3 trillion) than stars in the Milky Way (100-400 billion)
 - Lightning is about 5x hotter than the Sun's surface
