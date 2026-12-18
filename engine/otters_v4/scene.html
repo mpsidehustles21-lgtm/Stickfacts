@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;background:#fff;overflow:hidden}svg{display:block}</style></head>
+<body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../lib.js"></script>
+<script>
+const SEA="#9fd3f0", SEAD="#5aaed8", FUR="#8a5a3b", FURL="#a97a55", HEAD="#a06b47", KELP="#3c9a4c";
+const F='font-family="Arial Black, Arial, sans-serif" font-weight="900"';
+const SURF=1180;
+function tag(x,y,txt,sc,bg,fg,fs){fs=fs||44;const w=txt.length*fs*.68+50;
+  return `<g transform="translate(${x} ${y}) scale(${sc})"><rect x="${-w/2}" y="${-fs*.8}" width="${w}" height="${fs*1.3}" rx="${fs*.65}" fill="${bg}" stroke="${INK}" stroke-width="5"/><text text-anchor="middle" y="${fs*.28}" ${F} font-size="${fs}" fill="${fg}">${txt}</text></g>`;}
+function bigText(x,y,txt,sc,fs,color){fs=fs||110;const w=txt.length*fs*.62;
+  return `<g transform="translate(${x} ${y}) scale(${sc})"><text text-anchor="middle" ${F} font-size="${fs}" fill="${color||INK}" stroke="#fff" stroke-width="14" paint-order="stroke">${txt}</text><rect x="${-w/2}" y="${fs*.2}" width="${w}" height="16" rx="8" fill="${Y}"/></g>`;}
+const HEART="M0 35 C-70 -5 -45 -65 0 -30 C45 -65 70 -5 0 35Z";
+
+function otter(x,y,sc,flip,sleep){
+  let g=`<g transform="translate(${x} ${y}) scale(${flip?-sc:sc} ${sc})">`;
+  g+=`<path d="M-115 -5 Q-170 -10 -215 -30 Q-175 12 -110 18Z" fill="${FUR}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`;
+  g+=`<ellipse cx="-90" cy="-52" rx="16" ry="24" fill="#5a3a26" stroke="${INK}" stroke-width="5" transform="rotate(-20 -90 -52)"/><ellipse cx="-60" cy="-56" rx="16" ry="24" fill="#5a3a26" stroke="${INK}" stroke-width="5" transform="rotate(10 -60 -56)"/>`;
+  g+=`<ellipse cx="0" cy="0" rx="125" ry="48" fill="${FUR}" stroke="${INK}" stroke-width="7"/>`;
+  g+=`<ellipse cx="10" cy="-20" rx="88" ry="22" fill="${FURL}"/>`;
+  g+=`<circle cx="108" cy="-78" r="13" fill="${HEAD}" stroke="${INK}" stroke-width="5"/><circle cx="160" cy="-82" r="13" fill="${HEAD}" stroke="${INK}" stroke-width="5"/>`;
+  g+=`<circle cx="135" cy="-35" r="55" fill="${HEAD}" stroke="${INK}" stroke-width="7"/>`;
+  g+=`<ellipse cx="148" cy="-18" rx="40" ry="30" fill="#f1e0c8"/>`;
+  if(sleep){ g+=`<path d="M112 -48 q10 8 20 0 M146 -50 q10 8 20 0" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/>`; }
+  else { g+=`<circle cx="122" cy="-48" r="8" fill="${INK}"/><circle cx="156" cy="-50" r="8" fill="${INK}"/><circle cx="125" cy="-51" r="3" fill="#fff"/><circle cx="159" cy="-53" r="3" fill="#fff"/>`; }
+  g+=`<ellipse cx="146" cy="-26" rx="11" ry="8" fill="${INK}"/><path d="M138 -12 q8 8 16 0" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  g+=`<path d="M168 -20 l40 -8 M168 -14 l40 4 M124 -20 l-40 -8" stroke="${INK}" stroke-width="3" stroke-linecap="round" opacity=".7"/>`;
+  return g+`</g>`;
+}
+function arm(x1,y1,x2,y2){return `<path d="M${x1} ${y1} Q${(x1+x2)/2} ${Math.min(y1,y2)-30} ${x2} ${y2}" stroke="${FUR}" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M${x1} ${y1} Q${(x1+x2)/2} ${Math.min(y1,y2)-30} ${x2} ${y2}" stroke="${INK}" stroke-width="28" fill="none" stroke-linecap="round" opacity="0"/>`;}
+function water(t){
+  let d=`M330 ${SURF}`;
+  for(let x=330;x<=1080;x+=20) d+=` L${x} ${SURF+Math.sin(x*.025+t*2)*10}`;
+  d+=` L1080 1500 L330 1500Z`;
+  return `<path d="${d}" fill="${SEA}"/><path d="${d.split(" L1080 1500")[0]}" stroke="${SEAD}" stroke-width="8" fill="none"/>`;
+}
+
+
+window.render=function(t){
+  const END=T.dur, F='font-family="Arial Black, Arial, sans-serif" font-weight="900"';
+  const CAM=cam(t,{focus:[[S(4)+.9,540,900,1.04,S(5)-.2]],shake:[[S(4)+2.0,1],[S(3)+1.5,.6]]});
+  let g=`<defs>${boilDefs(t)}${headDefs()}</defs>`;
+  g+=`<g transform="${CAM}">`+`<g transform="translate(540 960) scale(1.22) translate(-540 -960)">`+bgImage("bg_beach.png",.04)+`</g>`;
+  g+=`<g filter="url(#boil)">`;
+  // ---- otters floating in the bay (mid-ground) ----
+  const SY=880, ax=440, bx=640, bobA=Math.sin(t*2)*6, bobB=Math.sin(t*2+1.3)*6, sc=.68;
+  const raft=ease(prog(t,S(3)+.2,S(3)+.8))*(1-ease(prog(t,S(5)-.4,S(5))));
+  if(raft>.01) for(const [i,x] of [[0,300],[1,540],[2,780]]){ const b=Math.sin(t*2+i)*5; g+=`<g opacity="${raft}">`+otter(x,800+b,.4,i%2===1,true)+ripple(x,815+b,90)+`</g>`; }
+  const ay=SY+bobA, by=SY+bobB;
+  g+=ripple(540,SY+28,270);
+  g+=otter(ax,ay,sc,false,true)+otter(bx,by,sc,true,true);
+  const mx=(ax+bx)/2, my=Math.min(ay,by)-95;
+  g+=arm(ax+40,ay-26,mx-6,my)+arm(bx-40,by-26,mx+6,my);
+  g+=`<circle cx="${mx-6}" cy="${my}" r="12" fill="#5a3a26" stroke="${INK}" stroke-width="4"/><circle cx="${mx+6}" cy="${my}" r="12" fill="#5a3a26" stroke="${INK}" stroke-width="4"/>`;
+  const kp=ease(prog(t,S(2)+.4,S(2)+1.6))*(1-ease(prog(t,S(4)-.2,S(4)+.2)));
+  if(kp>0) for(const off of [-30,10,50]){ const x0=bx+off; g+=`<path d="M${x0} ${by+60} C${x0+30} ${by+30} ${x0-30} ${by+10} ${x0+5} ${by-10} C${x0+40} ${by-30} ${x0-40} ${by-50} ${x0-10} ${by-60}" stroke="${KELP}" stroke-width="12" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-kp}"/>`; }
+  if(t>.6&&t<S(4)) for(let i=0;i<3;i++){const tt=t-.6-i*.45; if(tt<0)continue; const k=(tt%1.5)/1.5; g+=`<text x="${mx+30+k*60+i*8}" y="${my-30-k*130}" ${F} font-size="${34+i*10}" fill="#fff" stroke="${INK}" stroke-width="6" paint-order="stroke" opacity="${Math.sin(k*Math.PI)}">Z</text>`;}
+  const ht=Math.max(1-ease(prog(t,S(1)-.2,S(1)+.1)), pop(prog(t,S(5)+.6,S(5)+.9)));
+  if(ht>.01) g+=`<g transform="translate(${mx} ${my-80}) scale(${1.0*ht*(1+.08*Math.sin(t*8))})"><path d="${HEART}" fill="#E0403A" stroke="${INK}" stroke-width="7"/></g>`;
+  const dr=prog(t,S(1)+.5,S(1)+1.6)*(1-ease(prog(t,S(2)-.2,S(2))));
+  if(dr>.01){ const off=ease(dr)*110; g+=`<g opacity=".4">`+otter(ax-off,ay-4,.42,false,true)+otter(bx+off,by-4,.42,true,true)+`</g>`;
+    const xk=pop(prog(t,S(1)+1.3,S(1)+1.55))*(1-ease(prog(t,S(2)-.2,S(2)))); if(xk>.01) g+=`<g transform="translate(${mx} ${SY-50}) scale(${xk})"><path d="M-50 -50 L50 50 M50 -50 L-50 50" stroke="#E0403A" stroke-width="24" stroke-linecap="round"/></g>`; }
+
+  // ---- narrator (yellow cap), foreground left ----
+  const nPose=poseAt(t,[[0,"point"],[S(1)+.1,"hips"],[S(2),"point"],[S(3)+1.4,"up"],[S(4),"think"],[S(4)+2.0,"up"],[S(5),"wave"],[END-.35,"point"]]);
+  let nf={lookX:.8,lookY:.1,lid:0,brow:.3,mouth:"smile",eyeScale:1.1}, nt=0;
+  if(t>S(3)+1.4&&t<S(4)) { nf.eyeScale=1.3; nf.brow=.9; }
+  if(t>S(4)&&t<S(4)+2.0){ nf.lookY=-.6; nf.lookX=.3; nt=-6; }
+  if(t>S(4)+2.0&&t<S(5)) nf={lookX:.5,lookY:-.4,lid:0,brow:1,mouth:"shock",eyeScale:1.3};
+  if(t>S(5)&&t<END-.35){ nf.lookX=0; nf.lookY=0; }
+  g+=`<g transform="translate(200 2060) scale(.95) translate(-200 -2060)">`+actor({x:200,ground:2060,scale:1,arms:nPose,face:nf,tilt:nt,t,cap:Y,hs:1.2,shade:true,hands:true},[[S(3)+1.45,120],[S(4)+2.05,100]])+`</g>`;
+  // ---- sceptic (glasses), foreground right ----
+  const sPose=poseAt(t,[[0,"crossed"],[S(1)-.05,"shrug"],[S(1)+1.4,"crossed"],[S(2)+1.5,"think"],[S(3)+1.4,"up"],[S(4)+.4,"crossed"],[S(4)+2.0,"facepalm"],[S(5),"wave"],[END-.35,"crossed"]]);
+  let sf={lookX:-.8,lookY:.1,lid:.35,brow:-.4,mouth:"tired",eyeScale:1};
+  if(t>S(1)-.05&&t<S(1)+1.4) sf={lookX:-.6,lookY:-.2,lid:0,brow:.8,mouth:"o",eyeScale:1.1};
+  if(t>S(2)+1.5&&t<S(3)) sf={lookX:-.5,lookY:-.5,lid:.2,brow:.4,mouth:"tired",eyeScale:1};
+  if(t>S(3)+1.4&&t<S(4)+.4) sf={lookX:-.7,lookY:0,lid:0,brow:1,mouth:"shock",eyeScale:1.35};
+  if(t>S(4)+2.0&&t<S(5)) sf={lookX:-.6,lookY:-.3,lid:0,brow:1,mouth:"shock",eyeScale:1.4};
+  if(t>S(5)&&t<END-.35) sf={lookX:-.2,lookY:0,lid:0,brow:.4,mouth:"smile",eyeScale:1.05};
+  g+=`<g transform="translate(890 2080) scale(.88) translate(-890 -2080)">`+actor({x:890,ground:2080,scale:1,arms:sPose,face:sf,tilt:-4,t,talk:false,glasses:true,tuft:true,hs:1.2,shade:true,hands:true},[[S(3)+1.45,140]])+`</g>`;
+  g+=`</g>`;
+  // reactions
+  const SH=[870,820];
+  g+=bubble(800,1010,"WHY?",vis(t,S(1)-.05,S(1)+1.3),60,110,64);
+  g+=bubble(790,1010,"…a blanket?",vis(t,S(2)+1.6,S(3)-.15),80,100,48);
+  g+=exclaim(1020,1100,vis(t,S(3)+1.45,S(4)+.2),"!");
+  g+=bubble(800,1010,"NO WAY!",vis(t,S(4)+2.3,S(5)-.1),60,110,58);
+  g+=sweat(1010,1130,prog(t,S(4)+2.2,S(4)+3.2));
+  g+=stars(890,1090,vis(t,S(4)+3.3,S(5)-.1),t);
+  // fur magnifier + counter
+  const mg=vis(t,S(4)+1.0,S(5)-.15);
+  if(mg>.01){
+    let fur=""; for(let i=0;i<260;i++){const a=(i*137.5)%360, r=Math.sqrt(i/260)*165; const x=Math.cos(rad(a))*r, y=Math.sin(rad(a))*r; fur+=`<path d="M${x} ${y} q6 -14 ${2+(i%5)} -30" stroke="${i%3?FUR:"#5a3a26"}" stroke-width="6" fill="none" stroke-linecap="round"/>`;}
+    g+=`<g transform="translate(520 600) scale(${mg*.75})"><line x1="140" y1="140" x2="260" y2="260" stroke="${INK}" stroke-width="40" stroke-linecap="round"/><clipPath id="mc"><circle r="185"/></clipPath><circle r="185" fill="${FURL}"/><g clip-path="url(#mc)">${fur}</g><circle r="185" fill="none" stroke="${INK}" stroke-width="18"/><circle r="200" fill="none" stroke="${Y}" stroke-width="10"/></g>`;
+    const n=Math.round(1000000*ease(prog(t,S(4)+2.0,S(4)+3.4)));
+    if(t>S(4)+1.9){ g+=bigText(540,330,n.toLocaleString("en-US"),pop(prog(t,S(4)+1.9,S(4)+2.2))*mg,100)+tag(540,420,"HAIRS PER SQUARE INCH",pop(prog(t,S(4)+2.6,S(4)+2.9))*mg,"#fff",INK,40); g+=burst(540,300,prog(t,S(4)+3.4,S(4)+3.9)); }
+  }
+  g+=`</g>`;
+  g+=vignette();
+  // titles (outside camera)
+  const hook=(k)=>`<g transform="translate(540 470) scale(${k})"><text text-anchor="middle" ${F} font-size="118" fill="#fff" stroke="${INK}" stroke-width="18" paint-order="stroke" stroke-linejoin="round">THEY HOLD</text><text text-anchor="middle" y="130" ${F} font-size="118" fill="${Y}" stroke="${INK}" stroke-width="18" paint-order="stroke" stroke-linejoin="round">HANDS?!</text></g>`;
+  const hk=1-ease(prog(t,S(0)+2.2,S(0)+2.5)); if(hk>.01) g+=hook(hk*(1.12-.12*ease(prog(t,0,.35))));
+  const lk=pop(prog(t,END-.5,END-.2)); if(lk>.01) g+=hook(lk*1.12);
+  g+=tag(540,470,"NO DRIFTING APART",vis(t,S(1)+1.4,S(2)-.1),"#fff",INK,52);
+  g+=tag(540,470,"SEAWEED BLANKET",vis(t,S(2)+1.6,S(3)-.1),"#d8f0d0",INK,52);
+  g+=bigText(540,500,"A RAFT!",vis(t,S(3)+1.4,S(4)-.1),120);
+  g+=tag(540,470,"FOLLOW FOR MORE",vis(t,S(5)+.1,END-.6),Y,INK,58);
+  g+=`<g><rect x="370" y="110" width="340" height="70" rx="35" fill="${INK}"/><text x="540" y="158" text-anchor="middle" ${F} font-size="36" fill="${Y}">STICK FACTS</text></g>`;
+  g+=captions(t)+progressBar(t);
+  document.getElementById("s").innerHTML=g;
+};
+function ripple(x,y,w){ return `<ellipse cx="${x}" cy="${y}" rx="${w/2}" ry="${w/9}" fill="none" stroke="#fff" stroke-width="6" opacity=".7"/><ellipse cx="${x}" cy="${y}" rx="${w/2-30}" ry="${w/9-8}" fill="#1f6f8b" opacity=".18"/>`; }
+render(0);
+</script>
+</body></html>

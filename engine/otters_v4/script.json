@@ -1,0 +1,9 @@
+{"voice":"am_puck","speed":1.1,"mood":"upbeat",
+ "lines":[
+  {"say":"Okay... sea otters hold hands while they sleep.","cap":"Okay... sea otters *hold* *hands* while they sleep."},
+  {"say":"Why? So they don't drift apart in the ocean!"},
+  {"say":"Some even wrap up in seaweed. Like a blanket!","cap":"Some even wrap up in *seaweed.* Like a blanket!"},
+  {"say":"And a group of sleepy otters? That's called a raft.","cap":"And a group of sleepy otters? That's called a *raft.*"},
+  {"say":"Plus, they've got the thickest fur of any animal. Up to a million hairs, per square inch!","cap":"Plus, they've got the thickest fur of any animal. Up to *1,000,000* hairs per square inch!","pause":0.35},
+  {"say":"Follow for more Stick Facts!"}
+ ]}

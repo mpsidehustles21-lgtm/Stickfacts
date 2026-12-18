@@ -10,7 +10,7 @@ const rad=d=>d*Math.PI/180;
 function limb(x,y,a1,l1,a2,l2,w){ // angles in deg, 0 = straight down
   const x1=x+Math.sin(rad(a1))*l1, y1=y+Math.cos(rad(a1))*l1;
   const x2=x1+Math.sin(rad(a2))*l2, y2=y1+Math.cos(rad(a2))*l2;
-  return {d:`M${x} ${y} Q${x1} ${y1} ${x2} ${y2}`,x:x2,y:y2,w};
+  return {d:`M${x} ${y} Q${x1} ${y1} ${x2} ${y2}`,x:x2,y:y2,ex:x1,ey:y1,w};
 }
 
 function face(p){
@@ -65,10 +65,14 @@ function stick(c){
     const [a1,a2]=c.arms[k];
     const A=limb(sh[0],sh[1],side*a1,150,side*a2,140);
     g+=`<path d="${A.d}" stroke="${INK}" stroke-width="14" fill="none" stroke-linecap="round"/>`;
-    g+=`<circle cx="${A.x}" cy="${A.y}" r="20" fill="${INK}"/>`;
+    if(c.hands){ const d=Math.atan2(A.y-A.ey,A.x-A.ex); g+=`<circle cx="${A.x}" cy="${A.y}" r="21" fill="${INK}"/>`;
+      for(const o of [-.55,-.12,.3]) g+=`<line x1="${A.x}" y1="${A.y}" x2="${A.x+Math.cos(d+o)*40}" y2="${A.y+Math.sin(d+o)*40}" stroke="${INK}" stroke-width="11" stroke-linecap="round"/>`;
+      g+=`<line x1="${A.x}" y1="${A.y}" x2="${A.x+Math.cos(d-side*1.3)*30}" y2="${A.y+Math.sin(d-side*1.3)*30}" stroke="${INK}" stroke-width="11" stroke-linecap="round"/>`; }
+    else g+=`<circle cx="${A.x}" cy="${A.y}" r="20" fill="${INK}"/>`;
   }
-  g+=`<g transform="translate(${lean*1.5} ${headY}) rotate(${c.tilt||0})">`;
-  g+=`<circle r="${R}" fill="#fff" stroke="${INK}" stroke-width="9"/>`;
+  const hs=c.hs||1;
+  g+=`<g transform="translate(${lean*1.5} ${headY-(hs-1)*125}) rotate(${c.tilt||0}) scale(${hs})">`;
+  g+=`<circle r="${R}" fill="${c.shade?"url(#headShade)":"#fff"}" stroke="${INK}" stroke-width="${9/hs*1.1}"/>`;
   let fc=c.face;
   if(c.t!==undefined){ fc=Object.assign({},fc);
     if(c.talk!==false&&fc.mouth==="smile"&&speaking(c.t)) { fc.mouth="talk"; fc.open=talkOpen(c.t); }
@@ -194,3 +198,13 @@ function bubble(x,y,txt,k,tx,ty,fs){ if(k<=.01) return ""; fs=fs||58; const w=Ma
   tx=tx===undefined?-40:tx; ty=ty===undefined?110:ty;
   return `<g transform="translate(${x} ${y}) scale(${k})"><path d="M${-w/2+30} ${-h/2} H${w/2-30} Q${w/2} ${-h/2} ${w/2} ${-h/2+30} V${h/2-30} Q${w/2} ${h/2} ${w/2-30} ${h/2} H${tx+30} L${tx} ${ty} L${tx-10} ${h/2} H${-w/2+30} Q${-w/2} ${h/2} ${-w/2} ${h/2-30} V${-h/2+30} Q${-w/2} ${-h/2} ${-w/2+30} ${-h/2}Z" fill="#fff" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><text text-anchor="middle" y="${fs*.36}" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="${fs}" fill="${INK}">${txt}</text></g>`; }
 const vis=(t,a,b,fade)=>pop(prog(t,a,a+.25))*(b===undefined?1:1-ease(prog(t,b,b+(fade||.2))));
+
+// ---------- v4: reference look ----------
+// put headDefs() inside <defs> when using stick({...,shade:true})
+function headDefs(){ return `<radialGradient id="headShade" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".62" stop-color="#f3f3f3"/><stop offset="1" stop-color="#c9ccd3"/></radialGradient>
+<radialGradient id="vign" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient>
+<filter id="bgsoft"><feGaussianBlur stdDeviation="1.6"/><feColorMatrix type="saturate" values=".85"/></filter>`; }
+// AI background picture (1080x1920 png next to the scene). dim: 0..1 darkening.
+function bgImage(href,dim){ return `<image href="${href}" x="0" y="0" width="1080" height="1920" preserveAspectRatio="xMidYMid slice" filter="url(#bgsoft)"/>`+(dim?`<rect width="1080" height="1920" fill="#000" opacity="${dim}"/>`:""); }
+function vignette(){ return `<rect width="1080" height="1920" fill="url(#vign)"/>`; }
+function glow(x,y,r,color,k){ return `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" opacity="${.35*(k===undefined?1:k)}" filter="url(#glowblur)"/>`; }
