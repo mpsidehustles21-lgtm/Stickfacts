@@ -1,0 +1,19 @@
+<!DOCTYPE html><html><body style="margin:0">
+<svg id="s" width="2560" height="1440" viewBox="0 0 2560 1440" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../engine/lib.js"></script>
+<script>
+const F='font-family="Arial Black, Arial, sans-serif" font-weight="900"';
+let g=`<defs>${headDefs()}<radialGradient id="glowC" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`;
+g+=`<image href="banner_bg.png" x="0" y="0" width="2560" height="1440" preserveAspectRatio="xMidYMid slice"/>`;
+g+=`<rect width="2560" height="1440" fill="#000" opacity=".08"/>`;
+g+=`<ellipse cx="1280" cy="720" rx="760" ry="300" fill="url(#glowC)"/>`;
+// narrator (left) and sceptic (right), heads inside the mobile safe area
+g+=`<g transform="translate(625 1250) scale(.62) translate(-625 -1250)">`+actor({x:625,ground:1250,scale:1,arms:POSES.point,face:{lookX:.6,lookY:-.3,lid:0,brow:.6,mouth:"smile",eyeScale:1.15},tilt:4,t:0,talk:false,cap:Y,hs:1.2,shade:true,hands:true})+`</g>`;
+g+=`<g transform="translate(1970 1250) scale(.6) translate(-1970 -1250)">`+actor({x:1970,ground:1250,scale:1,arms:POSES.shrug,face:{lookX:-.6,lookY:-.3,lid:0,brow:1,mouth:"shock",eyeScale:1.05},tilt:-5,t:0,talk:false,glasses:true,tuft:true,hs:1.2,shade:true,hands:true})+`</g>`;
+g+=stars(1990,540,1,0);
+// title
+g+=`<text x="1280" y="720" text-anchor="middle" ${F} font-size="140" fill="#fff" stroke="${INK}" stroke-width="26" paint-order="stroke" stroke-linejoin="round">STICK FACTS</text>`;
+g+=`<g><rect x="870" y="770" width="820" height="96" rx="48" fill="${Y}" stroke="${INK}" stroke-width="8"/><text x="1280" y="836" text-anchor="middle" ${F} font-size="50" fill="${INK}">FACTS THAT SOUND FAKE</text></g>`;
+g+=`<text x="1280" y="560" text-anchor="middle" ${F} font-size="54" fill="${Y}" stroke="${INK}" stroke-width="14" paint-order="stroke" stroke-linejoin="round">NEW FACTS EVERY DAY</text>`;
+document.getElementById('s').innerHTML=g;
+</script></body></html>
