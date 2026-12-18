@@ -1,0 +1,20 @@
+{
+ "youtube": {
+  "ok": true,
+  "at": "2026-12-18T06:33:07.128043+00:00",
+  "id": "qeOTR9B-GTM",
+  "url": "https://youtube.com/shorts/qeOTR9B-GTM",
+  "privacy": "public"
+ },
+ "instagram": {
+  "ok": true,
+  "at": "2026-12-18T06:33:07.128043+00:00",
+  "id": "18121484330604305"
+ },
+ "tiktok": {
+  "ok": false,
+  "tries": 1,
+  "error": "TikTok refresh failed: invalid_grant Refresh token is invalid or expired.",
+  "at": "2026-12-18T06:33:07.128043+00:00"
+ }
+}
