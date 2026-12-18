@@ -4,7 +4,7 @@ The channel owner asked for this: **make 2 new videos every day, any kind of fac
 
 ## 1. Set up (fresh container)
 - Repository: `mpsidehustles21-lgtm/Stickfacts` (attach with push access, clone to `/home/user/stickfacts-repo`).
-- Voice: `pip install kokoro-onnx soundfile`, then download `kokoro-v1.0.onnx` and `voices-v1.0.bin` from `https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/` into `/home/user/kokoro`. Voice `am_puck`, speed 1.1 (the owner picked it on 2026-12-18; alternate lines at x1.08 speed and put ~0.18 s pauses between lines so it sounds less robotic).
+- Voice + tools: run `bash engine/tools/setup.sh` (installs the natural voice, Chatterbox Turbo, in `/home/user/cbenv`, plus Kokoro as a fallback; ~5-10 min). Needs Hugging Face access, which this environment allows.
 - Rendering: Playwright + Chromium are pre-installed; `ffmpeg` too.
 
 ## 2. Pick 2 facts
@@ -13,10 +13,16 @@ The channel owner asked for this: **make 2 new videos every day, any kind of fac
 - Only facts that are true and well-sourced. Check each one (web search if available). Prefer surprising, visual, "wait, what?" facts; avoid gore, tragedy played for laughs, politics, and medical advice.
 - Look at `posts/stats.json` (YouTube views per video) once it exists: make more of the kinds of topics that get the most views.
 
-## 3. Make each video (25-35 s, 9:16)
-- Script: 5-8 short lines, written the way a person talks (contractions, "Okay...", "Like, actual cubes!", short punchy sentences; no textbook phrasing). Line 1 is the hook (the surprising claim). Last line: "Follow for more Stick Facts!". Spell numbers/years as words in the voice text, but show digits in captions (see `engine/war` for the speak/caption split).
-- Scene: `engine/<slug>/scene.html` using `../lib.js` (stick figure with faces, poses, sit, captions). Reuse helpers from `engine/octopus` and `engine/war` (tag, bigText, clock, heart, drop...). House style: white-grey background, black line art, mustard-yellow `#F2B705` accent, "STICK FACTS" pill at the top, pop-up captions at the bottom, "FOLLOW FOR MORE" ending with a wave.
-- Check stills (`STILLS=... node ../render.js stills`) and fix overlaps before the full render (`node ../render.js video`), then encode with ffmpeg (see `engine/README.md`). Do not commit `fr/` frames or stills.
+## 3. Make each video (25-35 s, 9:16) — "v2" style, approved by the owner 2026-12-18
+Work in `engine/<slug>/`. `engine/otters_v2/` is the reference example: copy its structure.
+- **Script** `script.json`: `{"mood":"upbeat","lines":[{"say":"...","cap":"..."}]}`. 5-8 short lines written the way a person talks (contractions, "Okay...", "Why?", "Like, actual cubes!"; no textbook phrasing). Line 1 is the hook. Last line: "Follow for more Stick Facts!". `say` = spoken text (numbers/years as words); `cap` = caption text with digits, and wrap 1-3 key words in `*stars*` to make them yellow. `mood`: `upbeat` (default), `chill` or `mystery`.
+- **Voice**: `python3 ../tools/voice.py` -> `voice.wav` + `timing.json` (line + word times + mouth envelope). It uses the natural voice (reference `engine/voices/ref_puck.wav`) and falls back to Kokoro by itself.
+- **Scene** `scene.html` using `../lib.js`. Required v2 features (see `engine/otters_v2/scene.html`):
+  - `const CAM=cam(t,{focus:[[start,x,y,zoom,end]],shake:[[time,strength]]})`; wrap all the drawing in `<g transform="${CAM}"><g filter="url(#boil)">...</g></g>` and put `${boilDefs(t)}` in `<defs>`. Keep the STICK FACTS pill, `captions(t)` and `progressBar(t)` outside the camera group.
+  - Pass `t` to every `stick({...,t})` so it lip-syncs and blinks (mouth `smile` becomes talking while the voice speaks).
+  - Something should move or change every 2-3 seconds: props popping in, the narrator reacting (pose/face changes), a camera focus on the key object, a shake on the big reveal. Reuse helpers from `engine/octopus`, `engine/war`, `engine/otters_v2` (tag, bigText, clock, heart, otter...). House style: white-grey background, black line art, mustard-yellow `#F2B705`, "FOLLOW FOR MORE" ending with a wave. Keep zooms gentle (<= 1.06) so nothing important leaves the frame.
+- **Sound**: write `cues.json` with sound effects at the moments things appear: `[[time,"pop"|"whoosh"|"boing"|"ding"|"tick"|"swoosh_up"],...]` (times from `timing.json`; a whoosh into each new line is added automatically). Then `python3 ../tools/mix.py` -> `mix.wav` (voice + made-from-scratch music + effects; no copyrighted audio).
+- Check stills (`STILLS=... node ../render.js stills`) and fix overlaps, then `node ../render.js video` and encode **with `mix.wav`**: `ffmpeg -framerate 30 -i fr/%05d.jpg -i mix.wav -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart out.mp4`. Do not commit `fr/`, stills, `lines/` or wav files.
 
 ## 4. Queue it
 - Copy the mp4 to `videos/<slug>.mp4`. Slug: `YYYY-MM-DD-am-topic` / `YYYY-MM-DD-pm-topic`.

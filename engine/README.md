@@ -1,6 +1,10 @@
-# Stick Facts video engine
+# Stick Facts video engine (v2)
 
-1. Narration: kokoro-onnx (model files from github.com/thewh1teagle/kokoro-onnx releases, `model-files-v1.0`), voice `am_puck`, speed 1.1 (owner picked it 2026-12-18). Write `voice.wav` and `timing.json` (`segs`: text/start/end per line, `dur`).
-2. Scene: `<video>/scene.html` loads `../lib.js` (stick figure, faces, captions) and defines `window.render(t)`.
-3. Render from inside the video folder: `node ../render.js video scene.html` (30 fps JPEG frames into `fr/`), or `STILLS=1,5,9 node ../render.js stills` for previews.
-4. Encode: `ffmpeg -framerate 30 -i fr/%05d.jpg -i voice.wav -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a aac -shortest out.mp4`
+Setup once per container: `bash engine/tools/setup.sh`.
+
+From inside a video folder (`engine/<slug>/`, see `otters_v2/`):
+1. `script.json` -> `python3 ../tools/voice.py` -> `voice.wav` + `timing.json` (natural voice via Chatterbox Turbo, Kokoro fallback).
+2. `scene.html` loads `../lib.js` and defines `window.render(t)`. v2 helpers: `cam()`, `boilDefs()`, `progressBar()`, word-highlight `captions()`, `stick({...,t})` lip-sync + blink.
+3. `cues.json` -> `python3 ../tools/mix.py` -> `mix.wav` (music + sound effects + voice).
+4. `node ../render.js video` (frames in `fr/`), or `STILLS=1,5,9 node ../render.js stills`.
+5. `ffmpeg -framerate 30 -i fr/%05d.jpg -i mix.wav -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart out.mp4`
