@@ -18,6 +18,10 @@ Every daily run reads this file and follows the current phase.
 5. **Accuracy.** Check every fact; one debunked video can damage trust and the algorithm.
 6. **No repetition flags.** Vary topics, backgrounds, music mood and format (comparison, myth vs fact, quiz, "3 facts")
    so the channel never looks mass-produced.
+7. **Useful facts (owner likes these, 2026-12-18).** Mix in practical "facts you can use": money (debt, interest,
+   saving, scams), everyday science, body and sleep, life hacks that are actually true. Aim for about 1 useful video
+   for every 2 "wow" videos, and more if they perform. Always end with one clear takeaway. Keep money videos educational
+   (no personal financial advice) and check numbers with a quick calculation.
 
 ## Phases
 - **Phase 1 (now to day 14): find what works.** 2 videos a day, varied topics and posting times.
