@@ -13,8 +13,8 @@
  },
  "tiktok": {
   "ok": false,
-  "tries": 3,
+  "tries": 4,
   "error": "TikTok refresh failed: invalid_grant Refresh token is invalid or expired. (reconnect TikTok: docs/setup-tiktok.md)",
-  "at": "2026-12-18T16:56:36.787133+00:00"
+  "at": "2026-12-18T17:21:12.678157+00:00"
  }
 }
