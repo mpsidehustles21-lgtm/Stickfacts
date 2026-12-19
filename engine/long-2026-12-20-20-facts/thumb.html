@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;overflow:hidden}</style></head><body>
+<svg id="s" width="1280" height="720" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+
+<script src="../lib.js"></script>
+<script>
+const F='font-family="Arial Black, Arial, sans-serif" font-weight="900"', EMO='font-family="Noto Color Emoji"';
+let g=`<defs>${headDefs()}<radialGradient id="vg" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs>`;
+g+=`<image href="${location.search.slice(1)||'bg_07.jpg'}" x="0" y="0" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"/>`;
+g+=`<rect width="1920" height="1080" fill="url(#vg)"/>`;
+for(const [e,x,y,s,r] of [["🐙",640,860,190,-12],["🦖",920,930,200,8],["🍌",1180,870,180,-8],["🪐",1420,940,190,10]]) g+=`<text x="${x}" y="${y}" ${EMO} font-size="${s}" transform="rotate(${r} ${x} ${y})">${e}</text>`;
+g+=`<g transform="translate(250 1300) scale(1.05) translate(-250 -1300)">`+actor({x:250,ground:1300,scale:1,arms:POSES.point,face:{lookX:.6,lookY:-.2,lid:0,brow:.8,mouth:"smile",eyeScale:1.2},tilt:4,talk:false,cap:Y,hs:1.25,shade:true,hands:true})+`</g>`;
+g+=`<g transform="translate(1690 1260) scale(.95) translate(-1690 -1260)">`+actor({x:1690,ground:1260,scale:1,arms:POSES.up,face:{lookX:-.5,lookY:-.3,lid:0,brow:1,mouth:"shock",eyeScale:1.1},tilt:-6,talk:false,glasses:true,tuft:true,hs:1.25,shade:true,hands:true})+`</g>`;
+g+=`<text x="1090" y="290" text-anchor="middle" ${F} font-size="205" fill="${Y}" stroke="${INK}" stroke-width="26" paint-order="stroke" stroke-linejoin="round">20 FACTS</text>`;
+g+=`<text x="1060" y="470" text-anchor="middle" ${F} font-size="130" fill="#fff" stroke="${INK}" stroke-width="22" paint-order="stroke" stroke-linejoin="round">THAT SOUND</text>`;
+g+=`<text x="1060" y="640" text-anchor="middle" ${F} font-size="170" fill="#ff3b30" stroke="${INK}" stroke-width="24" paint-order="stroke" stroke-linejoin="round" transform="rotate(-4 1060 600)">FAKE!</text>`;
+g+=stars(1690,150,1.3,0);
+document.getElementById('s').innerHTML=g;
+</script></body></html>

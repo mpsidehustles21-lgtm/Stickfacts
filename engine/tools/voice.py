@@ -7,7 +7,8 @@ import os, subprocess
 SR = 24000
 sc = json.load(open("script.json"))
 engine = sc.get("engine", "chatterbox")
-if engine == "chatterbox":   # natural voice; falls back to Kokoro if it fails
+reuse = os.environ.get("REUSE_LINES") and all(os.path.exists(f"lines/{i:02d}.wav") for i in range(len(sc["lines"])))
+if engine == "chatterbox" and not reuse:   # natural voice; falls back to Kokoro if it fails (REUSE_LINES=1 keeps lines/)
     here = os.path.dirname(os.path.abspath(__file__))
     r = subprocess.run(["/home/user/cbenv/bin/python", os.path.join(here, "cb_lines.py")], env={**os.environ, "HF_HUB_DISABLE_XET": "1"})
     if r.returncode != 0 or not os.path.exists(f"lines/{len(sc['lines'])-1:02d}.wav"):

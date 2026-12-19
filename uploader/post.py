@@ -70,7 +70,7 @@ def post_youtube(p, video_path):
     if not tok:
         return None
     meta = {
-        "snippet": {"title": p["title"][:100], "description": p["caption"][:5000],
+        "snippet": {"title": p["title"][:100], "description": p.get("description", p["caption"])[:5000],
                     "tags": p.get("tags", [])[:15], "categoryId": "27"},
         "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False,
                    "containsSyntheticMedia": True},
@@ -84,7 +84,17 @@ def post_youtube(p, video_path):
     with open(video_path, "rb") as f:
         r = http("PUT", upload_url, f.read(), {"Authorization": f"Bearer {tok}", "Content-Type": "video/mp4"})
     vid = r["id"]
-    return {"id": vid, "url": f"https://youtube.com/shorts/{vid}", "privacy": r.get("status", {}).get("privacyStatus")}
+    out = {"id": vid, "url": f"https://youtube.com/{'watch?v=' if p.get('long') else 'shorts/'}{vid}",
+           "privacy": r.get("status", {}).get("privacyStatus")}
+    if p.get("thumbnail"):  # custom thumbnails need a verified channel; a failure here doesn't fail the upload
+        try:
+            with open(p["thumbnail"], "rb") as f:
+                http("POST", f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}&uploadType=media",
+                     f.read(), {"Authorization": f"Bearer {tok}", "Content-Type": "image/jpeg"})
+            out["thumbnail"] = "set"
+        except Exception as e:
+            out["thumbnail"] = "failed: " + str(e)[:300]
+    return out
 
 
 def youtube_stats(ids):

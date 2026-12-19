@@ -1,0 +1,443 @@
+{
+"mood": "chill",
+"seed": 3,
+"lines": [
+{
+"say": "These facts sound completely fake. But every single one of them is true.",
+"cap": "These facts sound completely *fake.* But every single one is *true.*"
+},
+{
+"say": "Keep count of how many you already knew, and tell me your score at the end!",
+"cap": "Keep count of how many you knew, and tell me your *score* at the end!",
+"pause": 1.9
+},
+{
+"say": "Number one. Cleopatra lived closer in time to the Moon landing, than to the building of the Great Pyramid.",
+"cap": "#1: *Cleopatra* lived closer to the *Moon* *landing* than to the Great Pyramid!"
+},
+{
+"say": "The Great Pyramid was finished around twenty-five sixty B.C.",
+"cap": "The Great Pyramid was finished around *2560* *BC.*"
+},
+{
+"say": "Cleopatra was born around sixty-nine B.C. That's about twenty-five hundred years later.",
+"cap": "Cleopatra was born around *69* *BC*, about *2,500* years later."
+},
+{
+"say": "And the Moon landing? Nineteen sixty-nine. Only about two thousand years after her.",
+"cap": "And the Moon landing? *1969.* Only about *2,000* years after her!"
+},
+{
+"say": "To the Romans, the pyramids were already ancient history.",
+"cap": "To the *Romans*, the pyramids were already *ancient* *history.*",
+"pause": 1.9
+},
+{
+"say": "Number two. An octopus has three hearts.",
+"cap": "#2: An *octopus* has *three* *hearts.*"
+},
+{
+"say": "Two of them pump blood through the gills, and the third pumps it around the body.",
+"cap": "Two pump blood through the *gills*, the third pumps it around the *body.*"
+},
+{
+"say": "And its blood is blue, because it uses copper instead of iron to carry oxygen.",
+"cap": "And its blood is *blue*, because it uses *copper* instead of iron."
+},
+{
+"say": "The weirdest part? That body heart actually stops beating when it swims.",
+"cap": "The weirdest part? The body heart *stops* *beating* when it swims!"
+},
+{
+"say": "Which is why octopuses would rather crawl than swim. Swimming wears them out.",
+"cap": "That's why octopuses would rather *crawl* than swim.",
+"pause": 1.9
+},
+{
+"say": "Number three. The shortest war in history lasted about thirty-eight minutes.",
+"cap": "#3: The shortest war in history lasted about *38* *minutes.*"
+},
+{
+"say": "It was Britain against Zanzibar, in eighteen ninety-six.",
+"cap": "It was *Britain* against *Zanzibar*, in *1896.*"
+},
+{
+"say": "A new sultan took power without Britain's approval, and refused to step down.",
+"cap": "A new sultan took power without Britain's OK, and *refused* to leave."
+},
+{
+"say": "British ships opened fire just after nine in the morning.",
+"cap": "British ships opened fire just after *9* *a.m.*"
+},
+{
+"say": "By about nine forty, it was all over. Shorter than most movies!",
+"cap": "By about *9:40* it was all over. Shorter than most *movies!*",
+"pause": 1.9
+},
+{
+"say": "Number four. Oxford University is older than the Aztec Empire.",
+"cap": "#4: *Oxford* University is older than the *Aztec* *Empire!*"
+},
+{
+"say": "Teaching at Oxford was already happening around ten ninety-six.",
+"cap": "Teaching at Oxford was already happening around *1096.*"
+},
+{
+"say": "The Aztec capital, Tenochtitlan, wasn't founded until around thirteen twenty-five.",
+"cap": "The Aztec capital, *Tenochtitlan*, was founded around *1325.*"
+},
+{
+"say": "So Oxford had been teaching students for over two hundred years by then.",
+"cap": "So Oxford had been teaching for over *200* *years* by then!"
+},
+{
+"say": "The Aztecs feel ancient. Oxford feels modern. History is weird.",
+"cap": "The Aztecs feel *ancient*, Oxford feels *modern.* History is weird.",
+"pause": 1.9
+},
+{
+"say": "Number five. Woolly mammoths were still alive when the Great Pyramid was built.",
+"cap": "#5: Woolly *mammoths* were still alive when the *pyramids* were built!"
+},
+{
+"say": "Most of them died out around ten thousand years ago.",
+"cap": "Most of them died out around *10,000* years ago."
+},
+{
+"say": "But a small group survived on Wrangel Island, in the Arctic Ocean.",
+"cap": "But a small group survived on *Wrangel* *Island*, in the Arctic."
+},
+{
+"say": "They lasted until about four thousand years ago.",
+"cap": "They lasted until about *4,000* years ago."
+},
+{
+"say": "That's hundreds of years after the Great Pyramid was finished!",
+"cap": "That's *hundreds* *of* *years* after the Great Pyramid!",
+"pause": 1.9
+},
+{
+"say": "Number six. T. rex lived closer in time to you, than to the Stegosaurus.",
+"cap": "#6: *T.* *rex* lived closer in time to *you* than to the Stegosaurus!"
+},
+{
+"say": "Stegosaurus lived about a hundred and fifty million years ago.",
+"cap": "Stegosaurus lived about *150* *million* years ago."
+},
+{
+"say": "T. rex didn't show up until around sixty-seven million years ago.",
+"cap": "T. rex didn't show up until around *67* *million* years ago."
+},
+{
+"say": "From T. rex to today? Only about sixty-six million years.",
+"cap": "From T. rex to today? Only about *66* *million* years."
+},
+{
+"say": "So a T. rex never saw a living Stegosaurus. They missed each other by eighty million years.",
+"cap": "They missed each other by over *80* *million* *years!*",
+"pause": 1.9
+},
+{
+"say": "Number seven. There are more trees on Earth than stars in our galaxy.",
+"cap": "#7: More *trees* on Earth than *stars* in our galaxy!"
+},
+{
+"say": "Scientists estimate there are about three trillion trees on Earth.",
+"cap": "Scientists estimate about *3* *trillion* trees on Earth."
+},
+{
+"say": "The Milky Way has somewhere between one hundred and four hundred billion stars.",
+"cap": "The Milky Way has about *100* *to* *400* *billion* stars."
+},
+{
+"say": "So for every single star, there are at least seven trees!",
+"cap": "So for every star, there are at least *7* *trees!*"
+},
+{
+"say": "And humans plant billions more every year.",
+"cap": "And people plant *billions* more every year.",
+"pause": 1.9
+},
+{
+"say": "Number eight. On Venus, a day is longer than a year.",
+"cap": "#8: On *Venus*, a *day* is longer than a *year!*"
+},
+{
+"say": "Venus spins so slowly that one full turn takes two hundred and forty-three Earth days.",
+"cap": "One full spin takes *243* Earth days."
+},
+{
+"say": "But it goes all the way around the Sun in just two hundred and twenty-five days.",
+"cap": "But one trip around the Sun takes just *225* days."
+},
+{
+"say": "So a birthday on Venus comes before the day is even over!",
+"cap": "So your *birthday* comes before the day is even over!"
+},
+{
+"say": "Oh, and it spins backwards, so the Sun rises in the west.",
+"cap": "And it spins *backwards*, so the Sun rises in the *west.*",
+"pause": 1.9
+},
+{
+"say": "Number nine. Honey basically never spoils.",
+"cap": "#9: *Honey* basically *never* spoils."
+},
+{
+"say": "Archaeologists have found pots of honey in ancient Egyptian tombs, thousands of years old.",
+"cap": "Honey found in ancient *Egyptian* tombs was *thousands* of years old!"
+},
+{
+"say": "It has so little water, and it's so acidic, that bacteria can't survive in it.",
+"cap": "So little *water*, so *acidic*: bacteria can't survive in it."
+},
+{
+"say": "Bees even add an enzyme that makes a tiny bit of hydrogen peroxide.",
+"cap": "Bees even add an enzyme that makes a bit of *hydrogen* *peroxide.*"
+},
+{
+"say": "If yours goes hard, just warm it up. It's still fine.",
+"cap": "If it goes hard? Just *warm* it up. Still fine!",
+"pause": 1.9
+},
+{
+"say": "Number ten. Bananas are berries. But strawberries aren't!",
+"cap": "#10: *Bananas* are berries. *Strawberries* aren't!"
+},
+{
+"say": "To a botanist, a berry grows from one flower with one ovary, and has its seeds inside.",
+"cap": "A true berry grows from *one* *flower* with one ovary, seeds *inside.*"
+},
+{
+"say": "By that rule, bananas, grapes, tomatoes and even eggplants are berries.",
+"cap": "So bananas, grapes, *tomatoes* and even *eggplants* are berries!"
+},
+{
+"say": "Strawberries carry their seeds on the outside, so they don't count.",
+"cap": "Strawberries have seeds on the *outside*, so they *don't* count."
+},
+{
+"say": "Same with raspberries. The names are lying to you.",
+"cap": "Same for *raspberries.* The names are *lying* to you!",
+"pause": 1.9
+},
+{
+"say": "Number eleven. Sharks are older than trees.",
+"cap": "#11: *Sharks* are older than *trees!*"
+},
+{
+"say": "The first sharks appeared around four hundred and fifty million years ago.",
+"cap": "The first sharks appeared around *450* *million* years ago."
+},
+{
+"say": "The first trees didn't show up until about three hundred and eighty-five million years ago.",
+"cap": "The first trees showed up about *385* *million* years ago."
+},
+{
+"say": "So sharks were swimming around for tens of millions of years before the first forest.",
+"cap": "Sharks were swimming for *tens* *of* *millions* of years before forests!"
+},
+{
+"say": "They have even survived several mass extinctions.",
+"cap": "They even survived *several* mass extinctions.",
+"pause": 1.9
+},
+{
+"say": "Number twelve. The Eiffel Tower grows in summer.",
+"cap": "#12: The *Eiffel* *Tower* grows in *summer!*"
+},
+{
+"say": "It's made of iron, and iron expands when it heats up.",
+"cap": "It's made of *iron*, and iron *expands* when it's hot."
+},
+{
+"say": "On a hot day, the top can rise by up to about fifteen centimeters.",
+"cap": "On a hot day, the top can rise by up to *15* *cm!*"
+},
+{
+"say": "The sunny side heats up more, so it even leans a little away from the Sun.",
+"cap": "The sunny side heats more, so it *leans* away from the Sun."
+},
+{
+"say": "Then in winter, it shrinks back down.",
+"cap": "Then in *winter*, it shrinks back down.",
+"pause": 1.9
+},
+{
+"say": "Number thirteen. Lightning is hotter than the surface of the Sun.",
+"cap": "#13: *Lightning* is hotter than the *Sun's* surface!"
+},
+{
+"say": "The Sun's surface is about five thousand five hundred degrees Celsius.",
+"cap": "The Sun's surface: about *5,500°C.*"
+},
+{
+"say": "A lightning bolt can heat the air around it to almost thirty thousand degrees.",
+"cap": "Lightning heats the air to almost *30,000°C!*"
+},
+{
+"say": "That's about five times hotter, for a split second.",
+"cap": "About *5×* hotter, for a split second."
+},
+{
+"say": "That sudden heat makes the air explode outward. That's the thunder you hear!",
+"cap": "That heat makes the air *explode* outward: *thunder!*",
+"pause": 1.9
+},
+{
+"say": "Number fourteen. For a few days in twenty eleven, Apple had more cash than the U.S. government.",
+"cap": "#14: In *2011*, Apple had more cash than the *U.S.* *government!*"
+},
+{
+"say": "America was stuck in a big fight over its debt limit.",
+"cap": "America was stuck in a fight over its *debt* *limit.*"
+},
+{
+"say": "The Treasury's cash balance dropped to about seventy-four billion dollars.",
+"cap": "The Treasury's cash dropped to about *$74* *billion.*"
+},
+{
+"say": "Meanwhile, Apple was sitting on about seventy-six billion.",
+"cap": "Meanwhile, Apple had about *$76* *billion!*"
+},
+{
+"say": "A few days later, the debt limit was raised, and the cash flowed again.",
+"cap": "A few days later, the limit was *raised.*",
+"pause": 1.9
+},
+{
+"say": "Number fifteen. Wombats poop cubes.",
+"cap": "#15: *Wombats* poop *cubes.*"
+},
+{
+"say": "Their guts have stretchy and stiff sections, which squeeze it into corners.",
+"cap": "Stiff and stretchy gut walls squeeze it into *corners.*"
+},
+{
+"say": "One wombat can make around a hundred of them in a single night.",
+"cap": "One wombat can make about *100* in a night!"
+},
+{
+"say": "They stack them on rocks and logs to mark their territory.",
+"cap": "They leave them on *rocks* and *logs* to mark their turf."
+},
+{
+"say": "And cubes don't roll away. Genius.",
+"cap": "And cubes *don't* *roll* away. Genius.",
+"pause": 1.9
+},
+{
+"say": "Number sixteen. Sea otters hold hands while they sleep.",
+"cap": "#16: *Sea* *otters* hold *hands* while they sleep!"
+},
+{
+"say": "They sleep floating on their backs, so they hold on to each other to stay together.",
+"cap": "They sleep floating, so they hold on to *stay* *together.*"
+},
+{
+"say": "Sometimes they wrap themselves in kelp, like a seaweed blanket.",
+"cap": "They also wrap up in *kelp*, like a *seaweed* *blanket.*"
+},
+{
+"say": "A group of floating otters is called a raft.",
+"cap": "A group of floating otters is called a *raft!*"
+},
+{
+"say": "And they have the thickest fur of any animal. Around a million hairs per square inch.",
+"cap": "Thickest fur of any animal: about *1* *million* hairs per square inch!",
+"pause": 1.9
+},
+{
+"say": "Number seventeen. Nintendo is older than the end of the Ottoman Empire.",
+"cap": "#17: *Nintendo* is older than the *end* of the Ottoman Empire!"
+},
+{
+"say": "Nintendo was founded in Japan in eighteen eighty-nine.",
+"cap": "Nintendo was founded in Japan in *1889.*"
+},
+{
+"say": "Back then, it made playing cards, not video games.",
+"cap": "Back then it made *playing* *cards*, not games."
+},
+{
+"say": "The Ottoman Empire didn't end until nineteen twenty-two.",
+"cap": "The Ottoman Empire didn't end until *1922.*"
+},
+{
+"say": "So Nintendo has been around for over thirty years longer than the empire!",
+"cap": "Nintendo was already *33* *years* old by then!",
+"pause": 1.9
+},
+{
+"say": "Number eighteen. You're taller in the morning than at night.",
+"cap": "#18: You're *taller* in the *morning!*"
+},
+{
+"say": "Between your spine bones are squishy discs, a bit like cushions.",
+"cap": "Between your spine bones are squishy *discs*, like cushions."
+},
+{
+"say": "All day, gravity squeezes them, and you shrink a little.",
+"cap": "All day, *gravity* squeezes them and you *shrink.*"
+},
+{
+"say": "At night they soak back up, so you wake up about a centimeter taller.",
+"cap": "At night they recover: you wake up about *1* *cm* taller!"
+},
+{
+"say": "Astronauts in space can grow a few centimeters, until they come back down.",
+"cap": "In space, *astronauts* grow a few cm!",
+"pause": 1.9
+},
+{
+"say": "Number nineteen. A fluffy cloud can weigh about five hundred tonnes.",
+"cap": "#19: A fluffy cloud can weigh about *500* *tonnes!*"
+},
+{
+"say": "A normal puffy cloud holds around half a gram of water in every cubic meter.",
+"cap": "About *half* *a* *gram* of water in every cubic meter."
+},
+{
+"say": "But it's huge. About a cubic kilometer of air.",
+"cap": "But it's *huge*: about a *cubic* *kilometer.*"
+},
+{
+"say": "Add it all up, and that's roughly the weight of a hundred elephants.",
+"cap": "That's roughly *100* *elephants* floating above you!"
+},
+{
+"say": "It floats because the drops are tiny and spread out, held up by rising air.",
+"cap": "It floats because the drops are *tiny* and held up by rising air.",
+"pause": 1.9
+},
+{
+"say": "And number twenty. Saturn would float in water.",
+"cap": "#20: *Saturn* would *float* in water!"
+},
+{
+"say": "It's huge, but it's mostly made of hydrogen and helium gas.",
+"cap": "It's huge, but mostly *hydrogen* and *helium.*"
+},
+{
+"say": "On average, Saturn is less dense than water. About seventy percent as dense.",
+"cap": "It's *less* *dense* than water: about *70%.*"
+},
+{
+"say": "So in a big enough bathtub, it would bob on top.",
+"cap": "So in a big enough *bathtub*, it would *bob* on top!"
+},
+{
+"say": "You'd just need a bathtub bigger than Saturn. Good luck with that.",
+"cap": "You'd just need a tub *bigger* *than* *Saturn.*",
+"pause": 1.9
+},
+{
+"say": "So, how many did you already know? Tell me your score in the comments!",
+"cap": "How many did you know? Tell me your *score* in the comments!"
+},
+{
+"say": "And subscribe to Stick Facts, for more facts that sound fake, but aren't!",
+"cap": "*Subscribe* for more facts that sound fake, but *aren't!*"
+}
+]
+}
