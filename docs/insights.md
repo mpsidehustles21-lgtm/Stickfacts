@@ -2,6 +2,8 @@
 
 Owner-reported numbers until the stats connection is set up. Newest first.
 
+- 2026-12-19 03:40 UTC (first automatic stats, posts/stats.json): YouTube views: otters 965, wombats 399 (+1 comment, the first ever), Cleopatra 258, T. rex 242 (7 h, overnight). Instagram likes: Cleopatra 17, T. rex 2.
+  Lesson so far: on YouTube the v4 videos are at 250-400 in their first day vs ~700-1K for the first three; Cleopatra stalled on YouTube while it was the hit on Instagram. Keep watching; if v4 Shorts stay under ~500 on YouTube after 2 more days, test a brighter, simpler first frame (big text on a plain background for the first 1 s) since YouTube decides fast.
 - 2026-12-18 20:30 UTC+2, owner screenshots (first full stats check):
   | Video | YouTube | Instagram | TikTok |
   |---|---|---|---|
