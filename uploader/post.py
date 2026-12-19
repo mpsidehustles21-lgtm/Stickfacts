@@ -151,7 +151,14 @@ def post_instagram(p, video_url):
 
 
 # ---------------- TikTok (Content Posting API, direct post) ----------------
+_TT_TOKEN = None
+
+
 def tiktok_token():
+    # one refresh per run: TikTok may rotate the refresh token, so never refresh twice with the old one
+    global _TT_TOKEN
+    if _TT_TOKEN:
+        return _TT_TOKEN
     k = env("TT_CLIENT_KEY", "TT_CLIENT_SECRET", "TT_REFRESH_TOKEN")
     if not k:
         return None
@@ -165,7 +172,26 @@ def tiktok_token():
     if new and new != k[2] and os.environ.get("RUNNER_TEMP"):
         with open(os.path.join(os.environ["RUNNER_TEMP"], "tt_new_refresh"), "w") as fh:
             fh.write(new)
-    return r["access_token"]
+    _TT_TOKEN = r["access_token"]
+    return _TT_TOKEN
+
+
+def tiktok_stats():
+    """Views/likes of the account's latest public TikToks. Needs the video.list scope
+    (reconnect TikTok after adding it, see docs/setup-tiktok.md); returns [] without it."""
+    tok = tiktok_token()
+    if not tok:
+        return []
+    r = http("POST", "https://open.tiktokapis.com/v2/video/list/?fields=id,title,create_time,view_count,like_count,comment_count,share_count",
+             json.dumps({"max_count": 20}).encode(), {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"})
+    if r.get("error", {}).get("code") not in (None, "ok"):
+        raise RuntimeError(f"TikTok video.list: {r['error']}")
+    out = []
+    for v in r.get("data", {}).get("videos", []):
+        v["title"] = (v.get("title") or "")[:80]
+        v["created"] = datetime.datetime.fromtimestamp(v.pop("create_time", 0), datetime.timezone.utc).isoformat()
+        out.append(v)
+    return out
 
 
 def _tiktok_put(upload_url, video_path):
@@ -269,11 +295,15 @@ def main():
         ist = instagram_stats([x["instagram_id"] for x in rows if "instagram_id" in x])
     except Exception as e:
         log("instagram stats failed:", str(e)[:300]); ist = {}
-    if yst or ist:
+    try:
+        tst = tiktok_stats()
+    except Exception as e:
+        log("tiktok stats skipped:", str(e)[:200]); tst = []
+    if yst or ist or tst:
         for x in rows:
             if x.get("youtube_id") in yst: x["youtube"] = yst[x["youtube_id"]]
             if x.get("instagram_id") in ist: x["instagram"] = ist[x["instagram_id"]]
-        json.dump({"updated": NOW.isoformat(), "videos": rows}, open("posts/stats.json", "w"), indent=1)
+        json.dump({"updated": NOW.isoformat(), "videos": rows, "tiktok_recent": tst}, open("posts/stats.json", "w"), indent=1)
 
 
 if __name__ == "__main__":

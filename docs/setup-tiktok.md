@@ -15,3 +15,12 @@ TikTok replaces its login token whenever it is used. The uploader writes the new
 2. Tap **Copy code**.
 3. Open https://github.com/mpsidehustles21-lgtm/Stickfacts/actions/workflows/tiktok-connect.yml -> **Run workflow** -> paste the code -> **Run workflow** (within a few minutes; codes work once).
 4. The run shows "TikTok connected: TheStickFactTv" when it worked.
+
+## TikTok stats (free, added 2026-12-19)
+The uploader can read views/likes of the account's public TikToks (saved in `posts/stats.json` under `tiktok_recent`).
+It needs two extra scopes on the TikTok app:
+1. developers.tiktok.com → your app → Sandbox → **Scopes / Add products**: add **user.info.stats** and **video.list**
+   (Display API / Login Kit). Save.
+2. Open the sign-in page (https://mpsidehustles21-lgtm.github.io/Stickfacts/), sign in again and approve the new permissions.
+3. Run the **Connect TikTok** workflow with the new code, as before.
+Until then the uploader just skips TikTok stats.

@@ -34,7 +34,7 @@ if(q.get("code")){
   document.getElementById("go").onclick=()=>{
     const k=document.getElementById("k").value.trim(); if(!k) return;
     location.href="https://www.tiktok.com/v2/auth/authorize/?client_key="+encodeURIComponent(k)+
-      "&scope=user.info.basic,video.upload,video.publish&response_type=code&redirect_uri="+encodeURIComponent(REDIRECT)+"&state=stickfacts";
+      "&scope=user.info.basic,user.info.stats,video.list,video.upload,video.publish&response_type=code&redirect_uri="+encodeURIComponent(REDIRECT)+"&state=stickfacts";
   };
 }
 </script></body></html>
