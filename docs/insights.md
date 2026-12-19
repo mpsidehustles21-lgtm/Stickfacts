@@ -2,6 +2,22 @@
 
 Owner-reported numbers until the stats connection is set up. Newest first.
 
+- 2026-12-19 14:01 UTC (posts/stats.json, forced refresh):
+  | Video | Age | YouTube views | TikTok views | IG likes |
+  |---|---|---|---|---|
+  | Octopus (v1) | 2.3 d | 1,292 | 126 | - |
+  | Sea otters (v1) | 1.9 d | 972 | 134 | 1 |
+  | Shortest war (v1) | 2.2 d | 710 | 140 | - |
+  | Wombats (v4) | 21 h | 441 (+1 comment) | 149 | 0 |
+  | T. rex (v4) | 17 h | 365 | 190 | 2 |
+  | Cleopatra (v4) | 1.3 d | 270 | 168 | 17 |
+  | **Apple cash (v4)** | 6 h | **2** | 93 | 1 |
+  Lessons:
+  - v4 Shorts plateau at 270-440 on YouTube after a day; the plain white v1 videos did 700-1,300. Confirms the plan: simple, bright, white/paper look (now the permanent v5 doodle style from tonight).
+  - Apple cash has 2 YouTube views after 6 h (not a counter delay: older videos updated). YouTube is not showing it in the Shorts feed at all. Possible causes: a brand name + money in the title, or the first frame. Check its status in YouTube Studio (Checks / restrictions). Avoid brand names in titles until known.
+  - TikTok is steady at 90-190 per video and Apple got 93 in a few hours there, so the video itself is fine.
+  - Still almost no comments or shares anywhere: keep ending captions with an easy question.
+
 - 2026-12-19 03:40 UTC (first automatic stats, posts/stats.json): YouTube views: otters 965, wombats 399 (+1 comment, the first ever), Cleopatra 258, T. rex 242 (7 h, overnight). Instagram likes: Cleopatra 17, T. rex 2.
   Lesson so far: on YouTube the v4 videos are at 250-400 in their first day vs ~700-1K for the first three; Cleopatra stalled on YouTube while it was the hit on Instagram. Keep watching; if v4 Shorts stay under ~500 on YouTube after 2 more days, test a brighter, simpler first frame (big text on a plain background for the first 1 s) since YouTube decides fast.
 - 2026-12-18 20:30 UTC+2, owner screenshots (first full stats check):
