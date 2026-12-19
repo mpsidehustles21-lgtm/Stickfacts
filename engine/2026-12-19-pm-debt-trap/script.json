@@ -1,0 +1,10 @@
+{"mood":"mystery","seed":9,
+ "lines":[
+  {"say":"Pay only the minimum on a five thousand dollar credit card... and it could take you nineteen years.","cap":"Pay only the *minimum* on a *$5,000* card... and it could take *19* *years!*"},
+  {"say":"On a typical card, that's about twenty-two percent interest.","cap":"On a typical card, that's about *22%* *interest.*"},
+  {"say":"And the minimum is often just the interest, plus about one percent.","cap":"And the minimum is often just the interest *plus* *1%.*"},
+  {"say":"So most of every payment goes to interest. Not to what you actually owe.","cap":"So most of every payment goes to *interest,* not to what you owe."},
+  {"say":"By the end, you'd pay around thirteen thousand dollars. Eight thousand of that is just interest!","cap":"By the end you'd pay around *$13,000.* *$8,000* is just interest!"},
+  {"say":"The fix? Keep paying the same hundred and fifty a month, and it's gone in about four years.","cap":"The fix? Keep paying the same *$150* a month: gone in about *4* *years!*"},
+  {"say":"Follow for more Stick Facts!"}
+ ]}

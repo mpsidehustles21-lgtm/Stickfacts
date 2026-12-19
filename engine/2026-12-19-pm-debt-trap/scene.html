@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;padding:0;background:#fff;overflow:hidden}svg{display:block}</style></head>
+<body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../lib.js"></script>
+<script>
+const F='font-family="Arial Black, Arial, sans-serif" font-weight="900"';
+const SURF=1180;
+function tag(x,y,txt,sc,bg,fg,fs){fs=fs||44;const w=txt.length*fs*.68+50;
+  return `<g transform="translate(${x} ${y}) scale(${sc})"><rect x="${-w/2}" y="${-fs*.8}" width="${w}" height="${fs*1.3}" rx="${fs*.65}" fill="${bg}" stroke="${INK}" stroke-width="5"/><text text-anchor="middle" y="${fs*.28}" ${F} font-size="${fs}" fill="${fg}">${txt}</text></g>`;}
+function bigText(x,y,txt,sc,fs,color){fs=fs||110;const w=txt.length*fs*.62;
+  return `<g transform="translate(${x} ${y}) scale(${sc})"><text text-anchor="middle" ${F} font-size="${fs}" fill="${color||INK}" stroke="#fff" stroke-width="14" paint-order="stroke">${txt}</text><rect x="${-w/2}" y="${fs*.2}" width="${w}" height="16" rx="8" fill="${Y}"/></g>`;}
+
+function cardIcon(x,y,s){ return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-90" y="-56" width="180" height="112" rx="14" fill="#7e57c2" stroke="${INK}" stroke-width="6"/><rect x="-90" y="-30" width="180" height="22" fill="${INK}"/><rect x="-70" y="8" width="38" height="28" rx="5" fill="${Y}" stroke="${INK}" stroke-width="4"/><text x="70" y="38" text-anchor="end" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="20" fill="#fff">CREDIT</text></g>`; }
+function hbar(x,y,w,h,col,txt,fs){ if(w<2) return ""; return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${col}" stroke="${INK}" stroke-width="6"/>`+(txt&&w>txt.length*fs*.6?`<text x="${x+w/2}" y="${y+h/2+fs*.36}" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="${fs}" fill="#fff">${txt}</text>`:""); }
+window.render=function(t){
+  const END=T.dur, F='font-family="Arial Black, Arial, sans-serif" font-weight="900"';
+  const CAM=cam(t,{focus:[[S(3)+.1,540,930,1.02,S(4)-.1],[S(4)+.2,540,930,1.03,S(5)-.1]],shake:[[S(4)+.4,.9],[S(4)+2.6,1]]});
+  let g=`<defs>${boilDefs(t)}${headDefs()}</defs>`;
+  const mo=ease(prog(t,S(5),S(5)+.6))*(1-ease(prog(t,END-.6,END-.1)));
+  g+=`<g transform="${CAM}"><g transform="translate(540 960) scale(1.22) translate(-540 -960)">`+bgImage("bg_room.png",.03)+(mo>.01?`<g opacity="${mo}">`+bgImage("bg_park.png",.0)+`</g>`:"")+`</g>`;
+  const pk=ease(prog(t,S(1)-.2,S(1)+.3));
+  if(pk>.01){
+    g+=`<g opacity="${pk}"><rect x="50" y="560" width="980" height="420" rx="34" fill="#fff" opacity=".9" stroke="${INK}" stroke-width="6"/>`;
+    // part 1: the card, 22% and the minimum rule
+    const a1=1-ease(prog(t,S(3)-.2,S(3)+.2));
+    if(a1>.01){ g+=`<g opacity="${a1}" filter="url(#boil)">`+cardIcon(210,700,1.05*(1+.15*pop(prog(t,S(1),S(1)+.3))))+`</g>`;
+      g+=tag(660,700,"22% INTEREST",vis(t,S(1)+.5)*a1,"#e53935","#fff",58);
+      g+=tag(540,880,"MINIMUM = INTEREST + 1%",vis(t,S(2)+.4)*a1,Y,INK,44); }
+    // part 2: where each payment goes, and the total
+    const a2=ease(prog(t,S(3)-.1,S(3)+.3))*(1-ease(prog(t,S(5)-.2,S(5)+.2)));
+    if(a2>.01){ g+=`<g opacity="${a2}">`;
+      g+=`<text x="110" y="640" ${F} font-size="38" fill="${INK}">FIRST PAYMENT: $142</text>`;
+      const k=ease(prog(t,S(3)+.4,S(3)+1.4)), W=860;
+      g+=hbar(110,665,W*.65*k,90,"#e53935","$92 INTEREST",38)+hbar(110+W*.65*k,665,W*.35*k,90,"#9e9e9e","$50 DEBT",34);
+      const k2=ease(prog(t,S(4)+.3,S(4)+1.4)), k3=ease(prog(t,S(4)+2.2,S(4)+3.4));
+      if(k2>.01) g+=`<text x="110" y="820" ${F} font-size="38" fill="${INK}">TOTAL YOU PAY:</text>`;
+      g+=hbar(110,845,W*5/13*k2,90,"#9e9e9e","$5,000",38)+hbar(110+W*5/13,845,W*8/13*k3,90,"#e53935","+$8,000",38);
+      g+=`</g>`;
+      g+=tag(800,808,"= $13,000",vis(t,S(4)+3.4,S(5)-.2)*a2,Y,INK,48); }
+    // part 3: the fix
+    const a3=ease(prog(t,S(5),S(5)+.4));
+    if(a3>.01){ g+=`<g opacity="${a3}">`;
+      g+=`<text x="540" y="650" text-anchor="middle" ${F} font-size="46" fill="#2e7d32">PAY THE SAME $150 A MONTH</text>`;
+      const k4=ease(prog(t,S(5)+1.0,S(5)+2.2));
+      g+=`<text x="110" y="735" ${F} font-size="34" fill="${INK}">MINIMUM ONLY</text>`+hbar(110,750,860*k4,60,"#e53935","19 YEARS",34);
+      g+=`<text x="110" y="855" ${F} font-size="34" fill="${INK}">$150 EVERY MONTH</text>`+hbar(110,870,860*4.3/19*ease(prog(t,S(5)+2.4,S(5)+3.2)),60,"#43a047","4 YRS",30);
+      g+=`</g>`;
+      g+=tag(720,900,"SAVES ~$5,000",vis(t,S(5)+3.3,END-.4),Y,INK,44); }
+    g+=`</g>`;
+  }
+  // narrator
+  g+=`<g filter="url(#boil)">`;
+  const nPose=poseAt(t,[[0,"present"],[S(1),"pointUp"],[S(2),"point"],[S(3),"pointUp"],[S(4),"think"],[S(4)+3.4,"shrug"],[S(5),"present"],[S(5)+2.4,"up"],[S(6),"wave"],[END-.35,"present"]]);
+  let nf={lookX:.6,lookY:-.3,lid:0,brow:.4,mouth:"smile",eyeScale:1.1}, nt=0;
+  if(t>S(1)&&t<S(2)) { nf.lookX=-.2; nf.lookY=-.8; }
+  if(t>S(4)&&t<S(5)) { nf.lookY=-.6; nf.lookX=.4; nt=-5; }
+  if(t>S(5)+2.4&&t<S(6)) { nf.eyeScale=1.25; nf.brow=1; }
+  if(t>S(6)&&t<END-.35){ nf.lookX=0; nf.lookY=0; }
+  g+=`<g transform="translate(200 2060) scale(.95) translate(-200 -2060)">`+actor({x:200,ground:2060,scale:1,arms:nPose,face:nf,tilt:nt,t,cap:Y,hs:1.2,shade:true,hands:true},[[S(5)+2.45,120]])+`</g>`;
+  // sceptic
+  const sPose=poseAt(t,[[0,"crossed"],[S(0)+3.2,"up"],[S(1)+.3,"crossed"],[S(2),"think"],[S(3)+1.4,"facepalm"],[S(4)+3.5,"up"],[S(5),"think"],[S(5)+3.0,"hips"],[S(6),"wave"],[END-.35,"crossed"]]);
+  let sf={lookX:-.7,lookY:-.2,lid:.35,brow:-.4,mouth:"tired",eyeScale:1};
+  if(t>S(0)+3.2&&t<S(1)+.3) sf={lookX:-.6,lookY:-.3,lid:0,brow:1,mouth:"shock",eyeScale:1.35};
+  if(t>S(2)&&t<S(3)+.9) sf={lookX:-.4,lookY:-.6,lid:.2,brow:.4,mouth:"tired",eyeScale:1};
+  if(t>S(3)+1.4&&t<S(4)+3.5) sf={lookX:-.4,lookY:-.5,lid:.3,brow:-.6,mouth:"tired",eyeScale:1};
+  if(t>S(4)+3.5&&t<S(5)) sf={lookX:-.5,lookY:-.4,lid:0,brow:1,mouth:"shock",eyeScale:1.4};
+  if(t>S(5)+3.0&&t<S(6)) sf={lookX:-.6,lookY:-.2,lid:.1,brow:.3,mouth:"smile",eyeScale:1.05};
+  if(t>S(6)&&t<END-.35) sf={lookX:-.2,lookY:0,lid:0,brow:.4,mouth:"smile",eyeScale:1.05};
+  g+=`<g transform="translate(890 2080) scale(.88) translate(-890 -2080)">`+actor({x:890,ground:2080,scale:1,arms:sPose,face:sf,tilt:-4,t,talk:false,glasses:true,tuft:true,hs:1.2,shade:true,hands:true},[[S(0)+3.25,110],[S(4)+3.55,140]])+`</g>`;
+  g+=`</g>`;
+  g+=bubble(790,1080,"WAIT, WHAT?!",vis(t,S(0)+3.3,S(1)+.6),70,110,50);
+  g+=sweat(1010,1190,prog(t,S(3)+1.5,S(3)+2.7));
+  g+=exclaim(1020,1160,vis(t,S(4)+3.55,S(5)-.1),"!");
+  g+=bubble(800,1080,"NO WAY!",vis(t,S(4)+3.6,S(5)+.6),60,110,56);
+  g+=bubble(800,1080,"OH NICE!",vis(t,S(5)+3.1,S(6)-.1),60,110,52);
+  g+=`</g>`;
+  g+=vignette();
+  // titles
+  const hook=(k)=>`<g transform="translate(540 330) scale(${k})"><text text-anchor="middle" ${F} font-size="120" fill="#fff" stroke="${INK}" stroke-width="18" paint-order="stroke" stroke-linejoin="round">$5,000 DEBT</text><text text-anchor="middle" y="118" ${F} font-size="104" fill="${Y}" stroke="${INK}" stroke-width="18" paint-order="stroke" stroke-linejoin="round">19 YEARS?!</text></g>`;
+  const hk=1-ease(prog(t,S(0)+3.0,S(0)+3.3)); if(hk>.01) g+=hook(hk*(1.12-.12*ease(prog(t,0,.35))));
+  const lk=pop(prog(t,END-.5,END-.2)); if(lk>.01) g+=hook(lk*1.12);
+  g+=bigText(540,470,"$8,000 INTEREST!",vis(t,S(4)+3.6,S(5)-.1),80);
+  g+=tag(540,400,"FOLLOW FOR MORE",vis(t,S(6)+.1,END-.6),Y,INK,58);
+  g+=`<g><rect x="370" y="110" width="340" height="70" rx="35" fill="${INK}"/><text x="540" y="158" text-anchor="middle" ${F} font-size="36" fill="${Y}">STICK FACTS</text></g>`;
+  g+=captions(t)+progressBar(t);
+  document.getElementById("s").innerHTML=g;
+};
+render(0);
+</script>
+</body></html>

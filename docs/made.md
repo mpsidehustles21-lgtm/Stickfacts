@@ -7,3 +7,5 @@
 | 2026-12-17 | 2026-12-17-pm-sea-otters | Sea otters hold hands while sleeping; kelp wrapping; group = raft; densest fur (~1M hairs/sq in) | test (posted on queue) | own uploader (YouTube) |
 | 2026-12-18 | 2026-12-18-am-cleopatra | Cleopatra (69-30 BC) lived closer to the Moon landing (1969) than to the Great Pyramid (~2560 BC) | am06 (06:12) | own uploader (YT, IG, TikTok draft) |
 | 2026-12-18 | 2026-12-18-pm-wombats | Wombats poop cubes (gut walls with different stiffness shape them; up to ~100 a night; left on rocks/logs to mark territory) | pm17 (17:09) | own uploader (YT, IG, TikTok draft) |
+| 2026-12-19 | 2026-12-19-am-apple-cash | Owner's idea: late July 2011, Apple had ~$76B cash vs the U.S. Treasury's ~$74B operating cash balance during the debt-ceiling standoff; limit raised Aug 2 | am08 (08:14) | own uploader (YT, IG, TikTok draft) |
+| 2026-12-19 | 2026-12-19-pm-debt-trap | Owner's idea: $5,000 card at ~22%, minimum (interest + 1%) only = ~19 years, ~$8,000 interest; same $150/month = ~4 years | pm19 (19:07) | own uploader (YT, IG, TikTok draft) |
