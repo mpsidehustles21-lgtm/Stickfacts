@@ -1,5 +1,5 @@
 {
- "updated": "2000-01-01T00:00:00+00:00",
+ "updated": "2026-12-19T03:38:51.558292+00:00",
  "videos": [
   {
    "post": "2026-12-17-pm-sea-otters",
@@ -7,6 +7,12 @@
    "time": "2026-12-17T16:53:32Z",
    "youtube_id": "vHtMPcKEAUk",
    "instagram_id": "18133788356294260",
+   "youtube": {
+    "viewCount": 965,
+    "likeCount": 3,
+    "favoriteCount": 0,
+    "commentCount": 0
+   },
    "instagram": {
     "like_count": 1,
     "comments_count": 0
@@ -18,6 +24,12 @@
    "time": "2026-12-18T06:12:00Z",
    "youtube_id": "qeOTR9B-GTM",
    "instagram_id": "18121484330604305",
+   "youtube": {
+    "viewCount": 258,
+    "likeCount": 0,
+    "favoriteCount": 0,
+    "commentCount": 0
+   },
    "instagram": {
     "like_count": 17,
     "comments_count": 0
@@ -29,6 +41,12 @@
    "time": "2026-12-18T17:09:00Z",
    "youtube_id": "MEBJ46q2TqE",
    "instagram_id": "18118766270141722",
+   "youtube": {
+    "viewCount": 399,
+    "likeCount": 0,
+    "favoriteCount": 0,
+    "commentCount": 1
+   },
    "instagram": {
     "like_count": 0,
     "comments_count": 0
@@ -40,10 +58,17 @@
    "time": "2026-12-18T20:50:00Z",
    "youtube_id": "5hVnYXwn2q4",
    "instagram_id": "17925906528534222",
+   "youtube": {
+    "viewCount": 242,
+    "likeCount": 0,
+    "favoriteCount": 0,
+    "commentCount": 0
+   },
    "instagram": {
     "like_count": 2,
     "comments_count": 0
    }
   }
- ]
+ ],
+ "tiktok_recent": []
 }
