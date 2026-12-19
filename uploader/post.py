@@ -88,15 +88,42 @@ def post_youtube(p, video_path):
 
 
 def youtube_stats(ids):
-    tok = youtube_token()
-    if not tok or not ids:
+    # public view counts: a plain API key (YT_API_KEY) is enough; otherwise needs a token with a readonly scope
+    key = os.environ.get("YT_API_KEY", "").strip()
+    tok = None if key else youtube_token()
+    if not (key or tok) or not ids:
         return {}
     out = {}
     for i in range(0, len(ids), 50):
-        r = http("GET", "https://www.googleapis.com/youtube/v3/videos?part=statistics&id=" + ",".join(ids[i:i + 50]),
-                 headers={"Authorization": f"Bearer {tok}"})
+        url = "https://www.googleapis.com/youtube/v3/videos?part=statistics&id=" + ",".join(ids[i:i + 50])
+        r = http("GET", url + "&key=" + urllib.parse.quote(key)) if key else \
+            http("GET", url, headers={"Authorization": f"Bearer {tok}"})
         for it in r.get("items", []):
             out[it["id"]] = {k: int(v) for k, v in it["statistics"].items() if v.isdigit()}
+    return out
+
+
+def instagram_stats(ids):
+    k = env("IG_USER_ID", "IG_ACCESS_TOKEN")
+    if not k or not ids:
+        return {}
+    tok = k[1]
+    base = "https://graph.instagram.com/v21.0" if tok.startswith("IG") else "https://graph.facebook.com/v21.0"
+    out = {}
+    for mid in ids:
+        d = {}
+        try:
+            r = http("GET", f"{base}/{mid}?fields=like_count,comments_count&access_token={tok}")
+            d.update({k2: r[k2] for k2 in ("like_count", "comments_count") if k2 in r})
+        except Exception as e:
+            d["error"] = str(e)[:200]
+        try:  # views need the instagram_manage_insights permission; skipped quietly without it
+            r = http("GET", f"{base}/{mid}/insights?metric=views,reach,shares,saved&access_token={tok}")
+            for m in r.get("data", []):
+                d[m["name"]] = m["values"][0]["value"]
+        except Exception:
+            pass
+        out[mid] = d
     return out
 
 
@@ -218,23 +245,35 @@ def main():
             json.dump(res, open(rf, "w"), indent=1)
 
     # stats for the timing experiment
-    ids, slot_of = [], {}
-    for rf in glob.glob("posts/*.result.json"):
+    try:  # refresh stats at most every 3 hours, to keep the commit history readable
+        last = datetime.datetime.fromisoformat(json.load(open("posts/stats.json"))["updated"])
+        if (NOW - last).total_seconds() < 3 * 3600 and not os.environ.get("FORCE_STATS"):
+            return
+    except Exception:
+        pass
+    rows = []
+    for rf in sorted(glob.glob("posts/*.result.json")):
         r = json.load(open(rf))
-        yt = r.get("youtube", {})
-        if yt.get("ok") and yt.get("id"):
-            ids.append(yt["id"])
-            q = json.load(open(rf.replace(".result.json", ".json")))
-            slot_of[yt["id"]] = {"post": os.path.basename(rf)[:-12], "slot": q.get("slot"), "time": q.get("time")}
+        q = json.load(open(rf.replace(".result.json", ".json")))
+        row = {"post": os.path.basename(rf)[:-12], "slot": q.get("slot"), "time": q.get("time")}
+        if r.get("youtube", {}).get("ok") and r["youtube"].get("id"):
+            row["youtube_id"] = r["youtube"]["id"]
+        if r.get("instagram", {}).get("ok") and r["instagram"].get("id"):
+            row["instagram_id"] = r["instagram"]["id"]
+        rows.append(row)
     try:
-        st = youtube_stats(ids)
+        yst = youtube_stats([x["youtube_id"] for x in rows if "youtube_id" in x])
     except Exception as e:
-        log("stats failed:", e)
-        st = {}
-    if st:
-        json.dump({"updated": NOW.isoformat(),
-                   "videos": [{**slot_of[i], "youtube_id": i, **st.get(i, {})} for i in ids]},
-                  open("posts/stats.json", "w"), indent=1)
+        log("youtube stats failed:", str(e)[:300]); yst = {}
+    try:
+        ist = instagram_stats([x["instagram_id"] for x in rows if "instagram_id" in x])
+    except Exception as e:
+        log("instagram stats failed:", str(e)[:300]); ist = {}
+    if yst or ist:
+        for x in rows:
+            if x.get("youtube_id") in yst: x["youtube"] = yst[x["youtube_id"]]
+            if x.get("instagram_id") in ist: x["instagram"] = ist[x["instagram_id"]]
+        json.dump({"updated": NOW.isoformat(), "videos": rows}, open("posts/stats.json", "w"), indent=1)
 
 
 if __name__ == "__main__":
