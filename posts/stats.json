@@ -1,5 +1,5 @@
 {
- "updated": "2000-01-01T00:00:00+00:00",
+ "updated": "2026-12-19T03:43:16.094409+00:00",
  "videos": [
   {
    "post": "2026-12-17-pm-sea-otters",
@@ -59,7 +59,7 @@
    "youtube_id": "5hVnYXwn2q4",
    "instagram_id": "17925906528534222",
    "youtube": {
-    "viewCount": 242,
+    "viewCount": 295,
     "likeCount": 0,
     "favoriteCount": 0,
     "commentCount": 0
@@ -68,6 +68,62 @@
     "like_count": 2,
     "comments_count": 0
    }
+  }
+ ],
+ "youtube_all": [
+  {
+   "youtube_id": "5hVnYXwn2q4",
+   "title": "T. Rex Lived Closer to YOU Than to Stegosaurus?! \ud83e\udd96 #shorts",
+   "published": "2026-12-18T20:53:54Z",
+   "viewCount": 295,
+   "likeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  {
+   "youtube_id": "MEBJ46q2TqE",
+   "title": "Wombats Poop CUBES?! \ud83d\udfeb #shorts",
+   "published": "2026-12-18T17:21:32Z",
+   "viewCount": 399,
+   "likeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 1
+  },
+  {
+   "youtube_id": "qeOTR9B-GTM",
+   "title": "Cleopatra Lived Closer to the Moon Landing Than the Pyramids?! #shorts",
+   "published": "2026-12-18T06:33:24Z",
+   "viewCount": 258,
+   "likeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  {
+   "youtube_id": "vHtMPcKEAUk",
+   "title": "Sea Otters Hold Hands While They Sleep \ud83e\udda6 #shorts",
+   "published": "2026-12-17T17:27:55Z",
+   "viewCount": 965,
+   "likeCount": 3,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  {
+   "youtube_id": "c1Uw9QUlTwc",
+   "title": "The Shortest War in History Lasted 38 Minutes \u23f1\ufe0f #shorts",
+   "published": "2026-12-17T09:08:49Z",
+   "viewCount": 704,
+   "likeCount": 7,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  {
+   "youtube_id": "xa3CSGp9Ivw",
+   "title": "Octopuses Have 3 Hearts\u2026 and Blue Blood?! \ud83d\udc19 #shorts",
+   "published": "2026-12-17T08:04:06Z",
+   "viewCount": 1035,
+   "likeCount": 7,
+   "favoriteCount": 0,
+   "commentCount": 0
   }
  ],
  "tiktok_recent": []
