@@ -31,7 +31,7 @@ Every daily run reads this file and follows the current phase.
 - **Phase 1 (now to day 14): find what works.** 2 videos a day, varied topics and posting times.
   Owner connects stats (YouTube readonly + analytics scopes, Instagram insights) → each run reads the
   numbers and updates `docs/insights.md`.
-- **Phase 2 (from day 7, brought forward for the deadline): scale the winners.** Go to 3 Shorts a day as soon as the v5 doodle Shorts match or beat the old ones.
+- **Phase 2 (from 2026-12-20, owner's decision): scale up.** 3 Shorts a day (morning, midday, night) + 1 long-form every Saturday.
   Make series from the best topic ("Part 2" videos get followers).
   **One long-form 16:9 video (8-10 min, v5 style) every week** for watch hours; cut it into Shorts that point to it.
 - **Phase 3 (from about day 30): more income routes.** 61-90 s TikTok versions for Creator Rewards once near 10k followers;

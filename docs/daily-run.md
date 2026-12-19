@@ -1,13 +1,13 @@
 # Daily run (for the scheduled Claude session)
 
-The channel owner asked for this: **make 2 new videos every day, any kind of fact, be creative, queue one for the morning and one for the night, experiment with posting times, and grow the channel.** Posting to YouTube/TikTok/Instagram at the queued time is already approved; nothing needs confirming each day.
+The channel owner asked for this: **make 3 new Shorts every day (morning, midday, night) plus 1 long-form video every week, any kind of fact, be creative, experiment with posting times, and grow the channel.** (3 a day + weekly long-form: owner's decision 2026-12-19, for the monetisation deadline in `docs/growth-plan.md`.) Posting to YouTube/TikTok/Instagram at the queued time is already approved; nothing needs confirming each day.
 
 ## 1. Set up (fresh container)
 - Repository: `mpsidehustles21-lgtm/Stickfacts` (attach with push access, clone to `/home/user/stickfacts-repo`).
 - Voice + tools: run `bash engine/tools/setup.sh` (natural voice Chatterbox Turbo in `/home/user/cbenv`, Kokoro fallback; the background generator it also installs is no longer needed for videos; ~10-15 min). Needs Hugging Face access, which this environment allows. Use `HF_HUB_DISABLE_XET=1` for any Hugging Face download.
 - Rendering: Playwright + Chromium are pre-installed; `ffmpeg` too.
 
-## 2. Pick 2 facts
+## 2. Pick 3 facts (2 "wow" + 1 useful)
 - Read `docs/made.md` (never repeat a topic) and `docs/ideas.md` (backlog; you may add new ideas). If its **Next up** section lists ideas for today, make exactly those and remove them from the list.
 - Mix categories across days: animals, space, human body, history, food, geography, science, technology, weird laws, record-breakers, everyday objects.
 - Only facts that are true and well-sourced. Check each one (web search if available). Prefer surprising, visual, "wait, what?" facts; avoid gore, tragedy played for laughs, politics, and medical advice.
@@ -26,17 +26,23 @@ The channel owner asked for this: **make 2 new videos every day, any kind of fac
 - Check stills (`STILLS=... node ../render.js stills`, make a contact sheet and look at it) and fix overlaps; then `node ../render.js video` and encode **with `mix.wav`**: `ffmpeg -framerate 30 -i fr/%05d.jpg -i mix.wav -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart out.mp4`. Do not commit `fr/`, stills, `lines/` or wav files.
 - Long-form videos use the same style and cast in 16:9 (VW=1920 VH=1080).
 
+## 3b. Weekly long-form video (every Saturday run)
+- On **Saturdays**, besides the 3 Shorts, make one 16:9 long-form video, **8-10 min** (longer = more watch hours), v5 doodle style, same cast and voice. Theme it (e.g. "20 Money Facts That Sound Fake", "15 History Facts Your Teacher Skipped"), with a chapter per fact, a strong 15-second intro hook and a "which one surprised you most?" ending.
+- Reference for the 16:9 structure (chapters, counter, pauses): `engine/long-2026-12-20-20-facts/`; redraw it with `lib5.js` helpers.
+- Also make a 1280x720 thumbnail (big handwritten title + narrator reacting), `"long": true`, `"thumbnail"`, platforms `["youtube"]`, description with chapters; queue it for Saturday 14:30 UTC (16:30 owner time).
+- Commit the mp4 even if it is large (keep it under 95 MB: re-encode with a lower crf/maxrate if needed).
+
 ## 4. Queue it
 - Copy the mp4 to `videos/<slug>.mp4`. Slug: `YYYY-MM-DD-am-topic` / `YYYY-MM-DD-pm-topic`.
 - Write `posts/<slug>.json` (format at the top of `uploader/post.py`): title (<= 100 chars, ends with `#shorts`), caption with 4-6 hashtags incl. `#stickfacts`, platforms `["youtube","instagram","tiktok"]`, `time` in UTC, `slot`.
-- **Timing experiment** (owner wants the best times found by testing). Morning slots (UTC): 06, 08, 10. Night slots (UTC): 17, 19, 21. Owner is in UTC+2 (e.g. 06 UTC = 08:00 their time, 19 UTC = 21:00).
+- **Timing experiment** (owner wants the best times found by testing). Morning slots (UTC): 06, 08, 10. Midday slots (UTC): 12, 14. Night slots (UTC): 17, 19, 21. Keep at least 4 hours between the day's Shorts. Owner is in UTC+2 (e.g. 06 UTC = 08:00 their time, 19 UTC = 21:00).
   - Until each slot has been used 4 times: rotate through the slots in order (look at earlier `posts/*.json` to see which were used).
-  - After that: compare average YouTube views per slot in `posts/stats.json` (only videos at least 48 h old). Use the best morning and best night slot most days, but 1 day in 4 try another slot.
+  - After that: compare average YouTube views per slot in `posts/stats.json` (only videos at least 48 h old). Use the best morning, midday and night slot most days, but 1 day in 4 try another slot.
   - Add a random 0-20 minutes to the time.
 - GitHub's scheduled uploader check often runs 30-60+ minutes late. So after queueing, schedule a message to this session (send_later) for 2 minutes after each post time; when it arrives, if that post has no `.result.json` yet, start the uploader by committing a small change to its `posts/*.json` (e.g. a `note` field) and pushing.
-- Append both videos to `docs/made.md` (date, slug, fact, slot) and commit + push to `main`. The GitHub Actions workflow posts them when due.
+- Append all videos to `docs/made.md` (date, slug, fact, slot) and commit + push to `main`. The GitHub Actions workflow posts them when due.
 
 ## 5. Report
 TikTok: until TikTok audits the app, TikTok videos arrive in the owner's TikTok inbox as drafts and the owner posts them by hand. So always include each video's TikTok caption (ready to paste) and its queued time in the summary.
 
-Finish with a short summary: the 2 facts, their queued times, and anything that failed (including posting errors in `posts/*.result.json`, e.g. missing keys or expired tokens, which the owner must fix).
+Finish with a short summary: the 3 facts (and the long-form on Saturdays), their queued times, progress toward the deadline goal (subscribers, 90-day Shorts views, long-form watch hours), and anything that failed (including posting errors in `posts/*.result.json`, e.g. missing keys or expired tokens, which the owner must fix).
