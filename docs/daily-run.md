@@ -12,6 +12,7 @@ The channel owner asked for this: **make 2 new videos every day, any kind of fac
 - Mix categories across days: animals, space, human body, history, food, geography, science, technology, weird laws, record-breakers, everyday objects.
 - Only facts that are true and well-sourced. Check each one (web search if available). Prefer surprising, visual, "wait, what?" facts; avoid gore, tragedy played for laughs, politics, and medical advice.
 - Read `docs/growth-plan.md` (the owner's goal: monetise as fast as possible) and follow its rules and current phase.
+- Read `posts/stats.json` (YouTube views/likes/comments and Instagram likes/comments, plus Instagram views once allowed; refreshed every 3 hours by the uploader) and add any new lessons to `docs/insights.md`.
 - Read `docs/insights.md` (what has done best so far) and lean toward those kinds of facts and visuals, while still mixing topics. Add new lessons to it when the owner reports numbers or stats change.
 - Look at `posts/stats.json` (YouTube views per video) once it exists: make more of the kinds of topics that get the most views.
 
