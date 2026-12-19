@@ -23,7 +23,7 @@ Applies to **every** video (Shorts and long-form), whatever the subject. Do not 
 
 ## Narration: a real person talking
 - Write like you talk: informal, contractions, a little sarcastic and dry where it fits ("Great plan."), short jokes, rhetorical questions.
-- Voice: Chatterbox Turbo's **built-in voice** (default in `tools/cb_lines.py`). Use its emotion tags sparingly, 1–3 per video, where a person would really do it: `[sarcastic]`, `[chuckle]`, `[sigh]`, `[surprised]`, `[gasp]`, `[laugh]`, `[groan]`.
+- Voice: Chatterbox Turbo with the cloned **puck** reference voice (`engine/voices/ref_puck.wav`), the owner's pick on 2026-12-19 and the default in `tools/cb_lines.py`. Do not switch voices. Use its emotion tags sparingly, 1–3 per video, where a person would really do it: `[sarcastic]`, `[chuckle]`, `[sigh]`, `[surprised]`, `[gasp]`, `[laugh]`, `[groan]`.
 - Vary rhythm: mix long and short lines, use "..." for a natural beat, pauses between thoughts (voice.py varies the gaps), not after every sentence.
 - Never: robotic or monotone delivery, advert voice, dramatic documentary voice, background chatter, extra character voices.
 

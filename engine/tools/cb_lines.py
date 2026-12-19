@@ -6,8 +6,8 @@ torch.set_num_threads(os.cpu_count() or 4)
 from chatterbox.tts_turbo import ChatterboxTurboTTS
 here = os.path.dirname(os.path.abspath(__file__))
 sc = json.load(open("script.json"))
-# v5 default: the model's built-in voice (natural human recording). "voice":"puck" uses the old cloned reference.
-ref = sc.get("ref") or (os.path.join(here, "..", "voices", "ref_puck.wav") if sc.get("voice") == "puck" else None)
+# Owner's choice (2026-12-19): the cloned "puck" voice. "voice":"builtin" uses the model's built-in voice instead.
+ref = sc.get("ref") or (None if sc.get("voice") == "builtin" else os.path.join(here, "..", "voices", "ref_puck.wav"))
 m = ChatterboxTurboTTS.from_pretrained(device="cpu")
 os.makedirs("lines", exist_ok=True)
 for i, ln in enumerate(sc["lines"]):
