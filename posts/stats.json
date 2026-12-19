@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T19:10:08.215562+00:00",
+ "updated": "2026-12-19T23:28:51.907529+00:00",
  "videos": [
   {
    "post": "2026-12-17-pm-sea-otters",
@@ -8,7 +8,7 @@
    "youtube_id": "vHtMPcKEAUk",
    "instagram_id": "18133788356294260",
    "youtube": {
-    "viewCount": 981,
+    "viewCount": 984,
     "likeCount": 3,
     "favoriteCount": 0,
     "commentCount": 0
@@ -59,7 +59,7 @@
    "youtube_id": "5hVnYXwn2q4",
    "instagram_id": "17925906528534222",
    "youtube": {
-    "viewCount": 368,
+    "viewCount": 369,
     "likeCount": 0,
     "favoriteCount": 0,
     "commentCount": 0
@@ -76,7 +76,7 @@
    "youtube_id": "6m7aXZrd_as",
    "instagram_id": "18216330811368902",
    "youtube": {
-    "viewCount": 2,
+    "viewCount": 5,
     "likeCount": 0,
     "favoriteCount": 0,
     "commentCount": 0
@@ -93,13 +93,13 @@
    "youtube_id": "v1jmUretImI",
    "instagram_id": "18119049893603359",
    "youtube": {
-    "viewCount": 1,
+    "viewCount": 2,
     "likeCount": 0,
     "favoriteCount": 0,
     "commentCount": 0
    },
    "instagram": {
-    "like_count": 0,
+    "like_count": 1,
     "comments_count": 0
    }
   },
@@ -109,7 +109,7 @@
    "time": "2026-12-19T14:30:00Z",
    "youtube_id": "BBTZS96GUsU",
    "youtube": {
-    "viewCount": 3,
+    "viewCount": 4,
     "likeCount": 0,
     "favoriteCount": 0,
     "commentCount": 0
@@ -121,7 +121,7 @@
    "youtube_id": "v1jmUretImI",
    "title": "The Credit Card Trap: $5,000 Takes 19 YEARS?! \ud83d\udcb3 #shorts",
    "published": "2026-12-19T19:10:27Z",
-   "viewCount": 1,
+   "viewCount": 2,
    "likeCount": 0,
    "favoriteCount": 0,
    "commentCount": 0
@@ -130,7 +130,7 @@
    "youtube_id": "BBTZS96GUsU",
    "title": "20 Facts That Sound Fake (But Are 100% True) \ud83e\udd2f",
    "published": "2026-12-19T14:33:28Z",
-   "viewCount": 3,
+   "viewCount": 4,
    "likeCount": 0,
    "favoriteCount": 0,
    "commentCount": 0
@@ -139,7 +139,7 @@
    "youtube_id": "6m7aXZrd_as",
    "title": "Apple Had More Cash Than the U.S. Government?! \ud83c\udf4e\ud83d\udcb0 #shorts",
    "published": "2026-12-19T08:17:44Z",
-   "viewCount": 4,
+   "viewCount": 5,
    "likeCount": 0,
    "favoriteCount": 0,
    "commentCount": 0
@@ -175,7 +175,7 @@
    "youtube_id": "vHtMPcKEAUk",
    "title": "Sea Otters Hold Hands While They Sleep \ud83e\udda6 #shorts",
    "published": "2026-12-17T17:27:55Z",
-   "viewCount": 973,
+   "viewCount": 984,
    "likeCount": 3,
    "favoriteCount": 0,
    "commentCount": 0
@@ -193,7 +193,7 @@
    "youtube_id": "xa3CSGp9Ivw",
    "title": "Octopuses Have 3 Hearts\u2026 and Blue Blood?! \ud83d\udc19 #shorts",
    "published": "2026-12-17T08:04:06Z",
-   "viewCount": 1292,
+   "viewCount": 1288,
    "likeCount": 9,
    "favoriteCount": 0,
    "commentCount": 0
@@ -201,30 +201,39 @@
  ],
  "tiktok_recent": [
   {
+   "id": "7721095893058866450",
+   "like_count": 5,
+   "share_count": 0,
+   "title": "Pay only the minimum on a $5,000 credit card at about 22% interest and it can ta",
+   "view_count": 145,
+   "comment_count": 0,
+   "created": "2026-12-19T19:15:41+00:00"
+  },
+  {
+   "share_count": 0,
+   "title": "For a few days in July 2011, Apple had more cash than the U.S. government! Durin",
+   "view_count": 143,
    "comment_count": 0,
    "id": "7720930962397236498",
    "like_count": 5,
-   "share_count": 0,
-   "title": "For a few days in July 2011, Apple had more cash than the U.S. government! Durin",
-   "view_count": 142,
    "created": "2026-12-19T08:35:37+00:00"
   },
   {
+   "view_count": 192,
+   "comment_count": 0,
    "id": "7720851255211576583",
    "like_count": 3,
    "share_count": 0,
    "title": "T. Rex lived closer in time to you than to the Stegosaurus! Stegosaurus died out",
-   "view_count": 191,
-   "comment_count": 0,
    "created": "2026-12-19T03:26:24+00:00"
   },
   {
+   "id": "7720696092391656710",
+   "like_count": 5,
    "share_count": 0,
    "title": "Wombats really do poop cubes! Their gut walls stretch differently and squeeze it",
    "view_count": 149,
    "comment_count": 0,
-   "id": "7720696092391656710",
-   "like_count": 5,
    "created": "2026-12-18T17:24:19+00:00"
   },
   {
@@ -237,30 +246,30 @@
    "created": "2026-12-18T06:43:12+00:00"
   },
   {
-   "comment_count": 0,
-   "id": "7720347550166813959",
    "like_count": 14,
    "share_count": 0,
    "title": "Sea otters hold hands while they sleep so they don't drift apart \ud83e\udda6\ud83d\udca4 They also wr",
    "view_count": 134,
+   "comment_count": 0,
+   "id": "7720347550166813959",
    "created": "2026-12-17T18:51:36+00:00"
   },
   {
-   "title": "The Shortest War in History Lasted 38 Minutes \u23f1\ufe0f Britain vs Zanzibar, 1896. The ",
-   "view_count": 140,
-   "comment_count": 0,
    "id": "7720197241679465735",
    "like_count": 11,
    "share_count": 0,
+   "title": "The Shortest War in History Lasted 38 Minutes \u23f1\ufe0f Britain vs Zanzibar, 1896. The ",
+   "view_count": 140,
+   "comment_count": 0,
    "created": "2026-12-17T09:08:13+00:00"
   },
   {
+   "id": "7720180589453741319",
    "like_count": 12,
    "share_count": 0,
    "title": "Octopuses Have 3 Hearts\u2026 and Blue Blood?! \ud83d\udc19 Two hearts for the gills, one for th",
    "view_count": 126,
    "comment_count": 0,
-   "id": "7720180589453741319",
    "created": "2026-12-17T08:03:45+00:00"
   }
  ]
