@@ -6,6 +6,10 @@ Main target: **YouTube Partner Program**: 1,000 subscribers + 10M Shorts views i
 Side targets: TikTok Creator Rewards (10k followers, 100k views/30 days, videos over 1 minute),
 then brand deals from around 10k followers.
 
+**Deadline set by the owner (2026-12-19): show results within 3 months at the latest (by 2027-03-19), ideally within 1 month (by 2027-01-19).**
+Requirement (either route): 1,000 subscribers AND (4,000 long-form watch hours OR 10M Shorts views in 90 days).
+Every daily summary reports progress: subscribers, total Shorts views (90 days), long-form watch hours (estimate from views x average watched).
+
 Every daily run reads this file and follows the current phase.
 
 ## Rules for every video
@@ -27,9 +31,9 @@ Every daily run reads this file and follows the current phase.
 - **Phase 1 (now to day 14): find what works.** 2 videos a day, varied topics and posting times.
   Owner connects stats (YouTube readonly + analytics scopes, Instagram insights) → each run reads the
   numbers and updates `docs/insights.md`.
-- **Phase 2 (from about day 14): scale the winners.** Go to 3 Shorts a day if views per video hold up.
+- **Phase 2 (from day 7, brought forward for the deadline): scale the winners.** Go to 3 Shorts a day as soon as the v5 doodle Shorts match or beat the old ones.
   Make series from the best topic ("Part 2" videos get followers).
-  First weekly 16:9 compilation (8-10 min) on YouTube, built from the week's best facts.
+  **One long-form 16:9 video (8-10 min, v5 style) every week** for watch hours; cut it into Shorts that point to it.
 - **Phase 3 (from about day 30): more income routes.** 61-90 s TikTok versions for Creator Rewards once near 10k followers;
   TikTok app audit so TikTok posts publicly by itself; a media kit for brand deals.
 
@@ -37,7 +41,7 @@ Every daily run reads this file and follows the current phase.
 | Day | YouTube subs | Best Short views |
 |-----|--------------|------------------|
 | 14  | 100          | 10k              |
-| 30  | 300          | 50k              |
+| 31 (2027-01-19, owner's 'best' date) | 300 | 50k; long-form 300+ watch hours |
 | 60  | 700          | one 500k+ hit    |
-| 90  | 1,000        | 10M total in 90 days |
+| 90 (2027-03-19, owner's hard deadline) | 1,000 | 10M total in 90 days, or 4,000 watch hours |
 These are targets, not promises; Shorts growth is uneven and usually comes from a few hits.
