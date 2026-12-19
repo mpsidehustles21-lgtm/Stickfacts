@@ -1,6 +1,6 @@
 # Daily run (for the scheduled Claude session)
 
-The channel owner asked for this: **make 3 new Shorts every day (morning, midday, night) plus 1 long-form video every week, any kind of fact, be creative, experiment with posting times, and grow the channel.** (3 a day + weekly long-form: owner's decision 2026-12-19, for the monetisation deadline in `docs/growth-plan.md`.) Posting to YouTube/TikTok/Instagram at the queued time is already approved; nothing needs confirming each day.
+The channel owner asked for this: **make 3 new Shorts every day (early morning, late morning, afternoon) plus 1 long-form video every week, any kind of fact, be creative, experiment with posting times, and grow the channel.** (3 a day + weekly long-form: owner's decision 2026-12-19, for the monetisation deadline in `docs/growth-plan.md`.) Posting to YouTube/TikTok/Instagram at the queued time is already approved; nothing needs confirming each day.
 
 ## 1. Set up (fresh container)
 - Repository: `mpsidehustles21-lgtm/Stickfacts` (attach with push access, clone to `/home/user/stickfacts-repo`).
@@ -35,9 +35,9 @@ The channel owner asked for this: **make 3 new Shorts every day (morning, midday
 ## 4. Queue it
 - Copy the mp4 to `videos/<slug>.mp4`. Slug: `YYYY-MM-DD-am-topic` / `YYYY-MM-DD-pm-topic`.
 - Write `posts/<slug>.json` (format at the top of `uploader/post.py`): title (<= 100 chars, ends with `#shorts`), caption with 4-6 hashtags incl. `#stickfacts`, platforms `["youtube","instagram","tiktok"]`, `time` in UTC, `slot`.
-- **Timing experiment** (owner wants the best times found by testing). Morning slots (UTC): 06, 08, 10. Midday slots (UTC): 12, 14. Night slots (UTC): 17, 19, 21. Keep at least 4 hours between the day's Shorts. Owner is in UTC+2 (e.g. 06 UTC = 08:00 their time, 19 UTC = 21:00).
+- **Timing experiment** (owner wants the best times found by testing). Owner's windows (set 2026-12-19, owner time UTC+2): early 05-07, late morning 10-12, afternoon 15-18. In UTC: early slots 03, 04 (post by 05:00 UTC); late-morning slots 08, 09; afternoon slots 13, 14, 15. One Short in each window every day. (The daily run starts 00:41 UTC so the early Short is ready in time: make it first.) Owner is in UTC+2 (e.g. 06 UTC = 08:00 their time, 19 UTC = 21:00).
   - Until each slot has been used 4 times: rotate through the slots in order (look at earlier `posts/*.json` to see which were used).
-  - After that: compare average YouTube views per slot in `posts/stats.json` (only videos at least 48 h old). Use the best morning, midday and night slot most days, but 1 day in 4 try another slot.
+  - After that: compare average YouTube views per slot in `posts/stats.json` (only videos at least 48 h old). Use the best slot in each window most days, but 1 day in 4 try another slot.
   - Add a random 0-20 minutes to the time.
 - GitHub's scheduled uploader check often runs 30-60+ minutes late. So after queueing, schedule a message to this session (send_later) for 2 minutes after each post time; when it arrives, if that post has no `.result.json` yet, start the uploader by committing a small change to its `posts/*.json` (e.g. a `note` field) and pushing.
 - Append all videos to `docs/made.md` (date, slug, fact, slot) and commit + push to `main`. The GitHub Actions workflow posts them when due.
