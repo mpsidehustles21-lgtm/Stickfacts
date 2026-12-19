@@ -5,3 +5,6 @@ engine/*/voice.wav
 engine/*/mix.wav
 engine/tools/__pycache__/
 engine/*/timing.json
+__pycache__/
+engine/*/render.log
+engine/*/voice.log
