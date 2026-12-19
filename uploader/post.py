@@ -103,6 +103,25 @@ def youtube_stats(ids):
     return out
 
 
+def youtube_channel_stats(known_id):
+    """Every video on the channel (also ones posted by hand), found via the channel's uploads playlist. API key only."""
+    key = os.environ.get("YT_API_KEY", "").strip()
+    if not key or not known_id:
+        return []
+    q = "&key=" + urllib.parse.quote(key)
+    api = "https://www.googleapis.com/youtube/v3/"
+    ch = http("GET", api + "videos?part=snippet&id=" + known_id + q)["items"][0]["snippet"]["channelId"]
+    pl = "UU" + ch[2:]
+    ids = [it["contentDetails"]["videoId"] for it in
+           http("GET", api + "playlistItems?part=contentDetails&maxResults=50&playlistId=" + pl + q).get("items", [])]
+    out = []
+    if ids:
+        for it in http("GET", api + "videos?part=snippet,statistics&id=" + ",".join(ids) + q).get("items", []):
+            out.append({"youtube_id": it["id"], "title": it["snippet"]["title"][:80], "published": it["snippet"]["publishedAt"],
+                        **{k: int(v) for k, v in it["statistics"].items() if v.isdigit()}})
+    return out
+
+
 def instagram_stats(ids):
     k = env("IG_USER_ID", "IG_ACCESS_TOKEN")
     if not k or not ids:
@@ -296,6 +315,10 @@ def main():
     except Exception as e:
         log("instagram stats failed:", str(e)[:300]); ist = {}
     try:
+        yall = youtube_channel_stats(next((x["youtube_id"] for x in rows if "youtube_id" in x), None))
+    except Exception as e:
+        log("youtube channel stats failed:", str(e)[:200]); yall = []
+    try:
         tst = tiktok_stats()
     except Exception as e:
         log("tiktok stats skipped:", str(e)[:200]); tst = []
@@ -303,7 +326,7 @@ def main():
         for x in rows:
             if x.get("youtube_id") in yst: x["youtube"] = yst[x["youtube_id"]]
             if x.get("instagram_id") in ist: x["instagram"] = ist[x["instagram_id"]]
-        json.dump({"updated": NOW.isoformat(), "videos": rows, "tiktok_recent": tst}, open("posts/stats.json", "w"), indent=1)
+        json.dump({"updated": NOW.isoformat(), "videos": rows, "youtube_all": yall, "tiktok_recent": tst}, open("posts/stats.json", "w"), indent=1)
 
 
 if __name__ == "__main__":
