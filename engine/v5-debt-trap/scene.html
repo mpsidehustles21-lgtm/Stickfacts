@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>@font-face{font-family:Marker;src:url(../fonts/PermanentMarker-Regular.ttf)}@font-face{font-family:Hand;src:url(../fonts/PatrickHand-Regular.ttf)}
+html,body{margin:0;padding:0;background:#fbf8f0;overflow:hidden}svg{display:block}</style></head>
+<body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../lib.js"></script>
+<script src="../lib5.js"></script>
+<script>
+const FL=1380; // floor line
+const W=(i,j)=>T.segs[i].words[j][1]; // word start time
+function hook(k){ if(k<=.01) return ""; return pop5(540,330,k, ink(540,300,"$5,000 CARD...",96,INK,{stroke:true})+ink(540,420,"19 YEARS?!",128,RED,{stroke:true,ul:INK})); }
+
+// A: the card + the tiny minimum payment
+function shotA(t){ let g=floor(FL);
+  g+=sign(790,700,1,"DEBT: $5,000",60,"#fff",3);
+  g+=`<path d="M790 610 L790 600" ${P5}/><circle cx="790" cy="598" r="8" fill="${RED}" ${P5} stroke-width="4"/>`;
+  const thr=W(0,11)-.1, arms=poseAt(t,[[0,"hold"],[W(0,4)-.1,"present"],[W(0,7),"hold"],[thr,"throw"]]);
+  const f=t<thr?{e:"dot",m:"smile",look:[.6,-.2],brow:.4}:{e:"happy",m:"grin"};
+  g+=guy({x:330,y:FL,s:2.2,arms,face:f,who:"narrator",t,headTilt:-4});
+  if(t<thr) g+=card(HANDS.r[0]+40,HANDS.r[1]-30,1.15*(1+.12*pop(prog(t,W(0,4),W(0,4)+.3))),-12);
+  // tiny coin flicked at the debt
+  const ck=prog(t,thr,thr+.7); if(ck>0&&ck<1) g+=coin(lerp(470,760,ck),lerp(700,740,ck)-Math.sin(ck*Math.PI)*260,.55,ck*720);
+  g+=pop5(790,860,vis(t,thr+.7),ink(790,860,"(the minimum)",38,INK,{r:-4}));
+  return g; }
+
+// B: "great plan" -> 19 years flies by, he gets old
+function shotB(t){ let g=floor(FL);
+  const a0=W(1,2), a1=W(1,5)+.2, k=ease(prog(t,a0,a1));
+  const arms=poseAt(t,[[0,"thumb"],[a0,"idle"],[a1-.3,"slump"]]);
+  const f=t<a0?{e:"half",m:"smirk",look:[.8,0]}:{e:"wide",m:k>.6?"frown":"o",look:[.7,-.6]};
+  g+=guy({x:360,y:FL,s:2.2,arms,face:f,who:"narrator",t,beard:k,slump:k*.8,talk:t<a0});
+  if(k>.5) g+=cane(HANDS.r[0],FL,1.3);
+  // calendar ripping through the years
+  const yr=Math.floor(lerp(2027,2046,k)); g+=calendar(790,760,1.35,"YEAR",yr,4);
+  if(t>a0&&t<a1) for(let i=0;i<3;i++){ const q=((t*5+i/3)%1); g+=page(900+q*260,700-q*200+q*q*500,.8,q*200); }
+  g+=pop5(790,1010,vis(t,W(1,5)),ink(790,1010,"+19 YEARS",70,RED,{hl:true,r:-5}));
+  return g; }
+
+// C: you could raise a whole human
+function shotC(t){ let g=floor(FL); const t0=S(2), k=ease(prog(t,W(2,1),W(2,7)));
+  g+=guy({x:250,y:FL,s:1.9,arms:poseAt(t,[[0,"slump"],[W(2,0),"up"],[W(2,0)+.6,"present"]]),face:{e:"wide",m:t<W(2,0)+.6?"scream":"smile",look:[.8,0],brow:.6},who:"narrator",t,beard:1,slump:.5});
+  // the "kid" grows up next to him
+  const s=lerp(.75,2.0,k), grad=t>W(2,7);
+  g+=guy({x:770,y:FL,s,arms:grad?POSES.cheer:poseAt(t,[[0,"up"],[t0+1.2,"idle"],[t0+2,"hips"]]),face:{e:grad?"happy":"wide",m:grad?"grin":"o",look:[-.6,-.2]},who:"kid",hat:grad?"grad":undefined,t,talk:false,legs:k>.02&&k<.98?"walk":"stand",lt:t*.0});
+  if(grad) g+=g5(HANDS.l[0],HANDS.l[1]-20,1.2,-20,`<rect x="-14" y="-50" width="28" height="100" rx="12" fill="#fff" ${P5}/><path d="M-14 0 L14 0" stroke="${RED}" stroke-width="6"/>`);
+  g+=ink(770,FL+90,grad?"GRADUATES!":"BORN",62,INK,{hl:grad?Y:"#a5d8ff"});
+  g+=g5(770,520,1,0,`<text text-anchor="middle" ${MK} font-size="58" fill="${GRY}">AGE ${Math.round(lerp(0,19,k))}</text>`);
+  if(grad) g+=confetti(t,W(2,7),20);
+  return g; }
+
+// D: the card has a monster inside: 22% interest
+function shotD(t){ let g=floor(FL); const b=W(3,5)-.05, out=vis(t,b);
+  const shake=t>b-.9&&t<b?Math.sin(t*60)*8:0;
+  g+=card(640+shake,720,2.5,-6);
+  if(out>.01) g+=pop5(640,720,out,monster(640,560-70*out,1.5,.4+.4*Math.abs(Math.sin(t*7)),t)+ink(640,960,"22% INTEREST",80,RED,{stroke:true,r:-3}));
+  g+=guy({x:170,y:FL,s:1.6,arms:poseAt(t,[[0,"point"],[b,"flail"]]),face:t<b?{e:"dot",m:"smile",look:[.8,-.4]}:{e:"wide",m:"scream",look:[.9,-.3],brow:1},who:"narrator",t,legs:t>b&&t<b+.6?"jump":"stand"});
+  g+=motion(330,940,60,-1,vis(t,b,b+.6));
+  return g; }
+
+// E: whiteboard maths
+function shotE(t){ let g=floor(FL);
+  g+=`<rect x="80" y="420" width="920" height="600" rx="16" fill="#fff" ${P5}/><path d="M200 1020 L170 1180 M880 1020 L910 1180" ${P5}/>`;
+  g+=pop5(540,560,vis(t,W(4,2)),ink(540,580,"MINIMUM =",92,INK,{}));
+  g+=pop5(380,800,vis(t,W(4,6)),monster(250,790,.75,.3,t)+ink(560,830,"INTEREST",86,RED,{}));
+  g+=pop5(540,960,vis(t,W(4,7)),ink(540,970,"+ 1%",90,GRN,{hl:true})+coin(720,945,.45,0));
+  g+=guy({x:170,y:FL+40,s:1.35,arms:poseAt(t,[[0,"idle"],[W(4,2),"pointUp"],[W(4,6),"point"]]),face:{e:"dot",m:"smile",look:[.8,-.8],brow:.5},who:"narrator",t});
+  g+=g5(HANDS.r[0],HANDS.r[1],1,-60,`<path d="M0 0 L0 -170" stroke="#8d5524" stroke-width="9" stroke-linecap="round"/>`);
+  return g; }
+
+// F: first payment, the monster eats most of it
+function shotF(t){ let g=floor(FL); const th=W(5,2)-.1, eat=W(5,4)-.1;
+  g+=cash(840,FL-30,1.2,6)+ink(840,FL+80,"DEBT",56,INK,{});
+  g+=guy({x:200,y:FL,s:1.9,arms:poseAt(t,[[0,"hold"],[th,"throw"],[eat+.3,"facepalm"]]),face:t<eat+.3?{e:"dot",m:"smile",look:[.8,-.3]}:{e:"shut",m:"flat"},who:"narrator",t});
+  if(t<th) g+=bag(HANDS.r[0]+30,HANDS.r[1]-30,1,"$142");
+  const k=prog(t,th,eat+.15);
+  if(k>0&&k<1) g+=bag(lerp(330,640,k),lerp(900,760,k)-Math.sin(k*Math.PI)*200,1,"$142");
+  // monster lunges in and bites
+  const mk=ease(prog(t,eat-.25,eat+.1))*(1-ease(prog(t,S(6)-.4,S(6))));
+  if(mk>.01){ const bite=Math.abs(Math.sin((t-eat)*9))*(t>eat&&t<eat+1.2?1:.3);
+    g+=monster(lerp(1250,660,mk),760,1.3,bite,t);
+    if(t>eat+.1) g+=bill(lerp(640,840,ease(prog(t,eat+.1,eat+.8))),lerp(820,FL-130,ease(prog(t,eat+.1,eat+.8))),.9,20); }
+  g+=pop5(560,450,vis(t,eat+.5),ink(560,450,"$92 → MONSTER",72,RED,{stroke:true})+ink(560,560,"$50 → DEBT",62,INK,{stroke:true}));
+  return g; }
+
+// G: the money mountain
+function shotG(t){ let g=floor(FL); const k=ease(prog(t,S(6)+.2,W(6,6)+.2)), n=Math.round(lerp(2,38,k)), sg=W(6,6)+.5;
+  for(let i=0;i<n;i++) g+=bill(680+((i*37)%23-11)*2,FL-30-i*17,1.5,(i*53)%9-4);
+  const top=FL-30-n*17;
+  g+=monster(680,top-90,.9,.2,t)+g5(680,top-210,1,0,`<path d="M-40 0 L-40 -40 L-20 -18 L0 -48 L20 -18 L40 -40 L40 0Z" fill="${Y}" ${P5}/>`);
+  g+=pop5(680,top-300,vis(t,W(6,6)),ink(680,top-300,"$13,000",96,RED,{stroke:true,ul:INK}));
+  g+=cash(330,FL-30,1.1,3)+pop5(330,FL-200,vis(t,W(6,9)),ink(330,FL-170,"$5,000 card",48,INK,{hl:true}));
+  g+=guy({x:180,y:FL,s:1.3,arms:poseAt(t,[[0,"idle"],[S(6)+.4,"pointUp"],[sg,"slump"]]),face:t<sg?{e:"wide",m:"o",look:[1,-1]}:{e:"half",m:"frown",look:[.4,.4]},who:"narrator",t,slump:t>sg?.9:0});
+  return g; }
+
+// H: the boring fix
+function shotH(t){ let g=floor(FL); const f0=W(7,6), f1=W(7,12), done=t>f1, k=ease(prog(t,f0,f1));
+  g+=guy({x:260,y:FL,s:2.0,arms:done?POSES.cheer:POSES.hold2,face:done?{e:"happy",m:"grin"}:{e:"half",m:"flat",look:[.5,0]},who:"narrator",hat:done?"party":undefined,t,legs:done&&t<f1+.5?"jump":"stand"});
+  if(!done) g+=sign((HANDS.l[0]+HANDS.r[0])/2,(HANDS.l[1]+HANDS.r[1])/2-30,.9,"$150/mo",56,"#b2f2bb");
+  g+=calendar(800,640,1.2,"MONTH",Math.max(1,Math.round(lerp(1,52,k))),3);
+  if(t>f0&&t<f1) for(let i=0;i<3;i++){ const q=((t*6+i/3)%1); g+=page(800+q*260,640-q*180+q*q*480,.8,q*220); }
+  // monster shrinks and runs off
+  const run=prog(t,W(7,9),f1);
+  g+=monster(lerp(780,1300,run*run),1180,lerp(1.1,.5,k),.6,t)+motion(lerp(700,1220,run*run),1180,90,-1,run>0&&run<1?1:0);
+  g+=pop5(800,960,vis(t,f1),ink(800,960,"4 YEARS!",84,GRN,{stroke:true,r:-6,ul:GRN}));
+  g+=confetti(t,f1,28);
+  return g; }
+
+// I: money back in your pocket + the sceptic agrees
+function shotI(t){ let g=floor(FL); const fo=W(8,5)-.1;
+  g+=guy({x:330,y:FL,s:2.0,arms:poseAt(t,[[0,"hold"],[W(8,4),"pocket"],[fo,"hold2"]]),face:{e:"happy",m:"grin"},who:"narrator",t});
+  if(t<W(8,4)) g+=cash(HANDS.r[0]+20,HANDS.r[1]-10,.8,4);
+  else if(t<fo) g+=sparkle(HANDS.r[0],HANDS.r[1],1,t);
+  const wk=ease(prog(t,S(8)+.3,S(8)+1.6));
+  g+=guy({x:lerp(1250,780,wk),y:FL,s:1.9,arms:t<fo?poseAt(t,[[0,"idle"],[S(8)+1.6,"thumb"]]):POSES.hold2,face:{e:"dot",m:t<S(8)+1.6?"flat":"smile",look:[-.8,0],brow:.3},who:"sceptic",flip:true,t,talk:false,legs:wk>0&&wk<1?"walk":"stand",lt:t});
+  g+=pop5(560,1140,vis(t,fo),sign(560,1150,1,"FOLLOW FOR MORE",62,Y,-3));
+  g+=pop5(560,560,vis(t,S(8)+.2,fo-.1),ink(560,560,"+$5,000",110,GRN,{stroke:true,ul:GRN}));
+  return g; }
+
+const SHOTS=[{t:0,z:[1,1.06],c:[540,900]},{t:S(1)-.12,z:[1.06,1.14],c:[560,880]},{t:S(2)-.12,z:[1,1.05],c:[540,950]},{t:S(3)-.12,z:[1.12,1],c:[520,880]},
+  {t:S(4)-.12,z:[1,1.04],c:[540,880]},{t:S(5)-.12,z:[1.03,1],c:[540,900]},{t:S(6)-.12,z:[1.25,1],c:[600,1150],c2:[560,900]},{t:S(7)-.12,z:[1,1.05],c:[540,900]},{t:S(8)-.12,z:[1.05,1],c:[540,900]}];
+const DRAW=[shotA,shotB,shotC,shotD,shotE,shotF,shotG,shotH,shotI];
+window.render=function(t){
+  const END=T.dur, loop=t>END-.5; const tt=loop?0.15:t;
+  let g=`<defs>${doodleDefs(t)}</defs>`+paper();
+  const i=loop?0:shotAt(tt,SHOTS);
+  g+=`<g transform="${loop?"translate(0 0)":cam5(tt,SHOTS,[[W(3,5),1]])}"><g filter="url(#ink)">`+DRAW[i](tt)+`</g></g>`;
+  const hk=1-ease(prog(t,2.4,2.7)); g+=hook(loop?pop(prog(t,END-.5,END-.25)):hk*(1.1-.1*ease(prog(t,0,.3))));
+  g+=brand5()+caps5(t,1720)+progress5(t);
+  document.getElementById("s").innerHTML=g;
+};
+document.fonts.ready.then(()=>render(0));
+</script>
+</body></html>

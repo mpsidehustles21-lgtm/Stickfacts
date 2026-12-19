@@ -1,0 +1,44 @@
+{
+ "mood": "chill",
+ "seed": 4,
+ "lines": [
+  {
+   "say": "Okay. Say you've got a five thousand dollar credit card, and you only ever pay the minimum.",
+   "cap": "Say you've got a *$5,000* credit card and only pay the *minimum*..."
+  },
+  {
+   "say": "[sarcastic] Great plan. That's gonna take you... nineteen years.",
+   "cap": "Great plan. That'll take you... *19* *years.*",
+   "pause": 0.12
+  },
+  {
+   "say": "Nineteen! [chuckle] You could raise an entire human in that time.",
+   "cap": "*19!* You could raise an entire *human* in that time."
+  },
+  {
+   "say": "So what's going on? Well, a normal card charges about twenty-two percent interest.",
+   "cap": "A normal card charges about *22%* *interest.*"
+  },
+  {
+   "say": "And the minimum payment is basically just that interest, plus one percent.",
+   "cap": "And the minimum is basically that interest *+1%.*"
+  },
+  {
+   "say": "So your first payment is a hundred and forty-two bucks... and ninety-two of it goes straight to interest.",
+   "cap": "First payment: *$142*... and *$92* goes straight to *interest.*"
+  },
+  {
+   "say": "By the end, you've paid about thirteen thousand dollars. [sigh] For a five thousand dollar card.",
+   "cap": "By the end you've paid about *$13,000.* For a *$5,000* card."
+  },
+  {
+   "say": "The fix is boring, but it works. Keep paying the same hundred and fifty a month, and it's gone in about four years.",
+   "cap": "The fix: keep paying the same *$150* a month. Gone in about *4* *years!*"
+  },
+  {
+   "say": "That's roughly five grand back in your pocket. Follow for more Stick Facts!",
+   "cap": "That's about *$5,000* back in your pocket. Follow for more *Stick* *Facts!*"
+  }
+ ],
+ "music_vol": 0.1
+}
