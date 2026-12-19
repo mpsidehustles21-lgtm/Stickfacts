@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T14:01:28.369845+00:00",
+ "updated": "2026-12-19T19:10:08.215562+00:00",
  "videos": [
   {
    "post": "2026-12-17-pm-sea-otters",
@@ -8,7 +8,7 @@
    "youtube_id": "vHtMPcKEAUk",
    "instagram_id": "18133788356294260",
    "youtube": {
-    "viewCount": 969,
+    "viewCount": 981,
     "likeCount": 3,
     "favoriteCount": 0,
     "commentCount": 0
@@ -42,10 +42,10 @@
    "youtube_id": "MEBJ46q2TqE",
    "instagram_id": "18118766270141722",
    "youtube": {
-    "viewCount": 441,
+    "viewCount": 442,
     "likeCount": 0,
     "favoriteCount": 0,
-    "commentCount": 1
+    "commentCount": 2
    },
    "instagram": {
     "like_count": 0,
@@ -59,7 +59,7 @@
    "youtube_id": "5hVnYXwn2q4",
    "instagram_id": "17925906528534222",
    "youtube": {
-    "viewCount": 365,
+    "viewCount": 368,
     "likeCount": 0,
     "favoriteCount": 0,
     "commentCount": 0
@@ -85,14 +85,61 @@
     "like_count": 1,
     "comments_count": 0
    }
+  },
+  {
+   "post": "2026-12-19-pm-debt-trap",
+   "slot": "pm19",
+   "time": "2026-12-19T19:07:00Z",
+   "youtube_id": "v1jmUretImI",
+   "instagram_id": "18119049893603359",
+   "youtube": {
+    "viewCount": 1,
+    "likeCount": 0,
+    "favoriteCount": 0,
+    "commentCount": 0
+   },
+   "instagram": {
+    "like_count": 0,
+    "comments_count": 0
+   }
+  },
+  {
+   "post": "long-2026-12-20-20-facts",
+   "slot": "long-sat1630",
+   "time": "2026-12-19T14:30:00Z",
+   "youtube_id": "BBTZS96GUsU",
+   "youtube": {
+    "viewCount": 3,
+    "likeCount": 0,
+    "favoriteCount": 0,
+    "commentCount": 0
+   }
   }
  ],
  "youtube_all": [
   {
+   "youtube_id": "v1jmUretImI",
+   "title": "The Credit Card Trap: $5,000 Takes 19 YEARS?! \ud83d\udcb3 #shorts",
+   "published": "2026-12-19T19:10:27Z",
+   "viewCount": 1,
+   "likeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  {
+   "youtube_id": "BBTZS96GUsU",
+   "title": "20 Facts That Sound Fake (But Are 100% True) \ud83e\udd2f",
+   "published": "2026-12-19T14:33:28Z",
+   "viewCount": 3,
+   "likeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  {
    "youtube_id": "6m7aXZrd_as",
    "title": "Apple Had More Cash Than the U.S. Government?! \ud83c\udf4e\ud83d\udcb0 #shorts",
    "published": "2026-12-19T08:17:44Z",
-   "viewCount": 2,
+   "viewCount": 4,
    "likeCount": 0,
    "favoriteCount": 0,
    "commentCount": 0
@@ -101,7 +148,7 @@
    "youtube_id": "5hVnYXwn2q4",
    "title": "T. Rex Lived Closer to YOU Than to Stegosaurus?! \ud83e\udd96 #shorts",
    "published": "2026-12-18T20:53:54Z",
-   "viewCount": 365,
+   "viewCount": 369,
    "likeCount": 0,
    "favoriteCount": 0,
    "commentCount": 0
@@ -110,10 +157,10 @@
    "youtube_id": "MEBJ46q2TqE",
    "title": "Wombats Poop CUBES?! \ud83d\udfeb #shorts",
    "published": "2026-12-18T17:21:32Z",
-   "viewCount": 441,
+   "viewCount": 442,
    "likeCount": 0,
    "favoriteCount": 0,
-   "commentCount": 1
+   "commentCount": 2
   },
   {
    "youtube_id": "qeOTR9B-GTM",
@@ -128,7 +175,7 @@
    "youtube_id": "vHtMPcKEAUk",
    "title": "Sea Otters Hold Hands While They Sleep \ud83e\udda6 #shorts",
    "published": "2026-12-17T17:27:55Z",
-   "viewCount": 972,
+   "viewCount": 973,
    "likeCount": 3,
    "favoriteCount": 0,
    "commentCount": 0
@@ -156,55 +203,55 @@
   {
    "comment_count": 0,
    "id": "7720930962397236498",
-   "like_count": 4,
+   "like_count": 5,
    "share_count": 0,
    "title": "For a few days in July 2011, Apple had more cash than the U.S. government! Durin",
-   "view_count": 93,
+   "view_count": 142,
    "created": "2026-12-19T08:35:37+00:00"
   },
   {
-   "comment_count": 0,
    "id": "7720851255211576583",
    "like_count": 3,
    "share_count": 0,
    "title": "T. Rex lived closer in time to you than to the Stegosaurus! Stegosaurus died out",
-   "view_count": 190,
+   "view_count": 191,
+   "comment_count": 0,
    "created": "2026-12-19T03:26:24+00:00"
   },
   {
+   "share_count": 0,
    "title": "Wombats really do poop cubes! Their gut walls stretch differently and squeeze it",
    "view_count": 149,
    "comment_count": 0,
    "id": "7720696092391656710",
    "like_count": 5,
-   "share_count": 0,
    "created": "2026-12-18T17:24:19+00:00"
   },
   {
-   "comment_count": 0,
    "id": "7720530862365773074",
    "like_count": 10,
    "share_count": 0,
    "title": "The Great Pyramid was built around 2560 BC. Cleopatra lived around 69 BC, about ",
    "view_count": 168,
+   "comment_count": 0,
    "created": "2026-12-18T06:43:12+00:00"
   },
   {
-   "share_count": 0,
-   "title": "Sea otters hold hands while they sleep so they don't drift apart \ud83e\udda6\ud83d\udca4 They also wr",
-   "view_count": 134,
    "comment_count": 0,
    "id": "7720347550166813959",
    "like_count": 14,
+   "share_count": 0,
+   "title": "Sea otters hold hands while they sleep so they don't drift apart \ud83e\udda6\ud83d\udca4 They also wr",
+   "view_count": 134,
    "created": "2026-12-17T18:51:36+00:00"
   },
   {
+   "title": "The Shortest War in History Lasted 38 Minutes \u23f1\ufe0f Britain vs Zanzibar, 1896. The ",
    "view_count": 140,
    "comment_count": 0,
    "id": "7720197241679465735",
    "like_count": 11,
    "share_count": 0,
-   "title": "The Shortest War in History Lasted 38 Minutes \u23f1\ufe0f Britain vs Zanzibar, 1896. The ",
    "created": "2026-12-17T09:08:13+00:00"
   },
   {
