@@ -21,12 +21,12 @@ window.render=function(t){
   {t:0,kind:"day",cam:[{t:0,x:540,y:960,z:1.02},{t:s1,x:540,y:960,z:1.1}],draw:(t)=>{
     const hi=WF(0,"genghis"), one=WF(0,"200"); let m=`<rect x="110" y="560" width="860" height="860" rx="20" fill="#fff" ${P5}/>`;
     for(let i=0;i<200;i++){ const x=150+(i%14)*60, y=660+Math.floor(i/14)*52; if(i===87) continue; m+=tiny(x,y,.75); }
-    const k=vis(t,one); m+=pop5(150+(87%14)*60,660+6*52,1+k*.8,tiny(150+(87%14)*60,660+6*52,.75,RED));
-    m+=pop5(830,1500,vis(t,hi),hat(830,1500,1.4)+ink(830,1620,"GENGHIS KHAN",44,INK,{stroke:true}));
+    const k=vis(t,one); m+=pop5(150+(87%14)*60,660+6*52,1+k*2,tiny(150+(87%14)*60,660+6*52,.75,RED));
+    m+=pop5(700,1000,vis(t,hi),hat(700,1000,2)+ink(700,1110,"GENGHIS KHAN",60,RED,{stroke:true}));
     return {m:ground7(t)+m}; }},
   {t:s1,kind:"indoor",cam:[{t:s1,x:540,y:920,z:1.06},{t:s2,x:540,y:900,z:1.14}],draw:(t)=>{
     const ch=WF(1,"y-chromosome"), pc=WF(1,"8");
-    let m=guy6({x:260,y:FL7,s:1.35,t,who:"sceptic",arms:poseAt6(t,[[0,"hold"],[pc,"pointUp"]]),face:{e:"wide",m:"o"}})+`<rect x="160" y="${FL7-330}" width="200" height="190" fill="#fff" ${P5} stroke-width="6"/>`;
+    let m=guy6({x:260,y:FL7,s:1.35,t,who:"sceptic",arms:poseAt6(t,[[0,"hold"],[pc,"pointUp"]]),face:{e:"wide",m:"o"}});
     m+=pop5(380,560,vis(t,WF(1,"2003")),ink(380,560,"2003",80,INK,{hl:true}));
     m+=pop5(760,620,vis(t,ch),panel7(760,620,300,260,`<path d="M700 520 L760 620 L820 520 M760 620 L760 720" stroke="${BLU}" stroke-width="26" stroke-linecap="round" fill="none"/>`,"#e7f5ff"))+tag6(760,820,760,760,"SAME Y PATTERN",Y,vis(t,ch),40);
     m+=pop5(720,1100,vis(t,pc),`<path d="M520 1000 Q620 930 760 960 Q900 940 960 1030 Q920 1160 780 1180 Q620 1200 540 1120Z" fill="#ffd8a8" ${P5}/><path d="M520 1000 Q560 980 600 990 Q610 1080 560 1120 Q530 1090 520 1000Z" fill="${RED}" opacity=".8"/>`+ink(740,1080,"~8% OF MEN",50,INK,{stroke:true}));

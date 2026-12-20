@@ -5,10 +5,10 @@
 | Day | Early | Late morning | Afternoon |
 |---|---|---|---|
 | Sun 20 | ~~Avalanche vs snowball (useful)~~ made | ~~Chainsaws for childbirth~~ made | ~~Sharks older than trees~~ made |
-| Mon 21 | Chasing perfection / Verstappen (useful) | Black turbine blade | Owls have no eyeballs |
-| Tue 22 | Rule of 72 (useful) | Ocean floor vs Mars | First pee on the Moon (Buzz Aldrin) |
-| Wed 23 | 24-hour rule (useful) | Dive to the ocean bottom (Part 2) | Ancient Egyptian for cat = "miu" |
-| Thu 24 | 20-20-20 eye rule (useful) | Atom vs football stadium | 1 in 200 men from Genghis Khan |
+| Mon 21 | ~~Chasing perfection / Verstappen (useful)~~ made | ~~Black turbine blade~~ made | ~~Owls have no eyeballs~~ made |
+| Tue 22 | ~~Rule of 72 (useful)~~ made | ~~Ocean floor vs Mars~~ made | ~~First pee on the Moon (Buzz Aldrin)~~ made |
+| Wed 23 | ~~24-hour rule (useful)~~ made | ~~Dive to the ocean bottom (Part 2)~~ made | ~~Ancient Egyptian for cat = "miu"~~ made |
+| Thu 24 | ~~20-20-20 eye rule (useful)~~ made | ~~Atom vs football stadium~~ made | ~~1 in 200 men from Genghis Khan~~ made |
 | Fri 25 | Free trials that bank on you forgetting (useful) | Green sea turtles bounce back | First mobile phone call (1973) |
 | Sat 26 | Seizure first aid (useful) | Acacia trees warn each other | Marie Curie's 2 Nobels |
 | Sat 26 long-form (16:30 owner time) | "25 Facts That Sound Fake But Are True (Part 2)" from the owner's checked list | | |
