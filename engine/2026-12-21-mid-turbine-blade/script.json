@@ -1,0 +1,27 @@
+{
+ "mood": "chill",
+ "seed": 3,
+ "music_vol": 0.1,
+ "lines": [
+  {
+   "say": "Paint one wind turbine blade black, and bird deaths can drop by about 70%.",
+   "cap": "Paint one wind turbine blade *black*, and bird deaths can drop by about *70%*."
+  },
+  {
+   "say": "In a trial in Norway, researchers painted one blade black on four turbines.",
+   "cap": "In a trial in Norway, researchers painted one blade black on *four* turbines."
+  },
+  {
+   "say": "[surprised] Bird deaths there fell by about 70%, compared with the all-white ones nearby.",
+   "cap": "Bird deaths there fell by about *70%*, compared with the all-white ones nearby."
+  },
+  {
+   "say": "Why? Spinning white blades blur together, and one dark blade makes the rotor easier to see.",
+   "cap": "Why? Spinning white blades *blur* together, and one dark blade makes the rotor easier to *see*."
+  },
+  {
+   "say": "It was a small trial, so more testing is going on. Follow for more clever fixes.",
+   "cap": "It was a small trial, so more testing is going on. Follow for more *clever* fixes."
+  }
+ ]
+}

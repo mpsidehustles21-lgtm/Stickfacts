@@ -8,3 +8,4 @@ engine/*/timing.json
 __pycache__/
 engine/*/render.log
 engine/*/voice.log
+engine/*/mix.log

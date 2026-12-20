@@ -1,0 +1,27 @@
+{
+ "mood": "mystery",
+ "seed": 3,
+ "music_vol": 0.1,
+ "lines": [
+  {
+   "say": "Owls don't have eyeballs.",
+   "cap": "Owls don't have *eyeballs*."
+  },
+  {
+   "say": "Their eyes are long tubes, locked in place by a ring of bone.",
+   "cap": "Their eyes are long *tubes*, locked in place by a ring of *bone*."
+  },
+  {
+   "say": "So they can't move their eyes at all... [chuckle] they turn their whole head instead, up to 270 degrees.",
+   "cap": "So they can't move their eyes at all... they turn their whole *head* instead, up to *270* degrees."
+  },
+  {
+   "say": "That takes 14 neck bones. You've only got 7.",
+   "cap": "That takes *14* neck bones. You've only got *7*."
+  },
+  {
+   "say": "Imagine every side-eye being a full neck workout. Follow for more weird animals.",
+   "cap": "Imagine every *side-eye* being a full neck *workout*. Follow for more weird animals."
+  }
+ ]
+}

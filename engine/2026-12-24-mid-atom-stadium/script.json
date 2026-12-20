@@ -1,0 +1,27 @@
+{
+ "mood": "mystery",
+ "seed": 3,
+ "music_vol": 0.1,
+ "lines": [
+  {
+   "say": "If an atom's nucleus were a marble, the whole atom would be about the size of a stadium.",
+   "cap": "If an atom's nucleus were a *marble*, the whole atom would be about the size of a *stadium*."
+  },
+  {
+   "say": "Almost all of its mass is in that tiny marble.",
+   "cap": "Almost all of its mass is in that tiny *marble*."
+  },
+  {
+   "say": "The rest is mostly empty space, with electrons buzzing round the edges.",
+   "cap": "The rest is mostly *empty* space, with electrons buzzing round the edges."
+  },
+  {
+   "say": "[surprised] Squeeze the empty space out of every human, and we'd all fit in about a sugar cube.",
+   "cap": "Squeeze the empty space out of every human, and we'd all fit in about a *sugar* *cube*."
+  },
+  {
+   "say": "A very, very heavy one. Follow for more.",
+   "cap": "A very, very *heavy* one. Follow for more."
+  }
+ ]
+}

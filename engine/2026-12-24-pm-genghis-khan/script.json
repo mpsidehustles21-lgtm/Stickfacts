@@ -1,0 +1,27 @@
+{
+ "mood": "mystery",
+ "seed": 3,
+ "music_vol": 0.1,
+ "lines": [
+  {
+   "say": "About 1 in 200 men alive today may be related to Genghis Khan.",
+   "cap": "About *1* in *200* men alive today may be related to *Genghis* *Khan*."
+  },
+  {
+   "say": "In 2003, scientists found the same Y-chromosome pattern in about 8% of men across the old Mongol Empire.",
+   "cap": "In 2003, scientists found the same Y-chromosome pattern in about *8%* of men across the old Mongol Empire."
+  },
+  {
+   "say": "That's roughly 16 million men.",
+   "cap": "That's roughly *16* *million* men."
+  },
+  {
+   "say": "It probably came from Genghis Khan and his close male relatives, though it isn't proven.",
+   "cap": "It probably came from Genghis Khan and his close male relatives, though it isn't *proven*."
+  },
+  {
+   "say": "[chuckle] Some family tree. Follow for more history.",
+   "cap": "Some family tree. Follow for more history."
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "mood": "upbeat",
+ "seed": 3,
+ "music_vol": 0.1,
+ "lines": [
+  {
+   "say": "Neil Armstrong took the first step on the Moon. Buzz Aldrin says he took the first pee.",
+   "cap": "Neil Armstrong took the first *step* on the Moon. Buzz Aldrin says he took the first *pee*."
+  },
+  {
+   "say": "[chuckle] Not on the ground, though. Into a bag inside his spacesuit.",
+   "cap": "Not on the ground, though. Into a *bag* inside his spacesuit."
+  },
+  {
+   "say": "The suits had a urine collection system built in.",
+   "cap": "The suits had a urine *collection* system built in."
+  },
+  {
+   "say": "So while the world watched history, Buzz was quietly making his own.",
+   "cap": "So while the world watched history, Buzz was quietly making his *own*."
+  },
+  {
+   "say": "Follow for more space facts nobody tells you.",
+   "cap": "Follow for more space facts nobody tells you."
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "mood": "mystery",
+ "seed": 3,
+ "music_vol": 0.1,
+ "lines": [
+  {
+   "say": "We have better maps of Mars than of our own ocean floor.",
+   "cap": "We have better maps of *Mars* than of our own *ocean* floor."
+  },
+  {
+   "say": "The whole of Mars has been mapped down to about 5 metres a pixel.",
+   "cap": "The whole of Mars has been mapped down to about *5* metres a pixel."
+  },
+  {
+   "say": "[surprised] Most of the ocean floor? About 1.5 kilometres a pixel.",
+   "cap": "Most of the ocean floor? About *1.5* *kilometres* a pixel."
+  },
+  {
+   "say": "Light can't get through that much water, so ships map it with sound, one strip at a time.",
+   "cap": "Light can't get through that much water, so ships map it with *sound*, one strip at a time."
+  },
+  {
+   "say": "Only about a quarter has been mapped in detail. Follow for part 2: a dive to the bottom.",
+   "cap": "Only about a *quarter* has been mapped in detail. Follow for part 2: a dive to the *bottom*."
+  }
+ ]
+}

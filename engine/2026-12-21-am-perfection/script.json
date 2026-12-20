@@ -1,0 +1,27 @@
+{
+ "mood": "upbeat",
+ "seed": 3,
+ "music_vol": 0.1,
+ "lines": [
+  {
+   "say": "Get 1% better every day, and in a year you're about 37 times better.",
+   "cap": "Get *1%* better every day, and in a year you're about *37* *times* better."
+  },
+  {
+   "say": "[chuckle] That's just maths: 1.01, multiplied by itself 365 times, is about 37.",
+   "cap": "That's just maths: 1.01, multiplied by itself 365 times, is about 37."
+  },
+  {
+   "say": "Top racing drivers live by this. Lap after lap in a simulator, shaving off hundredths of a second.",
+   "cap": "Top racing drivers live by this. Lap after lap in a simulator, shaving off *hundredths* of a second."
+  },
+  {
+   "say": "But it works both ways. Get 1% worse every day, and you end up with almost nothing.",
+   "cap": "But it works both ways. Get 1% *worse* every day, and you end up with almost *nothing*."
+  },
+  {
+   "say": "So pick one tiny thing to improve today. Follow, and get 1% smarter every day.",
+   "cap": "So pick one tiny thing to improve today. Follow, and get 1% *smarter* every day."
+  }
+ ]
+}

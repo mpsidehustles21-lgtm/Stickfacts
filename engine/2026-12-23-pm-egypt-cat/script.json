@@ -1,0 +1,27 @@
+{
+ "mood": "chill",
+ "seed": 3,
+ "music_vol": 0.1,
+ "lines": [
+  {
+   "say": "The ancient Egyptian word for cat was miu.",
+   "cap": "The ancient Egyptian word for cat was *miu*."
+  },
+  {
+   "say": "[chuckle] Yes, they basically named cats after the noise they make.",
+   "cap": "Yes, they basically named cats after the *noise* they make."
+  },
+  {
+   "say": "Cats were loved there. The goddess Bastet was often shown with a cat's head.",
+   "cap": "Cats were loved there. The goddess *Bastet* was often shown with a cat's head."
+  },
+  {
+   "say": "And huge numbers of cats were mummified as offerings.",
+   "cap": "And huge numbers of cats were *mummified* as offerings."
+  },
+  {
+   "say": "So when your cat meows, it's kind of saying its own name. Follow for more history.",
+   "cap": "So when your cat meows, it's kind of saying its own *name*. Follow for more history."
+  }
+ ]
+}

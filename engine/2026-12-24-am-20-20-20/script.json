@@ -1,0 +1,27 @@
+{
+ "mood": "chill",
+ "seed": 3,
+ "music_vol": 0.1,
+ "lines": [
+  {
+   "say": "Every 20 minutes, look at something 20 feet away for 20 seconds.",
+   "cap": "Every *20* minutes, look at something *20* feet away for *20* seconds."
+  },
+  {
+   "say": "That's about 6 metres. Your screen keeps your eye's focusing muscles working nonstop.",
+   "cap": "That's about 6 metres. Your screen keeps your eye's focusing muscles *working* nonstop."
+  },
+  {
+   "say": "And we blink less when we stare at screens, so eyes dry out.",
+   "cap": "And we *blink* less when we stare at screens, so eyes dry out."
+  },
+  {
+   "say": "A short break lets them relax. Lots of eye doctors recommend it.",
+   "cap": "A short break lets them *relax*. Lots of eye doctors recommend it."
+  },
+  {
+   "say": "If your eyes still hurt, get them checked. Follow for more useful tricks.",
+   "cap": "If your eyes still hurt, get them *checked*. Follow for more useful tricks."
+  }
+ ]
+}

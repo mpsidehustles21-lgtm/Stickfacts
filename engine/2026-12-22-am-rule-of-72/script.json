@@ -1,0 +1,27 @@
+{
+ "mood": "upbeat",
+ "seed": 3,
+ "music_vol": 0.1,
+ "lines": [
+  {
+   "say": "Divide 72 by your interest rate, and you get roughly how many years it takes your money to double.",
+   "cap": "Divide *72* by your interest rate, and you get roughly how many *years* it takes your money to *double*."
+  },
+  {
+   "say": "At 6% a year, that's 72 divided by 6. About 12 years.",
+   "cap": "At 6% a year, that's 72 divided by 6. About *12* years."
+  },
+  {
+   "say": "At 8%, about 9 years.",
+   "cap": "At 8%, about *9* years."
+  },
+  {
+   "say": "[surprised] It works on debt too. A card at 24% doubles what you owe in about 3 years if you never pay.",
+   "cap": "It works on debt too. A card at *24%* doubles what you owe in about *3* years if you never pay."
+  },
+  {
+   "say": "It's a rough guide, not advice. Follow for more money tricks.",
+   "cap": "It's a rough guide, not advice. Follow for more money tricks."
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "mood": "mystery",
+ "seed": 3,
+ "music_vol": 0.1,
+ "lines": [
+  {
+   "say": "The deepest part of the ocean is almost 11 kilometres down. Let's dive.",
+   "cap": "The deepest part of the ocean is almost *11* *kilometres* down. Let's dive."
+  },
+  {
+   "say": "By 1,000 metres, there's no sunlight at all. Pitch black.",
+   "cap": "By *1,000* metres, there's no sunlight at all. Pitch *black*."
+  },
+  {
+   "say": "At 3,800 metres, we pass the Titanic.",
+   "cap": "At *3,800* metres, we pass the *Titanic*."
+  },
+  {
+   "say": "[surprised] Then 10,935 metres: the bottom of the Mariana Trench. Mount Everest would fit, with 2 kilometres to spare.",
+   "cap": "Then *10,935* metres: the bottom of the Mariana Trench. Mount *Everest* would fit, with 2 kilometres to spare."
+  },
+  {
+   "say": "How deep would you go? Follow for more.",
+   "cap": "How deep would you go? Follow for more."
+  }
+ ]
+}

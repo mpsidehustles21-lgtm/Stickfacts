@@ -1,0 +1,27 @@
+{
+ "mood": "chill",
+ "seed": 3,
+ "music_vol": 0.1,
+ "lines": [
+  {
+   "say": "Want something you don't need? Wait 24 hours before you buy it.",
+   "cap": "Want something you don't *need*? Wait *24* *hours* before you buy it."
+  },
+  {
+   "say": "That urge to buy right now often fades fast.",
+   "cap": "That urge to buy *right* *now* often fades fast."
+  },
+  {
+   "say": "After a day, you'll know if you actually want it, or just wanted the rush.",
+   "cap": "After a day, you'll know if you actually *want* it, or just wanted the *rush*."
+  },
+  {
+   "say": "Leave it in the basket, set a reminder, and check tomorrow.",
+   "cap": "Leave it in the basket, set a reminder, and check tomorrow."
+  },
+  {
+   "say": "It's free, it's simple, and it saves money. Follow for more money tricks.",
+   "cap": "It's free, it's simple, and it saves *money*. Follow for more money tricks."
+  }
+ ]
+}
