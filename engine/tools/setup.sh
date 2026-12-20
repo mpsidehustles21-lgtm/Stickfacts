@@ -25,3 +25,10 @@ if [ ! -x /home/user/imgenv/bin/python ]; then
   /home/user/imgenv/bin/pip install -q "diffusers>=0.31" "transformers>=4.45,<5" accelerate safetensors pillow
 fi
 HF_HUB_DISABLE_XET=1 /home/user/imgenv/bin/python -c "from diffusers import DiffusionPipeline as P; P.from_pretrained('SimianLuo/LCM_Dreamshaper_v7'); print('backgrounds ready')"
+
+# Animation skills (owner asked to install them, 2026-12-20): github.com/artemnovitckii/claude-animation-skills (MIT)
+if [ ! -f "$HOME/.claude/skills/stick-figure/SKILL.md" ]; then
+  T=$(mktemp -d) && git clone -q --depth 1 https://github.com/artemnovitckii/claude-animation-skills.git "$T/cas" \
+    && mkdir -p "$HOME/.claude/skills" && cp -r "$T/cas/skills/"* "$HOME/.claude/skills/" \
+    && rm -rf "$HOME/.claude/kit" && cp -r "$T/cas/kit" "$HOME/.claude/kit"; rm -rf "$T"
+fi
