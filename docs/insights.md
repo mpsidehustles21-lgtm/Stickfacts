@@ -57,3 +57,6 @@ Owner-reported numbers until the stats connection is set up. Newest first.
 - The problem is the first second, not the length: over half swipe before it starts. Aim for 70%+ stayed to watch.
 - From now on: open on the strangest visual and the fact in the first second (no intro line), 20–35 s, loop ending.
 - Altered/synthetic label turned off for YouTube uploads (owner OK'd). Doodle animation isn't realistic content, so the label isn't required.
+
+## 2026-12-20 ~13:40 UTC: subscriber count
+- YouTube subscribers: 3 (owner, from Studio). Goal is 1,000. Ask the owner for an update every few days and log it here.
