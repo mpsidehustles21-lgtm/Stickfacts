@@ -73,7 +73,7 @@ def post_youtube(p, video_path):
         "snippet": {"title": p["title"][:100], "description": p.get("description", p["caption"])[:5000],
                     "tags": p.get("tags", [])[:15], "categoryId": "27"},
         "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False,
-                   "containsSyntheticMedia": True},
+                   "containsSyntheticMedia": False},
     }
     size = os.path.getsize(video_path)
     resp, _ = http("POST",

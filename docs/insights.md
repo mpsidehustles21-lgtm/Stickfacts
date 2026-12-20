@@ -51,3 +51,9 @@ Owner-reported numbers until the stats connection is set up. Newest first.
 - Sharks, uploaded to YouTube by hand by the owner (05:55 UTC): 2 views after 2 h.
 - Avalanche, uploaded by the API uploader (03:18 UTC): 4 views after 4.6 h.
 - The manual upload is no better, so the API uploader is not the cause. This looks like a channel-wide pause on Shorts feed distribution since 2026-12-19. Keep posting through the uploader; watch for recovery.
+
+## 2026-12-20 ~08:30 UTC — Octopus retention (owner's Studio screenshot)
+- Octopus (best Short, 1,288 views): 43.9% stayed to watch, 56.1% swiped away. Average view 0:18 (63.5%).
+- The problem is the first second, not the length: over half swipe before it starts. Aim for 70%+ stayed to watch.
+- From now on: open on the strangest visual and the fact in the first second (no intro line), 20–35 s, loop ending.
+- Altered/synthetic label turned off for YouTube uploads (owner OK'd). Doodle animation isn't realistic content, so the label isn't required.
