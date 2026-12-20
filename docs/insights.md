@@ -42,3 +42,7 @@ Owner-reported numbers until the stats connection is set up. Newest first.
 ## 2026-12-20 00:45 UTC check
 - All three YouTube uploads from 2026-12-19 were stuck at 2-5 views at the 23:28 UTC stats run (Apple 15 h old: 5; long-form 9 h: 4; debt-trap v5 4 h: 2), while TikTok drafts posted by hand got 143-145 each. Uploader settings are unchanged since 2026-12-17 (public, not made for kids, synthetic-media label on), so this looks like YouTube not showing the new uploads in the Shorts feed, not an upload error. Watch the 2026-12-20 Shorts: if they also stay under ~20 views after 6 h, ask the owner to check YouTube Studio > Analytics > Traffic source for one of them, and Studio > Content for any restriction.
 - Scripts ran ~44-49 s today (aim for <= 42 s next time: fewer lines, not faster speech).
+
+## 2026-12-20 05:43 UTC stats
+- YouTube: every upload since 2026-12-19 is stuck at 2-6 views (Apple 5, long-form 6, debt trap 2, avalanche 2 after 2.5 h), and the older Shorts have also stopped growing (Octopus 1,288, Otters 984, War 710, Wombats 445, T. rex 370, Cleopatra 270: flat since yesterday). The whole channel stopped being shown in the feed from about 2026-12-19, not one video. Owner asked to check YouTube Studio (restrictions, channel "made for kids" setting, traffic sources, emails) and to try one manual phone upload to see whether only API uploads are held back.
+- TikTok: steady 126-193 per video; avalanche 54 after 2 h. Instagram: likes only (Cleopatra 17), views need the insights permission.
