@@ -11,6 +11,7 @@ done
 if [ ! -x /home/user/cbenv/bin/python ]; then
   python3 -m venv /home/user/cbenv
   /home/user/cbenv/bin/pip install -q chatterbox-tts soundfile "setuptools<81"
+  /home/user/cbenv/bin/pip install -q faster-whisper   # real word timings (tools/align.py)
 fi
 SP=$(echo /home/user/cbenv/lib/python3*/site-packages)
 # Two small dtype fixes needed with this torch/numpy combination (safe to re-run)
