@@ -67,6 +67,6 @@ function cat7(x,y,s,t,o){ o=o||{}; const tl=Math.sin(t*3)*18; return g5(x,y,s*(o
 // simple ship
 function ship7(x,y,s){ return g5(x,y,s,0,`<path d="M-200 -40 L200 -40 L160 30 L-170 30Z" fill="#e03131" ${P5}/><rect x="-110" y="-110" width="170" height="70" fill="#fff" ${P5}/><rect x="0" y="-160" width="40" height="50" fill="#343a40" ${P5}/><circle cx="-80" cy="-74" r="10" fill="#a5d8ff" stroke="${INK}" stroke-width="4"/><circle cx="-40" cy="-74" r="10" fill="#a5d8ff" stroke="${INK}" stroke-width="4"/>`); }
 // space helmet bubble over a guy6 head (head is ~ y-250*s from feet)
-function helmet7(x,y,s){ return `<circle cx="${x}" cy="${y-262*s}" r="${70*s}" fill="#e7f5ff" fill-opacity=".35" stroke="${INK}" stroke-width="${7}"/><path d="M${x-34*s} ${y-300*s} Q${x-20*s} ${y-318*s} ${x} ${y-320*s}" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>`; }
+function helmet7(x,y,s){ return `<circle cx="${x}" cy="${y-286*s}" r="${64*s}" fill="#e7f5ff" fill-opacity=".18" stroke="#dee2e6" stroke-width="9"/><path d="M${x-40*s} ${y-310*s} Q${x-26*s} ${y-334*s} ${x-4*s} ${y-340*s}" stroke="#a5d8ff" stroke-width="8" fill="none" stroke-linecap="round"/>`; }
 // spine column of n bones
 function spine7(x,y,n,h,col){ let g=""; const step=h/n; for(let i=0;i<n;i++) g+=`<rect x="${x-34}" y="${y-(i+1)*step+4}" width="68" height="${step-8}" rx="10" fill="${col||"#fff"}" ${P5} stroke-width="5"/>`; return g; }

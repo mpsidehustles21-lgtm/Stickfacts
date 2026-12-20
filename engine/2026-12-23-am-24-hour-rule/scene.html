@@ -15,9 +15,9 @@ window.render=function(t){
   const shots=[
   {t:0,kind:"indoor",cam:[{t:0,x:540,y:940,z:1.08},{t:s1,x:540,y:920,z:1.16}],draw:(t)=>{
     const w=WF(0,"wait"), hr=prog(t,w,S(1)-.2);
-    let m=phone7(700,980,1.4,"BUY NOW",Math.abs(Math.sin(t*6))*(t<w?1:0));
+    let m=phone7(640,1020,1.25,"BUY NOW",Math.abs(Math.sin(t*6))*(t<w?1:0));
     m+=guy6({x:330,y:FL7,s:1.45,t,who:"narrator",arms:poseAt6(t,[[0,"point"],[w,"hips"]]),face:t<w?{e:"wide",m:"grin",look:[1,0]}:{e:"dot",m:"flat",look:[1,-.5]},lean:t<w?-12:0});
-    m+=pop5(820,560,vis(t,WF(0,"24")),clock7(820,560,1.1,hr*24)+ink(820,700,"24 h",64,RED,{stroke:true}));
+    m+=pop5(900,800,vis(t,WF(0,"24")),clock7(900,800,.9,hr*24)+ink(900,930,"24 h",64,RED,{stroke:true}));
     return {m}; }},
   {t:s1,kind:"indoor",cam:[{t:s1,x:540,y:960,z:1.05},{t:s2,x:540,y:940,z:1.12}],draw:(t)=>{
     const k=1-eio6(prog(t,WF(1,"fades")-.4,WF(1,"fast")+.6));
@@ -26,14 +26,14 @@ window.render=function(t){
   {t:s2,kind:"day",cam:[{t:s2,x:540,y:920,z:1.08},{t:s3,x:540,y:900,z:1.16}],draw:(t)=>{
     const a=WF(2,"want"), r=WF(2,"rush");
     let m=guy6({x:540,y:FL7,s:1.45,t,who:"narrator",arms:poseAt6(t,[[0,"think"]]),face:{e:"dot",m:"flat",look:[t<r?-1:1,-1]}});
-    m+=pop5(280,700,vis(t,a),bub5(280,700,"REALLY WANT IT?",1,46,[60,120]))+pop5(800,620,vis(t,r),bub5(800,620,"JUST THE RUSH?",1,46,[-60,120]));
+    m+=pop5(330,720,vis(t,a),bub5(330,720,"REALLY WANT IT?",1,46,[60,120]))+pop5(800,620,vis(t,r),bub5(800,620,"JUST THE RUSH?",1,46,[-60,120]));
     m+=pop5(800,860,vis(t,r),`<path d="M790 770 L760 860 L800 860 L780 950 L850 840 L810 840 L840 770Z" fill="#ffe066" ${P5} stroke-width="5"/>`);
     return {m:ground7(t)+m}; }},
   {t:s3,kind:"dusk",grade:["#8c9be0",.2],cam:[{t:s3,x:540,y:940,z:1.06},{t:s4,x:540,y:920,z:1.14}],draw:(t)=>{
     const rm=WF(3,"reminder"), tm=WF(3,"tomorrow");
     let m=phone7(300,980,1.2,"BASKET",0)+pop5(300,880,vis(t,S(3)),`<path d="M240 850 L360 850 L340 920 L260 920Z" fill="#ffd8a8" ${P5} stroke-width="5"/>`);
-    m+=pop5(760,740,vis(t,rm),clock7(760,740,1,8)+`<path d="M700 660 l-30 -30 M820 660 l30 -30" ${P5}/>`+ink(760,890,"TOMORROW",56,INK,{stroke:true,hl:true}));
-    m+=guy6({x:760,y:FL7,s:1.1,t,who:"narrator",arms:POSES.idle,face:{e:"shut",m:"smile"},headTilt:20,legs:"stand"})+pop5(880,1000,vis(t,tm),ink(880,1000,"zzz",60,INK));
+    m+=pop5(760,600,vis(t,rm),clock7(760,600,1,8)+`<path d="M700 520 l-30 -30 M820 520 l30 -30" ${P5}/>`+ink(760,760,"TOMORROW",56,INK,{stroke:true,hl:true}));
+    m+=guy6({x:760,y:FL7,s:1.3,t,who:"narrator",arms:POSES.idle,face:{e:"shut",m:"smile"},headTilt:20,legs:"stand"})+pop5(880,1000,vis(t,tm),ink(880,1000,"zzz",60,INK));
     return {m}; }},
   {t:s4,kind:"day",cam:[{t:s4,x:540,y:920,z:1.1},{t:END,x:560,y:900,z:1.2}],draw:(t)=>{
     const fo=WF(4,"follow"), mo=WF(4,"money");

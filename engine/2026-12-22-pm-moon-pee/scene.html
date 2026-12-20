@@ -27,7 +27,7 @@ window.render=function(t){
     const gr=WF(1,"ground"), bg=WF(1,"bag");
     let m=moonG(t)+astro(560,1.5,t,{who:"sceptic",arms:poseAt6(t,[[0,"hips"],[bg,"thumb"]]),face:{e:"happy",m:"grin"}});
     m+=pop5(320,1300,vis(t,gr),`<ellipse cx="320" cy="1330" rx="90" ry="26" fill="#ffe066" opacity=".6"/>`+ink(320,1310,"✗",150,RED,{stroke:true}));
-    return {m,scr:pop5(820,1050,vis(t,bg),`<circle cx="820" cy="1050" r="170" fill="#e7f5ff" ${P5} stroke-width="9"/><path d="M760 990 Q760 1150 820 1160 Q880 1150 880 990Z" fill="#ffe066" ${P5}/>`+ink(820,1260,"IN A BAG",52,INK,{stroke:true}))}; }},
+    return {m,scr:pop5(860,1300,vis(t,bg),`<circle cx="860" cy="1300" r="150" fill="#e7f5ff" ${P5} stroke-width="9"/><path d="M810 1240 Q810 1380 860 1390 Q910 1380 910 1240Z" fill="#ffe066" ${P5}/>`+ink(860,1500,"IN A BAG",52,INK,{stroke:true}))}; }},
   {t:s2,kind:"indoor",cam:[{t:s2,x:540,y:900,z:1.05},{t:s3,x:540,y:880,z:1.14}],draw:(t)=>{
     let m=`<rect x="160" y="440" width="760" height="860" rx="14" fill="#1971c2" ${P5}/>`+[...Array(9)].map((_,i)=>`<path d="M${160+i*95} 440 L${160+i*95} 1300 M160 ${440+i*107} L920 ${440+i*107}" stroke="#74c0fc" stroke-width="2"/>`).join("");
     m+=g5(540,1150,1.6,0,`<circle cx="0" cy="-400" r="70" fill="none" stroke="#fff" stroke-width="5"/><path d="M0 -330 L0 -150 M0 -300 L-80 -200 M0 -300 L80 -200 M0 -150 L-60 0 M0 -150 L60 0" stroke="#fff" stroke-width="6" fill="none"/><path d="M0 -150 Q40 -120 50 -60" stroke="#ffe066" stroke-width="6" fill="none" stroke-dasharray="10 8"/><rect x="30" y="-70" width="44" height="70" rx="8" fill="none" stroke="#ffe066" stroke-width="6"/>`);
