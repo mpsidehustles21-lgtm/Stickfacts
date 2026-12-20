@@ -1,0 +1,11 @@
+{
+ "mood": "mystery",
+ "seed": 3,
+ "music_vol": 0.1,
+ "lines": [
+  {"say": "Owls don't actually have eyeballs.", "cap": "Owls don't actually have *eyeballs*."},
+  {"say": "[surprised] Their eyes are long tubes, held in place by a ring of bone.", "cap": "Their eyes are long *tubes*, held in place by a ring of *bone*."},
+  {"say": "So they can't move their eyes at all... [chuckle] which is why they turn their whole head instead.", "cap": "So they can't move their eyes at all... which is why they turn their whole *head* instead."},
+  {"say": "Imagine that was you. Every side-eye would be a full neck workout.", "cap": "Imagine that was you. Every *side-eye* would be a full *neck* *workout*."}
+ ]
+}
