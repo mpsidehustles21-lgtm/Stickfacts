@@ -1,6 +1,14 @@
-# Stick Facts: PERMANENT video style ("v5 doodle"), set by the owner 2026-12-19
+# Stick Facts: PERMANENT video style ("v6 living doodle"), set by the owner 2026-12-19, upgraded 2026-12-20
 
 Applies to **every** video (Shorts and long-form), whatever the subject. Do not drift from it.
+The owner may update these rules to grow views and followers; the one fixed point is the **stick-figure look** (it's the channel's name: Stick Facts).
+
+## v6 upgrade (owner approved 2026-12-20: "Yea better ... the audio and visuals just have to line up")
+- Use `engine/lib6.js` on top of `lib5.js`; template `engine/v6-test-owls/`.
+- Characters never stand still: `guy6()` (breathing, weight shift, curved spine, head nods while talking, eye darts, idle arm drift, planted feet, walk bob, `turn`, `squash`, `lean`) with `poseAt6()` (wind-up + follow-through).
+- Depth without 3D: `layer6()` parallax layers (sky 0, far hills .25, mid trees .5, action 1, foreground grass 1.7 blurred), `cam6()` smooth camera keys with handheld drift and punch on cuts, depth blur on close-ups.
+- Effects: `grade6()` colour washes (e.g. dusk blue, purple "WHAT IF..."), `vignette6()`, `leaves6/rain6/snow6`, `tag6()` callout labels with leader lines, `arc6()` turn arrows, x-ray/inset bubbles.
+- **Sync**: `tools/voice.py` now snaps word times to the real audio (`tools/align.py`, faster-whisper). Captions must match the spoken words; land every action and sound effect on `WF(line,"word")` so visuals hit the word as it is said. Check `matched N/M` in the voice log (expect almost all).
 
 ## Visual identity
 - Simple, funny, **hand-drawn stick-figure doodles** on plain paper (`paper()`), ink outlines with a gentle hand-drawn wobble (`filter="url(#ink)"`).
@@ -34,4 +42,4 @@ Applies to **every** video (Shorts and long-form), whatever the subject. Do not 
 ## Final check before queueing
 Funny? Clear? Does every shot show what's being said? Same characters and drawing style as the last video? Voice sounds like a person? If not, fix it before posting.
 
-Reference video: `engine/v5-debt-trap/` (scene.html shows every helper in use). Helpers: `engine/lib5.js`.
+Reference video: `engine/v6-test-owls/` (v6, every lib6 helper in use); older v5 reference: `engine/v5-debt-trap/`. Helpers: `engine/lib5.js` + `engine/lib6.js`.

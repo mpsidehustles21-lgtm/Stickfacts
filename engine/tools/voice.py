@@ -54,3 +54,7 @@ m = np.percentile([e for e in env if e > .005] or [1], 95)
 env = [round(min(1, e / m), 2) for e in env]
 json.dump({"segs": segs, "dur": round(len(y) / SR, 3), "env": env}, open("timing.json", "w"))
 print("dur", round(len(y) / SR, 2), "s,", len(segs), "lines")
+# snap word timings to the real audio (falls back to the estimate above if alignment fails)
+if os.path.exists("/home/user/cbenv/bin/python") and not os.environ.get("NO_ALIGN"):
+    r = subprocess.run(["/home/user/cbenv/bin/python", os.path.join(os.path.dirname(os.path.abspath(__file__)), "align.py")], env={**os.environ, "HF_HUB_DISABLE_XET": "1"})
+    if r.returncode != 0: print("alignment failed; using estimated word timings")
