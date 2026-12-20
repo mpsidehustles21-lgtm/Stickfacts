@@ -20,7 +20,7 @@ window.render=function(t){
     const st=WF(0,"stadium");
     let m=stadium(540,1000,1)+marble(540,1000,8);
     m+=guy6({x:610,y:1000,s:.28,t,who:"narrator",arms:poseAt6(t,[[0,"point"]]),face:{e:"happy",m:"grin",look:[-1,1]}});
-    m+=pop5(540,940,vis(t,WF(0,"marble"),st),ink(540,950,"MARBLE",22,INK,{stroke:true}))+tag6(540,560,540,690,"WHOLE ATOM",Y,vis(t,st),56);
+    m+=pop5(540,940,vis(t,WF(0,"marble"),st),ink(540,950,"MARBLE",22,INK,{stroke:true}))+tag6(540,640,540,700,"WHOLE ATOM",Y,vis(t,st),56);
     return {m}; }},
   {t:s1,kind:"indoor",cam:[{t:s1,x:540,y:920,z:1.06},{t:s2,x:540,y:900,z:1.14}],draw:(t)=>{
     const ms=WF(1,"mass"), k=eio6(prog(t,ms-.2,ms+.6));
@@ -42,7 +42,7 @@ window.render=function(t){
     return {m}; }},
   {t:s4,kind:"indoor",cam:[{t:s4,x:540,y:960,z:1.1},{t:END,x:540,y:940,z:1.18}],draw:(t)=>{
     const he=WF(4,"heavy"), fo=WF(4,"follow");
-    let m=cube(420,FL7-40,1.1)+guy6({x:420,y:FL7,s:1.35,t,who:"sceptic",arms:POSES.hold2,face:{e:"x",m:"scream",brow:1},squash:.2+Math.abs(Math.sin(t*20))*.1,lean:Math.sin(t*30)*3});
+    let m=guy6({x:420,y:FL7,s:1.35,t,who:"sceptic",arms:POSES.hold2,face:{e:"x",m:"scream",brow:1},squash:.2+Math.abs(Math.sin(t*20))*.1,lean:Math.sin(t*30)*3})+cube(420,FL7-215,1.1);
     m+=pop5(420,800,vis(t,he),ink(420,800,"SO HEAVY",80,RED,{stroke:true}));
     m+=guy6({x:840,y:FL7,s:1.35,t,who:"narrator",flip:true,arms:poseAt6(t,[[0,"shrug"],[fo,"pointUp"]]),face:{e:"happy",m:"grin"}})+pop5(760,560,vis(t,fo),sign(760,560,1,"FOLLOW +",60,Y,-5));
     return {m}; }},

@@ -17,7 +17,7 @@ window.render=function(t){
     let m=`<rect x="110" y="420" width="860" height="560" rx="16" fill="#2b8a3e" ${P5}/><rect x="90" y="400" width="900" height="600" rx="22" fill="none" stroke="#a9744f" stroke-width="22"/>`;
     m+=`<text x="540" y="560" text-anchor="middle" ${HD} font-size="96" fill="#fff">1.01 × 1.01 × ...</text>`;
     m+=`<text x="540" y="700" text-anchor="middle" ${HD} font-size="80" fill="#fff" opacity="${vis(t,WF(1,"multiplied"))}">day ${day}: ${v.toFixed(2)}</text>`;
-    m+=pop5(540,880,vis(t,WF(1,"37")),`<text x="540" y="890" text-anchor="middle" ${MK} font-size="110" fill="${Y}">≈ 37.8</text>`);
+    m+=pop5(540,880,vis(t,WF(1,"37")),`<text x="540" y="890" text-anchor="middle" ${MK} font-size="110" fill="${Y}">~ 37.8</text>`);
     m+=guy6({x:230,y:FL7,s:1.25,t,who:"narrator",arms:poseAt6(t,[[0,"point"],[WF(1,"37"),"present"]]),face:t<WF(1,"thats")+.6?{e:"happy",m:"grin"}:{e:"dot",m:"smile",look:[1,-.6]},nod:t<WF(1,"thats")+.5?Math.abs(Math.sin(t*14))*6:0});
     m+=guy6({x:860,y:FL7,s:1.25,t,who:"sceptic",flip:true,arms:poseAt6(t,[[0,"crossed"],[WF(1,"37"),"up"]]),face:t<WF(1,"37")?{e:"half",m:"flat",look:[-1,-.5]}:{e:"wide",m:"o",brow:1}});
     return {m}; }},

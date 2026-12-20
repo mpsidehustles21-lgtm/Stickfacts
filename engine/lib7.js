@@ -18,7 +18,7 @@ function world7(t,cam,kind,dof){ let g="";
   else if(kind==="sea"){ g+=sky7("#d0ebff","#e7f5ff"); g+=layer6(cam,.05,cloud6(250,380,.9)+cloud6(820,300,.6));
     g+=layer6(cam,.4,`<path d="M-600 1150 ${[...Array(24)].map((_,i)=>`Q${-560+i*100} ${1130+Math.sin(t*2+i)*8} ${-500+i*100} 1150`).join(" ")} L1800 2600 L-600 2600Z" fill="#74c0fc" ${P5}/>`,dof?7:0); }
   else if(kind==="indoor"){ g+=`<rect x="-400" y="-400" width="1880" height="2720" fill="#fff4e6"/>`+layer6(cam,.6,`<rect x="-400" y="${FL7}" width="1880" height="900" fill="#e9d8a6" ${P5}/><path d="M-400 ${FL7+60} L1480 ${FL7+60} M-400 ${FL7+160} L1480 ${FL7+160}" stroke="${INK}" stroke-width="4" opacity=".3"/>`); }
-  else if(kind==="desert"){ g+=sky7("#ffe8cc","#fff4e6"); g+=layer6(cam,.05,`<circle cx="820" cy="360" r="160" fill="url(#glow6)"/><circle cx="820" cy="360" r="80" fill="#ffd43b" ${P5}/>`);
+  else if(kind==="desert"){ g+=sky7("#ffe8cc","#fff4e6"); g+=layer6(cam,.05,`<circle cx="900" cy="640" r="160" fill="url(#glow6)"/><circle cx="900" cy="640" r="70" fill="#ffd43b" ${P5}/>`);
     g+=layer6(cam,.3,pyr7(250,1150,1.1)+pyr7(620,1180,.7),dof?7:0)+layer6(cam,.5,hills6(1250,60,"#ffd8a8",5,true),dof?4:0); }
   else g+=`<rect x="-400" y="-400" width="1880" height="2720" fill="${PAPER}"/>`;
   return g; }
