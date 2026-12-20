@@ -1,0 +1,14 @@
+{
+ "instagram": {
+  "ok": true,
+  "at": "2026-12-20T13:20:11.509302+00:00",
+  "id": "18148089343719577"
+ },
+ "tiktok": {
+  "ok": true,
+  "at": "2026-12-20T13:20:11.509302+00:00",
+  "mode": "inbox_draft",
+  "publish_id": "v_inbox_file~v2.7721375574434056212",
+  "note": "Open TikTok inbox notification to finish posting; paste the caption from posts/*.json"
+ }
+}
