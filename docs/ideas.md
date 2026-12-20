@@ -4,7 +4,7 @@
 **Week plan agreed with the owner (2026-12-19). Early = 05-07, late morning = 10-12, afternoon = 15-18 owner time (UTC+2); details for each idea are below/in the owner's lists.**
 | Day | Early | Late morning | Afternoon |
 |---|---|---|---|
-| Sun 20 | ~~Avalanche vs snowball (useful)~~ made | ~~Chainsaws for childbirth~~ made | Sharks older than trees |
+| Sun 20 | ~~Avalanche vs snowball (useful)~~ made | ~~Chainsaws for childbirth~~ made | ~~Sharks older than trees~~ made |
 | Mon 21 | Chasing perfection / Verstappen (useful) | Black turbine blade | Owls have no eyeballs |
 | Tue 22 | Rule of 72 (useful) | Ocean floor vs Mars | First pee on the Moon (Buzz Aldrin) |
 | Wed 23 | 24-hour rule (useful) | Dive to the ocean bottom (Part 2) | Ancient Egyptian for cat = "miu" |

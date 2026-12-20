@@ -38,3 +38,7 @@ Owner-reported numbers until the stats connection is set up. Newest first.
 - 2026-12-18: **Cleopatra vs the Moon** (morning, v4 style) = best video so far, **~1.5k views on Instagram** within hours.
   Likely why: a "that can't be right" comparison of famous things, a clear visual (timeline + brackets), history topic, strong 2-line hook.
   Do more of: surprising time/size/number comparisons between famous things ("X is closer to Y than Z", "X is older than Y", "all of X fits inside Y"), shown with a simple visual comparison.
+
+## 2026-12-20 00:45 UTC check
+- All three YouTube uploads from 2026-12-19 were stuck at 2-5 views at the 23:28 UTC stats run (Apple 15 h old: 5; long-form 9 h: 4; debt-trap v5 4 h: 2), while TikTok drafts posted by hand got 143-145 each. Uploader settings are unchanged since 2026-12-17 (public, not made for kids, synthetic-media label on), so this looks like YouTube not showing the new uploads in the Shorts feed, not an upload error. Watch the 2026-12-20 Shorts: if they also stay under ~20 views after 6 h, ask the owner to check YouTube Studio > Analytics > Traffic source for one of them, and Studio > Content for any restriction.
+- Scripts ran ~44-49 s today (aim for <= 42 s next time: fewer lines, not faster speech).
