@@ -46,3 +46,8 @@ Owner-reported numbers until the stats connection is set up. Newest first.
 ## 2026-12-20 05:43 UTC stats
 - YouTube: every upload since 2026-12-19 is stuck at 2-6 views (Apple 5, long-form 6, debt trap 2, avalanche 2 after 2.5 h), and the older Shorts have also stopped growing (Octopus 1,288, Otters 984, War 710, Wombats 445, T. rex 370, Cleopatra 270: flat since yesterday). The whole channel stopped being shown in the feed from about 2026-12-19, not one video. Owner asked to check YouTube Studio (restrictions, channel "made for kids" setting, traffic sources, emails) and to try one manual phone upload to see whether only API uploads are held back.
 - TikTok: steady 126-193 per video; avalanche 54 after 2 h. Instagram: likes only (Cleopatra 17), views need the insights permission.
+
+## 2026-12-20 07:57 UTC — manual vs uploader test
+- Sharks, uploaded to YouTube by hand by the owner (05:55 UTC): 2 views after 2 h.
+- Avalanche, uploaded by the API uploader (03:18 UTC): 4 views after 4.6 h.
+- The manual upload is no better, so the API uploader is not the cause. This looks like a channel-wide pause on Shorts feed distribution since 2026-12-19. Keep posting through the uploader; watch for recovery.
