@@ -1,0 +1,44 @@
+{
+ "mood": "upbeat",
+ "seed": 5,
+ "music_vol": 0.1,
+ "lines": [
+  {
+   "say": "Sharks are older than trees. [surprised] Like, actual trees.",
+   "cap": "Sharks are older than *trees*. Like, actual *trees*."
+  },
+  {
+   "say": "The oldest shark scales we've found are around four hundred and fifty million years old.",
+   "cap": "The oldest shark scales we've found are around four hundred and fifty *million* *years* old."
+  },
+  {
+   "say": "The first trees? About three hundred and eighty-five million.",
+   "cap": "The first trees? About three hundred and eighty-five *million*."
+  },
+  {
+   "say": "So for over sixty million years, sharks swam around a planet with no forests at all.",
+   "cap": "So for over sixty *million* *years*, sharks swam around a planet with *no* *forests* at all."
+  },
+  {
+   "say": "[sarcastic] They also beat the dinosaurs by about two hundred million years. No big deal.",
+   "cap": "They also beat the *dinosaurs* by about two hundred *million* *years*. No big deal.",
+   "pause": 0.1
+  },
+  {
+   "say": "And grass? Grass is a baby. It showed up around seventy million years ago.",
+   "cap": "And grass? Grass is a *baby*. It showed up around seventy *million* *years* ago."
+  },
+  {
+   "say": "Sharks made it through several mass extinctions, including the one that wiped out the dinosaurs.",
+   "cap": "Sharks made it through *several* mass extinctions, including the one that wiped out the dinosaurs."
+  },
+  {
+   "say": "Not bad for a fish with no bones. [chuckle] Their skeleton is cartilage, like the tip of your nose.",
+   "cap": "Not bad for a fish with *no* *bones*. Their skeleton is *cartilage*, like the tip of your nose."
+  },
+  {
+   "say": "So next time you see a tree, just remember: sharks were here first. Follow for more Stick Facts!",
+   "cap": "So next time you see a tree, just remember: *sharks* *were* *here* *first*. Follow for more *Stick* *Facts*!"
+  }
+ ]
+}

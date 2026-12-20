@@ -1,0 +1,44 @@
+{
+ "mood": "upbeat",
+ "seed": 7,
+ "music_vol": 0.1,
+ "lines": [
+  {
+   "say": "Got a pile of debts? There are two famous ways to kill them. The avalanche... and the snowball.",
+   "cap": "Got a pile of debts? There are two famous ways to kill them. The *avalanche*... and the *snowball*."
+  },
+  {
+   "say": "Say you owe on three things. A card at twenty-four percent, a store card at eighteen, and a car loan at eight.",
+   "cap": "Say you owe on three things. A card at *twenty-four* *percent*, a store card at *eighteen*, and a car loan at *eight*."
+  },
+  {
+   "say": "[sarcastic] Fun. And you've got five hundred bucks a month to throw at it.",
+   "cap": "Fun. And you've got *five* *hundred* *bucks* a month to throw at it.",
+   "pause": 0.12
+  },
+  {
+   "say": "Avalanche: pay all the minimums, then every extra dollar hits the highest interest first.",
+   "cap": "*Avalanche*: pay all the minimums, then every extra dollar hits the *highest* *interest* first."
+  },
+  {
+   "say": "Snowball: same deal, but you attack the smallest balance first.",
+   "cap": "*Snowball*: same deal, but you attack the *smallest* *balance* first."
+  },
+  {
+   "say": "So who wins? Both are debt free in just over two years. And the avalanche saves... [chuckle] about fifty bucks.",
+   "cap": "So who wins? Both are debt free in just over *two* *years*. And the avalanche saves... about *fifty* *bucks*."
+  },
+  {
+   "say": "But the snowball kills its first debt in month four. The avalanche? Month fifteen.",
+   "cap": "But the snowball kills its first debt in *month* *four*. The avalanche? *Month* *fifteen*."
+  },
+  {
+   "say": "And quick wins keep people going. So, love maths? Avalanche. Need a win? Snowball.",
+   "cap": "And *quick* *wins* keep people going. So, love maths? *Avalanche*. Need a win? *Snowball*."
+  },
+  {
+   "say": "The only losing move is paying just the minimums. Follow for more Stick Facts!",
+   "cap": "The only losing move is paying *just* the *minimums*. Follow for more *Stick* *Facts*!"
+  }
+ ]
+}

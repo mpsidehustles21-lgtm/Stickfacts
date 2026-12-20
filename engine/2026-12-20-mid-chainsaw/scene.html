@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>@font-face{font-family:Marker;src:url(../fonts/PermanentMarker-Regular.ttf)}@font-face{font-family:Hand;src:url(../fonts/PatrickHand-Regular.ttf)}
+html,body{margin:0;padding:0;background:#fbf8f0;overflow:hidden}svg{display:block}</style></head>
+<body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../lib.js"></script>
+<script src="../lib5.js"></script>
+<script>
+const FL=1380;
+// word start by text match: WF(line,"chain",nth)
+const WF=(i,s,n)=>{ n=n||0; const ws=T.segs[i].words; for(const w of ws){ if(w[0].toLowerCase().replace(/[^a-z0-9-]/g,"").indexOf(s)===0){ if(n--===0) return w[1]; } } return T.segs[i].start; };
+function hook(k){ if(k<=.01) return ""; return pop5(540,330,k, ink(540,300,"CHAINSAWS WERE",92,INK,{stroke:true})+ink(540,420,"FOR BIRTH?!",124,RED,{stroke:true,ul:INK})); }
+function chainsaw(x,y,s,r,t){ const off=(t||0)*60%28; let teeth=""; for(let i=0;i<9;i++) teeth+=`<path d="M${70+i*28-off+14} -20 l8 -10 l6 10" stroke="${INK}" stroke-width="4" fill="none"/>`;
+  return g5(x,y,s,r,`<rect x="60" y="-20" width="250" height="40" rx="20" fill="#dee2e6" ${P5}/>`+teeth+`<rect x="-70" y="-50" width="140" height="90" rx="18" fill="#fd7e14" ${P5}/><path d="M-40 -50 Q-40 -100 10 -100 Q60 -100 60 -50" fill="none" ${P5}/><circle cx="-20" cy="0" r="14" fill="${INK}"/>`); }
+function oldsaw(x,y,s,r,t,k){ k=k===undefined?1:k; let links=""; const n=12; for(let i=0;i<n;i++){ const a=i/(n-1), px=lerp(-180,180,a), py=Math.sin(a*Math.PI)*90*k+Math.sin(t*12+i)*3; links+=`<ellipse cx="${px}" cy="${py}" rx="17" ry="9" fill="none" stroke="${GRY}" stroke-width="6" transform="rotate(${Math.cos(a*Math.PI)*-30*k} ${px} ${py})"/><path d="M${px-6} ${py+8} l6 10 l6 -10" stroke="${INK}" stroke-width="3" fill="none"/>`; }
+  return g5(x,y,s,r,links+`<rect x="-240" y="-22" width="60" height="44" rx="12" fill="#8d5524" ${P5}/><rect x="180" y="-22" width="60" height="44" rx="12" fill="#8d5524" ${P5}/><path d="M240 0 L270 0 L270 -40" ${P5} fill="none"/><circle cx="270" cy="-44" r="9" fill="#8d5524" ${P5} stroke-width="4"/>`); }
+function tree(x,y,s,fall){ return g5(x,y,s,(fall||0)*85,`<rect x="-26" y="-260" width="52" height="260" fill="#8d5524" ${P5}/><circle cx="0" cy="-320" r="110" fill="#8ce99a" ${P5}/><circle cx="-70" cy="-260" r="70" fill="#8ce99a" ${P5}/><circle cx="70" cy="-260" r="70" fill="#8ce99a" ${P5}/>`); }
+function baby(x,y,s,t){ return g5(x,y,s,Math.sin((t||0)*3)*6,`<path d="M-60 -10 Q-70 70 0 80 Q70 70 60 -10 Q60 -60 0 -60 Q-60 -60 -60 -10Z" fill="#a5d8ff" ${P5}/><circle cx="0" cy="-20" r="36" fill="#fff" ${P5}/><circle cx="-12" cy="-24" r="4" fill="${INK}"/><circle cx="12" cy="-24" r="4" fill="${INK}"/><path d="M-10 -6 Q0 4 10 -6" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/>`); }
+function pelvis(x,y,s,open){ const o=(open||0)*40; return g5(x,y,s,0,`<g transform="translate(${-o} 0)"><path d="M-10 -90 Q-150 -140 -210 -40 Q-230 40 -120 70 Q-60 80 -10 60 Z" fill="#fff" ${P5}/><circle cx="-110" cy="10" r="26" fill="none" ${P5}/></g><g transform="translate(${o} 0)"><path d="M10 -90 Q150 -140 210 -40 Q230 40 120 70 Q60 80 10 60 Z" fill="#fff" ${P5}/><circle cx="110" cy="10" r="26" fill="none" ${P5}/></g>`); }
+function bone(x,y,s,r,spots){ return g5(x,y,s,r,`<path d="M-150 -14 L150 -14 Q170 -50 195 -30 Q215 -10 195 0 Q215 10 195 30 Q170 50 150 14 L-150 14 Q-170 50 -195 30 Q-215 10 -195 0 Q-215 -10 -195 -30 Q-170 -50 -150 -14Z" fill="#fff" ${P5}/>`+(spots?`<circle cx="40" cy="0" r="9" fill="#82c91e"/><circle cx="70" cy="-4" r="6" fill="#82c91e"/><circle cx="56" cy="6" r="5" fill="#82c91e"/>`:"")); }
+
+// A: chainsaws... for childbirth?!
+function shotA(t){ let g=floor(FL); const b=WF(0,"childbirth")-.05, r=WF(0,"really");
+  g+=guy({x:330,y:FL,s:2.0,arms:POSES.hold2,face:t<b?{e:"dot",m:"grin",look:[.6,-.2]}:{e:"wide",m:"o",look:[.8,-.6],brow:1},who:"narrator",t});
+  g+=chainsaw(HANDS.r[0]+40,HANDS.r[1]-10,1.1,t<b?-8:55,t);
+  g+=pop5(870,560,vis(t,b),baby(870,560,1.4,t)+ink(870,400,"?!",110,RED,{stroke:true}));
+  g+=pop5(800,1000,vis(t,r),ink(800,1010,"REALLY.",80,INK,{hl:true,r:-4}));
+  return g; }
+
+// B: Scotland 1780s, C-sections usually fatal
+function shotB(t){ let g=floor(FL); const f=WF(1,"fatal")-.05;
+  g+=calendar(260,640,1.4,"SCOTLAND","1780s",-4);
+  const wk=(t-S(1))*.6, px=640+Math.sin(wk*2)*200;
+  g+=guy({x:px,y:FL,s:1.6,arms:poseAt(t,[[0,"think"],[WF(1,"stuck"),"flail"]]),face:{e:"wide",m:"wavy",look:[Math.cos(wk*2)>0?.8:-.8,-.2],brow:1},who:"sceptic",flip:Math.cos(wk*2)<0,t,talk:false,legs:"walk",lt:t*1.3});
+  g+=pop5(640,560,vis(t,WF(1,"stuck")),bub5(640,560,"BABY STUCK!",vis(t,WF(1,"stuck")),50,[0,90]));
+  g+=pop5(540,1480,vis(t,f),sign(540,1480,1,"C-SECTION = USUALLY FATAL",50,"#ffc9c9",-3));
+  return g; }
+
+// C: two doctors invent a hand-cranked chain saw
+function shotC(t){ let g=floor(FL); const sw=WF(2,"hand-cranked")-.1, ch=WF(2,"chain")-.05;
+  g+=guy({x:230,y:FL,s:1.3,arms:poseAt(t,[[0,"idle"],[sw,"present"]]),face:{e:"dot",m:"smile",look:[.6,-.4]},t,beard:1,talk:false});
+  g+=guy({x:850,y:FL,s:1.3,arms:poseAt(t,[[0,"idle"],[sw,"present"]]),face:{e:"dot",m:"smile",look:[-.6,-.4]},flip:true,t,talk:false});
+  g+=pop5(230,1480,vis(t,WF(2,"aitken")),ink(230,1480,"DR. AITKEN",48,INK,{hl:true}))+pop5(850,1480,vis(t,WF(2,"james")),ink(850,1480,"DR. JEFFRAY",48,INK,{hl:true}));
+  g+=`<rect x="200" y="300" width="680" height="340" rx="14" fill="#dbe4ff" ${P5} opacity="${vis(t,sw)}"/>`;
+  g+=pop5(540,480,vis(t,sw),oldsaw(510,470,1,0,t>ch?t:0,.6)+ink(540,380,"THE \"CHAIN SAW\"",50,BLU,{}));
+  g+=pop5(540,600,vis(t,ch),ink(540,610,"hand-cranked!",44,INK,{r:-3}));
+  return g; }
+
+// D: widening the pelvis, no anaesthetic
+function shotD(t){ let g=floor(FL); const o=WF(3,"widen")-.05, an=WF(3,"anaesthetic")-.1;
+  const k=ease(prog(t,o,WF(3,"pelvis")+.3));
+  g+=pelvis(600,700,1.3,k)+`<path d="M600 560 L600 820" stroke="${RED}" stroke-width="6" stroke-dasharray="14 12" opacity="${vis(t,WF(3,"cutting"))}"/>`;
+  g+=pop5(600,900,vis(t,o),arrow(560,920,420,920,INK,1)+arrow(640,920,780,920,INK,1)+ink(600,1010,"wider",48,INK,{hl:true}));
+  g+=guy({x:180,y:FL,s:1.35,arms:poseAt(t,[[0,"point"],[an,"flail"]]),face:t<an?{e:"dot",m:"flat",look:[.8,-.5]}:{e:"x",m:"scream",brow:1},who:"narrator",t});
+  g+=ink(600,500,"PELVIS",56,GRY,{})+pop5(540,1480,vis(t,an),ink(540,1490,"NO ANAESTHETIC!",76,RED,{stroke:true,r:-3}));
+  return g; }
+
+// E: why a chain? it bends
+function shotE(t){ let g=floor(FL); const b=WF(4,"bends")-.1, st=WF(4,"straight")-.1;
+  g+=`<path d="M150 600 Q540 1050 930 600" fill="none" stroke="#e9d8a6" stroke-width="110" stroke-linecap="round"/><path d="M150 600 Q540 1050 930 600" fill="none" ${P5} stroke-dasharray="1 0" opacity=".25"/>`;
+  g+=pop5(540,760,vis(t,b),oldsaw(540,720,1.25,0,t,1.25));
+  g+=pop5(540,1050,vis(t,b+.4),ink(540,1060,"IT BENDS ✓",70,GRN,{stroke:true}));
+  if(t>st){ g+=g5(lerp(1200,860,ease(prog(t,st,st+.5))),520,1,-30,`<rect x="-160" y="-16" width="320" height="32" fill="#dee2e6" ${P5}/><path d="M-160 16 l20 14 l20 -14 l20 14 l20 -14 l20 14 l20 -14" stroke="${INK}" stroke-width="4" fill="none"/>`)+pop5(860,420,vis(t,st+.5),ink(860,420,"✗",110,RED,{})); }
+  g+=guy({x:120,y:FL,s:1.2,arms:poseAt(t,[[0,"think"],[b,"point"]]),face:{e:"dot",m:"smile",look:[.8,-.4]},who:"narrator",t});
+  return g; }
+
+// G: 1920s: what about trees?
+function shotG(t){ let g=floor(FL); const h=WF(5,"hey")-.1, tr=WF(5,"trees")-.05;
+  const yr=Math.round(lerp(1790,1920,ease(prog(t,S(5)+.2,WF(5,"twenties")+.3))));
+  g+=calendar(190,560,1.2,"YEAR",yr<1920?yr:"1920s",-4);
+  const fall=ease(prog(t,tr+.6,tr+1.6));
+  g+=tree(820,FL,1.4,fall);
+  g+=guy({x:420,y:FL,s:1.7,arms:poseAt(t,[[0,"think"],[h,"pointUp"],[tr,"hold2"]]),face:t<h?{e:"half",m:"flat",look:[.4,-.6]}:{e:"wide",m:"grin",look:[.8,-.4],brow:.6},who:"narrator",t});
+  if(t>tr) g+=chainsaw(HANDS.r[0]+40,HANDS.r[1]-10,.9,0,t);
+  if(t>h&&t<tr+.6) g+=pop5(420,560,vis(t,h),`<circle cx="420" cy="540" r="50" fill="${Y}" ${P5}/><path d="M402 590 L438 590 M406 606 L434 606" ${P5}/>`);
+  g+=pop5(760,620,vis(t,tr+1.5),ink(760,620,"TIMBER!",96,GRN,{stroke:true,r:-6}));
+  return g; }
+
+// H: today: safe C-sections, pain relief
+function shotH(t){ let g=floor(FL); const s=WF(6,"thank")-.1;
+  g+=`<rect x="600" y="560" width="380" height="${FL-560}" fill="#fff" ${P5}/><rect x="690" y="620" width="200" height="110" rx="10" fill="#a5d8ff" ${P5}/>`+ink(790,700,"H",80,INK,{});
+  g+=`<rect x="740" y="${FL-170}" width="100" height="170" fill="#ffd8a8" ${P5}/>`;
+  g+=pop5(790,900,vis(t,WF(6,"c-sections")),baby(790,900,1.2,t)+`<path d="M860 830 c-10 -20 -40 -10 -30 10 l30 30 l30 -30 c10 -20 -20 -30 -30 -10Z" fill="${RED}" stroke="${INK}" stroke-width="4" transform="translate(40 -60)"/>`);
+  g+=guy({x:280,y:FL,s:1.9,arms:poseAt(t,[[0,"present"],[s,"hips"]]),face:t<s?{e:"dot",m:"smile",look:[.7,-.3]}:{e:"shut",m:"smile"},who:"narrator",t,slump:t>s?.2:0});
+  g+=pop5(280,520,vis(t,s),ink(280,520,"phew.",70,INK,{r:-6}));
+  return g; }
+
+// I: chainsaw belongs in the forest
+function shotI(t){ let g=floor(FL); const fo=WF(7,"follow")-.1, fr=WF(7,"forest");
+  g+=tree(130,FL,1,0)+tree(950,FL,.9,0);
+  g+=guy({x:420,y:FL,s:1.8,arms:POSES.hold2,face:{e:"happy",m:"grin"},who:"narrator",t,hat:t>fo?"party":undefined});
+  g+=chainsaw(HANDS.r[0]+40,HANDS.r[1]-10,1,0,t);
+  g+=g5(720,FL-40,1,0,`<rect x="-120" y="-40" width="240" height="80" rx="40" fill="#8d5524" ${P5}/><ellipse cx="120" cy="0" rx="22" ry="40" fill="#e9d8a6" ${P5}/>`);
+  if(t>fr) for(let i=0;i<6;i++){ const q=((t*3+i/6)%1); g+=`<rect x="${700+Math.cos(i)*q*160}" y="${FL-120-q*200+q*q*260}" width="12" height="8" fill="#e9d8a6"/>`; }
+  g+=pop5(540,560,vis(t,fr,fo-.1),ink(540,560,"FOREST ✓",72,GRN,{hl:true}));
+  g+=pop5(540,1470,vis(t,fo),sign(540,1475,1,"FOLLOW FOR MORE",60,Y,-3));
+  return g; }
+
+const SHOTS=[{t:0,z:[1,1.06],c:[540,900]},{t:S(1)-.12,z:[1.06,1],c:[540,900]},{t:S(2)-.12,z:[1,1.05],c:[540,880]},{t:S(3)-.12,z:[1.08,1],c:[540,860]},
+  {t:S(4)-.12,z:[1,1.04],c:[540,880]},{t:S(5)-.12,z:[1,1.05],c:[540,900]},{t:S(6)-.12,z:[1.05,1],c:[540,900]},{t:S(7)-.12,z:[1,1.05],c:[540,900]}];
+const DRAW=[shotA,shotB,shotC,shotD,shotE,shotG,shotH,shotI];
+window.render=function(t){
+  const END=T.dur, loop=t>END-.5; const tt=loop?0.15:t;
+  let g=`<defs>${doodleDefs(t)}</defs>`+paper();
+  const i=loop?0:shotAt(tt,SHOTS);
+  g+=`<g transform="${loop?"translate(0 0)":cam5(tt,SHOTS,[[WF(5,"trees")+1.6,.8]])}"><g filter="url(#ink)">`+DRAW[i](tt)+`</g></g>`;
+  const hk=1-ease(prog(t,2.4,2.7)); g+=hook(loop?pop(prog(t,END-.5,END-.25)):hk*(1.1-.1*ease(prog(t,0,.3))));
+  g+=brand5()+caps5(t,1720)+progress5(t);
+  document.getElementById("s").innerHTML=g;
+};
+document.fonts.ready.then(()=>render(0));
+</script>
+</body></html>

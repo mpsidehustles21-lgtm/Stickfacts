@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>@font-face{font-family:Marker;src:url(../fonts/PermanentMarker-Regular.ttf)}@font-face{font-family:Hand;src:url(../fonts/PatrickHand-Regular.ttf)}
+html,body{margin:0;padding:0;background:#fbf8f0;overflow:hidden}svg{display:block}</style></head>
+<body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../lib.js"></script>
+<script src="../lib5.js"></script>
+<script>
+const FL=1380;
+const W=(i,j)=>T.segs[i].words[j][1];
+function hook(k){ if(k<=.01) return ""; return pop5(540,330,k, ink(540,300,"AVALANCHE",110,BLU,{stroke:true})+ink(540,420,"vs SNOWBALL",110,INK,{stroke:true,ul:RED})); }
+function bar(x,base,h,col,top,bot,k){ k=k===undefined?1:k; if(k<=.01) return ""; h=Math.max(0,h);
+  return pop5(x,base,k,`<path d="M${x-80} ${base} L${x-78} ${base-h} L${x+80} ${base-h-3} L${x+80} ${base}Z" fill="${col}" ${P5}/>`+(top?ink(x,base-h-34,top,64,INK,{stroke:true}):"")+ink(x,base+70,bot,46,INK,{})); }
+function snowball(x,y,r,t){ return g5(x,y,1,t*-200,`<circle r="${r}" fill="#fff" ${P5}/><path d="M${-r*.5} ${-r*.2} q${r*.3} ${-r*.3} ${r*.6} 0 M${-r*.2} ${r*.4} q${r*.3} ${r*.1} ${r*.5} ${-r*.2}" ${P5} stroke-width="4" fill="none"/>`); }
+function mountain(x,y,s){ return g5(x,y,s,0,`<path d="M-160 0 L0 -220 L160 0Z" fill="#dee2e6" ${P5}/><path d="M-54 -146 L0 -220 L54 -146 L26 -128 L0 -150 L-24 -126Z" fill="#fff" ${P5} stroke-width="5"/>`); }
+
+// A: two ways: avalanche vs snowball
+function shotA(t){ let g=floor(FL); const a=W(0,14)-.1, b=W(0,17)-.1;
+  g+=mountain(120,FL,.9);
+  g+=guy({x:270,y:FL,s:1.9,arms:poseAt(t,[[0,"idle"],[W(0,7),"present"],[a,"pointUp"]]),face:{e:"dot",m:"smile",look:[.6,-.3],brow:.4},who:"narrator",t});
+  g+=pop5(270,600,vis(t,a),sign(270,600,1,"AVALANCHE",60,"#a5d8ff",-4));
+  g+=guy({x:810,y:FL,s:1.9,arms:poseAt(t,[[0,"idle"],[b,"hold2"]]),face:{e:t<b?"dot":"happy",m:t<b?"flat":"grin",look:[-.6,-.2]},who:"sceptic",flip:true,t,talk:false});
+  if(t>b) g+=snowball(810,HANDS.l[1]-40,70*vis(t,b),0);
+  g+=pop5(810,600,vis(t,b),sign(810,600,1,"SNOWBALL",60,"#fff",4));
+  g+=pop5(540,900,vis(t,W(0,15)),ink(540,920,"VS",120,RED,{stroke:true,r:-8}));
+  return g; }
+
+// B: the three debts
+function shotB(t){ let g=floor(FL); const base=1150;
+  g+=bar(400,base,320,"#d0bfff","24%","CARD",vis(t,W(1,7)));
+  g+=bar(630,base,64,"#ffd8a8","18%","STORE",vis(t,W(1,12)));
+  g+=bar(860,base,480,"#b2f2bb","8%","CAR",vis(t,W(1,18)));
+  g+=pop5(400,base-160,vis(t,W(1,9)),ink(400,base-150,"$4,000",44,INK,{}))+pop5(630,base-200,vis(t,W(1,15)),ink(630,base-190,"$800",44,INK,{}))+pop5(860,base-240,vis(t,W(1,21)),ink(860,base-230,"$6,000",44,INK,{}));
+  g+=guy({x:150,y:FL,s:1.25,arms:poseAt(t,[[0,"idle"],[W(1,4),"up"],[W(1,7),"point"]]),face:{e:"wide",m:"o",look:[.8,-.5]},who:"narrator",t});
+  return g; }
+
+// C: $500 a month
+function shotC(t){ let g=floor(FL); const p=W(2,4)-.1;
+  g+=guy({x:330,y:FL,s:2.1,arms:poseAt(t,[[0,"thumb"],[p,"hold"]]),face:t<p?{e:"half",m:"smirk",look:[.8,0]}:{e:"dot",m:"smile",look:[.6,-.2]},who:"narrator",t});
+  if(t>p) g+=bag(HANDS.r[0]+40,HANDS.r[1]-40,1.2*(1+.15*pop(prog(t,p,p+.3))),"$500");
+  g+=pop5(800,700,vis(t,W(2,7)),calendar(800,700,1.4,"EVERY","MONTH",4));
+  const th=W(2,10); if(t>th) for(let i=0;i<4;i++){ const q=clamp((t-th-i*.15)/.8); if(q>0&&q<1) g+=bill(lerp(500,1000,q),lerp(900,1000,q)-Math.sin(q*Math.PI)*300,.9,q*400); }
+  return g; }
+
+// D: avalanche: highest interest first
+function shotD(t){ let g=floor(FL); const base=1150, hit=W(3,9)-.1, k=ease(prog(t,hit,E(3)+.2));
+  g+=mountain(300,470,.45)+ink(560,450,"AVALANCHE",70,BLU,{stroke:true});
+  g+=bar(430,base,320-150*k,"#d0bfff","24%","CARD")+bar(650,base,64,"#ffd8a8","18%","STORE")+bar(870,base,480,"#b2f2bb","8%","CAR");
+  g+=guy({x:160,y:FL,s:1.4,arms:poseAt(t,[[0,"point"],[hit,"throw"],[hit+.5,"hold"],[hit+.8,"throw"]]),face:{e:"dot",m:"grin",look:[.8,-.4],brow:.5},who:"narrator",t});
+  for(let i=0;i<5;i++){ const q=clamp((t-hit-i*.3)/.6); if(q>0&&q<1) g+=coin(lerp(260,430,q),lerp(1080,base-320+150*k,q)-Math.sin(q*Math.PI)*260,.55,q*700); }
+  g+=pop5(430,760,vis(t,W(3,11)),arrow(300,780,400,base-330,RED,1)+ink(260,760,"HIGHEST %",50,RED,{hl:true,r:-6}));
+  return g; }
+
+// E: snowball: smallest balance first
+function shotE(t){ let g=floor(FL); const base=1150, go=W(4,5)-.1, hit=W(4,8);
+  g+=ink(420,480,"SNOWBALL",76,INK,{stroke:true,ul:BLU});
+  const gone=vis(t,hit), rk=ease(prog(t,go,hit));
+  g+=bar(470,base,64*(1-gone),"#ffd8a8",gone<.5?"$800":"","STORE")+bar(690,base,320,"#d0bfff","$4,000","CARD")+bar(900,base,480,"#b2f2bb","$6,000","CAR");
+  g+=guy({x:150,y:FL,s:1.4,arms:poseAt(t,[[0,"present"],[go,"point"],[hit+.1,"cheer"]]),face:{e:t>hit?"happy":"dot",m:t>hit?"grin":"smile",look:[.8,-.2]},who:"sceptic",t,talk:false,legs:t>hit&&t<hit+.5?"jump":"stand"});
+  const r=lerp(30,90,rk); g+=snowball(lerp(250,470,rk),base-r,r,t>go?t:0);
+  g+=pop5(470,1000,vis(t,hit),ink(470,1010,"POOF!",80,RED,{stroke:true,r:-8}));
+  g+=pop5(420,580,vis(t,W(4,7)),ink(420,590,"smallest first",50,INK,{hl:true}));
+  return g; }
+
+// F: the race: both done in ~2 years, avalanche saves ~$50
+function shotF(t){ let g=floor(FL); const st=S(5), arr=W(5,10)-.1, rk=ease(prog(t,st,arr)), sv=W(5,14)-.1, done=t>arr;
+  g+=`<path d="M60 ${FL} L60 440 M1020 ${FL} L1020 440" ${P5}/>`+`<path d="M60 440 Q540 480 1020 440 L1020 530 Q540 570 60 530Z" fill="${Y}" ${P5}/>`+ink(540,510,"DEBT FREE",64,INK,{});
+  const leg=done?"stand":"run";
+  g+=guy({x:lerp(-120,330,rk),y:FL,s:1.4,arms:done?(t<sv?POSES.cheer:poseAt(t,[[sv,"hold"]])):POSES.throw,face:t<sv?{e:"happy",m:"grin",look:[.6,0]}:{e:"half",m:"smirk",look:[.8,0]},who:"narrator",t,legs:leg,lt:t*1.6});
+  g+=guy({x:lerp(-260,750,rk),y:FL,s:1.4,arms:done?(t<sv?POSES.cheer:POSES.shrug):POSES.throw,face:{e:done?"happy":"wide",m:done?(t<sv?"grin":"flat"):"o",look:[.6,0]},who:"sceptic",t,talk:false,legs:leg,lt:t*1.6+.5});
+  if(!done) g+=motion(lerp(-260,330,rk)-160,1100,90,-1,1);
+  if(t>sv) g+=coin(HANDS.r[0]+20,HANDS.r[1]-30,.7,0);
+  g+=pop5(540,680,vis(t,W(5,10)),ink(540,700,"~2 YEARS",90,GRN,{stroke:true,r:-4}));
+  g+=pop5(540,1500,vis(t,W(5,17)),ink(540,1510,"avalanche saves ~$50",62,RED,{hl:true,r:2}));
+  if(done&&t<sv) g+=confetti(t,arr,22);
+  return g; }
+
+// G: split screen: first win month 4 vs month 15
+function shotG(t){ let g=floor(FL); const m4=W(6,9), m15=W(6,13);
+  g+=`<path d="M540 380 L544 ${FL+60}" ${P5} stroke-dasharray="20 18"/>`;
+  g+=ink(270,420,"SNOWBALL",56,INK,{})+ink(810,420,"AVALANCHE",56,BLU,{});
+  const a=Math.max(1,Math.round(lerp(1,4,ease(prog(t,S(6)+.2,m4))))), b=Math.max(1,Math.round(lerp(1,15,ease(prog(t,W(6,10),m15)))));
+  g+=calendar(270,590,1.1,"MONTH",a,-3)+calendar(810,590,1.1,"MONTH",b,3);
+  const w1=t>m4; g+=guy({x:270,y:FL,s:1.3,arms:w1?POSES.cheer:POSES.idle,face:{e:w1?"happy":"dot",m:w1?"grin":"flat",look:[.3,-.6]},who:"sceptic",t,talk:false,legs:w1&&t<m4+.5?"jump":"stand"});
+  g+=pop5(270,1490,vis(t,m4),ink(270,1500,"1st DEBT GONE!",50,GRN,{hl:true,r:-4}));
+  if(w1) g+=confetti(t,m4,10);
+  const w2=t>m15; g+=guy({x:810,y:FL,s:1.3,arms:w2?POSES.up:POSES.crossed,face:w2?{e:"wide",m:"o"}:{e:"half",m:"flat",look:[-.6,-.6]},who:"narrator",t,flip:true});
+  if(t>W(6,10)&&!w2) g+=pop5(900,880,1,ink(900,880,"zzz...",46,GRY,{r:-8}));
+  return g; }
+
+// H: which one is for you
+function shotH(t){ let g=floor(FL); const q=W(7,6)-.1;
+  g+=pop5(540,560,vis(t,W(7,1),q),sign(540,560,1,"QUICK WINS = MOTIVATION",48,"#fff",-2));
+  g+=guy({x:270,y:FL,s:1.45,arms:poseAt(t,[[0,"idle"],[W(7,7)-.1,"pointUp"]]),face:{e:"dot",m:"smile",look:[.5,-.4],brow:.4},who:"narrator",t});
+  g+=guy({x:810,y:FL,s:1.45,arms:poseAt(t,[[0,"idle"],[W(7,10)-.1,"pointUp"]]),face:{e:"dot",m:"smile",look:[-.5,-.4]},who:"sceptic",flip:true,t,talk:false});
+  g+=pop5(270,660,vis(t,W(7,7)),bub5(270,660,"LOVE MATHS?",vis(t,W(7,7)),44,[20,80]));
+  g+=pop5(270,1500,vis(t,W(7,9)),ink(270,1510,"AVALANCHE",64,BLU,{stroke:true,r:-4}));
+  g+=pop5(810,660,vis(t,W(7,10)),bub5(810,660,"NEED A WIN?",vis(t,W(7,10)),44,[-20,80]));
+  g+=pop5(810,1500,vis(t,W(7,13)),ink(810,1510,"SNOWBALL",64,INK,{stroke:true,ul:BLU,r:4}));
+  return g; }
+
+// I: the only loser: minimums only
+function shotI(t){ let g=floor(FL); const x=W(8,8), fo=W(8,9)-.1;
+  g+=monster(540,820,1.4,.3+.3*Math.abs(Math.sin(t*6)),t,"MINIMUMS ONLY");
+  if(t>x){ const k=ease(prog(t,x,x+.35)); g+=`<path d="M380 ${660} L${lerp(380,700,k)} ${lerp(660,1000,k)}" stroke="${RED}" stroke-width="22" stroke-linecap="round"/>`+(k>.99?`<path d="M700 660 L${lerp(700,380,ease(prog(t,x+.35,x+.6)))} ${lerp(660,1000,ease(prog(t,x+.35,x+.6)))}" stroke="${RED}" stroke-width="22" stroke-linecap="round"/>`:""); }
+  g+=guy({x:170,y:FL,s:1.5,arms:poseAt(t,[[0,"point"],[fo,"wave"]]),face:{e:t>x?"happy":"dot",m:t>x?"grin":"frown",look:[.8,-.4]},who:"narrator",t});
+  g+=guy({x:910,y:FL,s:1.5,arms:poseAt(t,[[0,"point"],[fo,"thumb"]]),face:{e:t>x?"happy":"dot",m:t>x?"grin":"frown",look:[-.8,-.4]},who:"sceptic",flip:true,t,talk:false});
+  g+=pop5(540,1460,vis(t,fo),sign(540,1465,1,"FOLLOW FOR MORE",58,Y,-3));
+  return g; }
+
+const SHOTS=[{t:0,z:[1,1.05],c:[540,900]},{t:S(1)-.12,z:[1.05,1],c:[540,900]},{t:S(2)-.12,z:[1.1,1.18],c:[520,880]},{t:S(3)-.12,z:[1,1.05],c:[540,900]},
+  {t:S(4)-.12,z:[1.05,1],c:[540,900]},{t:S(5)-.12,z:[1,1.04],c:[540,920]},{t:S(6)-.12,z:[1.04,1],c:[540,900]},{t:S(7)-.12,z:[1,1.05],c:[540,900]},{t:S(8)-.12,z:[1.08,1],c:[540,900]}];
+const DRAW=[shotA,shotB,shotC,shotD,shotE,shotF,shotG,shotH,shotI];
+window.render=function(t){
+  const END=T.dur, loop=t>END-.5; const tt=loop?0.15:t;
+  let g=`<defs>${doodleDefs(t)}</defs>`+paper();
+  const i=loop?0:shotAt(tt,SHOTS);
+  g+=`<g transform="${loop?"translate(0 0)":cam5(tt,SHOTS,[[W(4,8),.6]])}"><g filter="url(#ink)">`+DRAW[i](tt)+`</g></g>`;
+  const hk=1-ease(prog(t,2.4,2.7)); g+=hook(loop?pop(prog(t,END-.5,END-.25)):hk*(1.1-.1*ease(prog(t,0,.3))));
+  g+=brand5()+caps5(t,1720)+progress5(t);
+  document.getElementById("s").innerHTML=g;
+};
+document.fonts.ready.then(()=>render(0));
+</script>
+</body></html>

@@ -1,0 +1,40 @@
+{
+ "mood": "mystery",
+ "seed": 11,
+ "music_vol": 0.1,
+ "lines": [
+  {
+   "say": "[surprised] Chainsaws were invented... for childbirth. Yep. Really.",
+   "cap": "Chainsaws were invented... for *childbirth*. Yep. *Really*."
+  },
+  {
+   "say": "Scotland, the seventeen eighties. Sometimes a baby got stuck, and a C-section back then was usually fatal for the mum.",
+   "cap": "Scotland, the *seventeen* *eighties*. Sometimes a baby got stuck, and a C-section back then was usually *fatal* for the mum."
+  },
+  {
+   "say": "So two doctors, John Aitken and James Jeffray, came up with a tiny hand-cranked saw... on a chain.",
+   "cap": "So two doctors, John Aitken and James Jeffray, came up with a tiny *hand-cranked* saw... on a *chain*."
+  },
+  {
+   "say": "It was used to widen the birth canal by cutting through part of the pelvis. [groan] With no anaesthetic, by the way.",
+   "cap": "It was used to widen the birth canal by cutting through part of the *pelvis*. With *no* *anaesthetic*, by the way.",
+   "pause": 0.1
+  },
+  {
+   "say": "Why a chain? Because it bends, so it can cut in tight spots a straight saw can't reach.",
+   "cap": "Why a chain? Because it *bends*, so it can cut in tight spots a straight saw *can't* reach."
+  },
+  {
+   "say": "And it took until the nineteen twenties for someone to go... hey, what about trees?",
+   "cap": "And it took until the *nineteen* *twenties* for someone to go... hey, what about *trees*?"
+  },
+  {
+   "say": "Today, safe C-sections and proper pain relief mean nobody needs one. [sigh] Thank goodness.",
+   "cap": "Today, safe *C-sections* and proper *pain* *relief* mean nobody needs one. Thank goodness."
+  },
+  {
+   "say": "So the next time you hear a chainsaw, be glad it's in the forest. Follow for more Stick Facts!",
+   "cap": "So the next time you hear a chainsaw, be glad it's in the *forest*. Follow for more *Stick* *Facts*!"
+  }
+ ]
+}
