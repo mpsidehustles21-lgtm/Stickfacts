@@ -1,0 +1,13 @@
+{
+ "mood": "mystery",
+ "seed": 7,
+ "music_vol": 0.1,
+ "lines": [
+  {"say": "A day on Venus is longer than its year.", "cap": "A *day* on Venus is longer than its *year*."},
+  {"say": "One spin takes two hundred and forty-three Earth days.", "cap": "One *spin* takes *243* Earth days."},
+  {"say": "One lap round the Sun? Just two hundred and twenty-five.", "cap": "One *lap* round the Sun? Just *225*."},
+  {"say": "[surprised] And it spins backwards, so the Sun rises in the west.", "cap": "And it spins *backwards*, so the Sun rises in the *west*."},
+  {"say": "You'd have a birthday before your first day even ended.", "cap": "You'd have a *birthday* before your first day even *ended*."},
+  {"say": "Follow for more weird space facts.", "cap": "*Follow* for more weird space facts."}
+ ]
+}

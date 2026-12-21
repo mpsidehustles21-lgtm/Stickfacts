@@ -150,10 +150,10 @@ function cam5(t,shots,shake){ const i=shotAt(t,shots), s=shots[i], e=i+1<shots.l
 function brand5(){ return `<g transform="rotate(-2 540 140)"><rect x="372" y="104" width="336" height="72" rx="14" fill="${Y}" ${P5}/><text x="540" y="156" text-anchor="middle" ${MK} font-size="40" fill="${INK}">STICK FACTS</text></g>`; }
 function progress5(t){ const k=clamp(t/(T.dur||1)); return `<path d="M30 1890 L${30+1020*k} 1888" stroke="${INK}" stroke-width="10" stroke-linecap="round"/>`+g5(30+1020*k,1888,1,-35,`<path d="M0 0 L14 -10 L60 -10 L60 10 L14 10Z" fill="${Y}" ${P5} stroke-width="4"/>`); }
 // word-by-word handwritten captions; *starred* words get a yellow highlighter
-function caps5(t,y){ y=y||1660; const fs=70;
+function caps5(t,y){ y=window.CAP_Y||y||1660; const fs=window.CAP_FS||70, cw=window.CAP_WORDS||99, cc=window.CAP_CHARS||19;
   for(const sg of (T.segs||[])){ if(t<sg.start-.05||t>sg.end+.3) continue;
     const W=sg.words, chunks=[]; let cur=[];
-    for(const w of W){ const txt=cur.map(x=>x[0]).join(" "); if(cur.length&&(txt+" "+w[0]).replace(/\*/g,"").length>19){chunks.push(cur);cur=[];} cur.push(w); } if(cur.length) chunks.push(cur);
+    for(const w of W){ const txt=cur.map(x=>x[0]).join(" "); if(cur.length&&(cur.length>=cw||(txt+" "+w[0]).replace(/\*/g,"").length>cc)){chunks.push(cur);cur=[];} cur.push(w); } if(cur.length) chunks.push(cur);
     let ch=chunks[0]; for(const c of chunks) if(t>=c[0][1]-.05) ch=c;
     const sp=fs*.32, ws=ch.map(w=>tw(w[0],fs)), tot=ws.reduce((a,b)=>a+b,0)+sp*(ch.length-1); let x=540-tot/2, g="";
     const k=pop(prog(t,ch[0][1]-.05,ch[0][1]+.12));
