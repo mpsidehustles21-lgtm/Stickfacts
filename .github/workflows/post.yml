@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: poster
   cancel-in-progress: false
@@ -79,7 +80,7 @@ jobs:
       - name: Start the next run if posts are still queued
         if: always()
         env:
-          GH_TOKEN: ${{ secrets.GH_SECRETS_PAT }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           left=$(for f in posts/*.json; do case $f in *.result.json|*stats.json) continue;; esac; [ -e "${f%.json}.result.json" ] || echo x; done | wc -l)
           echo "queued posts left: $left"
