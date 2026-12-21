@@ -60,3 +60,4 @@ Owner-reported numbers until the stats connection is set up. Newest first.
 
 ## 2026-12-20 ~13:40 UTC: subscriber count
 - YouTube subscribers: 3 (owner, from Studio). Goal is 1,000. Ask the owner for an update every few days and log it here.
+- 2026-12-21 (owner): YouTube back to ~100 views on the morning Short (1% Better Every Day, posted ~03:55 UTC) after the stall. First Short with the hook rule, follow ask, cross-promo caption and synthetic label off.
