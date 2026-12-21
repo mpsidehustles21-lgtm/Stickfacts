@@ -13,12 +13,26 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Wait for a post due in the next 100 minutes (GitHub's timer often runs late)
+      - name: Post due videos
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          TT_CLIENT_KEY: ${{ secrets.TT_CLIENT_KEY }}
+          TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
+          TT_REFRESH_TOKEN: ${{ secrets.TT_REFRESH_TOKEN }}
+          TT_PRIVACY: ${{ vars.TT_PRIVACY }}
+        run: python uploader/post.py
+      - name: Wait for the next queued post (up to 5.5 h; GitHub's timer is unreliable)
         run: |
           python - <<'PY'
           import glob, json, os, time, datetime as d
@@ -27,12 +41,12 @@ jobs:
               if f.endswith((".result.json", "stats.json")) or os.path.exists(f[:-5] + ".result.json"): continue
               try: t = d.datetime.fromisoformat(json.load(open(f))["time"].replace("Z", "+00:00"))
               except Exception: continue
-              if now < t <= now + d.timedelta(minutes=100): due.append(t)
+              if t > now: due.append(t)
           if due:
-              w = (min(due) - now).total_seconds() + 20
-              print(f"waiting {w/60:.0f} min for {min(due)}"); time.sleep(w)
+              w = min((min(due) - now).total_seconds() + 20, 330 * 60)
+              print(f"waiting {w/60:.0f} min (next post {min(due)})"); time.sleep(w)
           PY
-      - name: Post due videos
+      - name: Post videos that came due while waiting
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -62,3 +76,11 @@ jobs:
           git config user.email "noreply@users.noreply.github.com"
           git add posts
           git diff --cached --quiet || (git commit -m "Record posting results" && git pull --rebase -q && git push)
+      - name: Start the next run if posts are still queued
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GH_SECRETS_PAT }}
+        run: |
+          left=$(for f in posts/*.json; do case $f in *.result.json|*stats.json) continue;; esac; [ -e "${f%.json}.result.json" ] || echo x; done | wc -l)
+          echo "queued posts left: $left"
+          if [ "$left" -gt 0 ] && [ -n "$GH_TOKEN" ]; then gh workflow run post.yml --repo "$GITHUB_REPOSITORY" --ref main; fi
