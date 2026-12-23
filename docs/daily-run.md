@@ -35,6 +35,11 @@ The channel owner asked for this: **make 3 new Shorts every day (early morning, 
   3. Share prompt instead of a generic line at the end: "Send this to someone who..." tied to the fact (TikTok and Instagram push videos that get shared).
   4. Aim for 20-28 s; cut any line that doesn't add to the hook or the payoff.
   5. TikTok captions: 1-2 short sentences + question + cross-promo line + 3-4 hashtags (no long paragraph).
+- **First-frame rules (YouTube 28 days, 2026-12-23: 56.4% swiped away, 43.6% stayed)**:
+  1. Frame 0 must be sharp: the first shot never whip-blurs in (fixed in lib7.js `run7`; check frame 0 in the contact sheet).
+  2. Frame 0 shows the fact's payoff picture, not a set-up (the black blade and the birds, not white blades; the diver at the bottom, not the boat on top).
+  3. Main character big and close in the first shot (at least a third of the frame height), with motion from frame 0.
+  4. Voice and a sound effect start at 0.0 s; no silent lead-in.
 - **No AI backgrounds** any more (`tools/bg.py` is retired for videos): everything is drawn in SVG on paper.
 - **Scene** `scene.html` (fonts @font-face + `../lib.js` + `../lib5.js` + `../lib6.js`): one shot function per line (or per beat), listed in `SHOTS` with hard cuts and a slow push/pan; `doodleDefs(t)`, `paper()`, drawing inside `<g filter="url(#ink)">`, then `hook()` title on frame 1 and the last 0.5 s (loop), `brand5()`, `caps5(t,1720)`, `progress5(t)`. Characters act out every line (`guy()` with `poseAt`, `legs`, faces); props, arrows, labels (`ink()`), monster, money, calendars, signs. Use word times `T.segs[i].words[j][1]` to land actions on the spoken word.
 - **Sound**: `cues.json` with effects on every action/joke (pop, whoosh, boing, ding, tick, thud, chomp, cash, scribble, slide_up, slide_down, sparkle); `python3 ../tools/mix.py` -> `mix.wav`.

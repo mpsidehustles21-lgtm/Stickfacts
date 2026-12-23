@@ -30,7 +30,7 @@ function run7(t,shots,hookSvg,hookEnd){
   let i=0; shots.forEach((s,j)=>{ if(t>=s.t) i=j; }); const s=shots[i], next=shots[i+1];
   const cam=cam6(t,s.cam); const lt=t-s.t;
   const pk=1+.035*(1-ease(prog(t,s.t,s.t+.22))); cam.z*=pk;
-  const wIn=s.tr==="cut"?0:1-clamp(lt/.16), wOut=next&&next.tr!=="cut"?clamp((t-(next.t-.12))/.12):0, wk=Math.max(wIn,wOut);
+  const wIn=(s.tr==="cut"||i===0)?0:1-clamp(lt/.16), wOut=next&&next.tr!=="cut"?clamp((t-(next.t-.12))/.12):0, wk=Math.max(wIn,wOut);
   const dx=wOut>0?-wOut*260:wIn*260;
   const d=s.draw(t,lt,cam)||{};
   let g=`<defs>${doodleDefs(t)}${filters6()}${defs7()}</defs>`;
