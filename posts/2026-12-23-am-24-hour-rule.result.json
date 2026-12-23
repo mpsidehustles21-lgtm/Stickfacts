@@ -1,0 +1,21 @@
+{
+ "youtube": {
+  "ok": true,
+  "at": "2026-12-23T03:35:20.069243+00:00",
+  "id": "VZyFiS5pmfk",
+  "url": "https://youtube.com/shorts/VZyFiS5pmfk",
+  "privacy": "public"
+ },
+ "instagram": {
+  "ok": true,
+  "at": "2026-12-23T03:35:20.069243+00:00",
+  "id": "18263620096307994"
+ },
+ "tiktok": {
+  "ok": true,
+  "at": "2026-12-23T03:35:20.069243+00:00",
+  "mode": "inbox_draft",
+  "publish_id": "v_inbox_file~v2.7722338070854649877",
+  "note": "Open TikTok inbox notification to finish posting; paste the caption from posts/*.json"
+ }
+}
