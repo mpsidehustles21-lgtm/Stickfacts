@@ -11,7 +11,7 @@
 | Thu 24 | ~~20-20-20 eye rule (useful)~~ made | ~~Atom vs football stadium~~ made | ~~1 in 200 men from Genghis Khan~~ made |
 | Fri 25 | Free trials that bank on you forgetting (useful) | Green sea turtles bounce back | First mobile phone call (1973) |
 | Sat 26 | Seizure first aid (useful) | Acacia trees warn each other | Marie Curie's 2 Nobels |
-| Sat 26 long-form (16:30 owner time) | "25 Facts That Sound Fake But Are True (Part 2)" from the owner's checked list | | |
+| Sat 26 long-form (16:30 owner time) | "25 Weird Animal Facts That Sound Fake (But Are True)" from the list below (owner, 2026-12-23: weird animal facts are trending) | | |
 If a fact fails its check, swap in another from the checked lists and say so in the summary.
 **Every day = 1 useful + 2 "wow" (owner, 2026-12-19: "Remember to factor in useful facts").** Useful picks for the days whose owner ideas are all "wow": Tue 22 = the Rule of 72 (divide 72 by the interest rate = years to double your money); Wed 23 = the 24-hour rule against impulse buys; Thu 24 = the 20-20-20 rule for eye strain (every 20 min look 20 ft / 6 m away for 20 s); Fri 25 = how free trials make money from people who forget to cancel (set a reminder the day you sign up). Fill any remaining slot with a "wow" fact from the owner's checked list below.
 - (owner's idea) **Avalanche vs snowball: 2 ways to pay off debt** (follow-up to the debt-trap video, "Part 2"). Avalanche = pay extra on the highest-interest debt first; snowball = pay extra on the smallest balance first. Worked example (simulated): $4,000 card at 24% (min $100), $800 store card at 18% (min $30), $6,000 loan at 8% (min $150), $500 a month in total. Both are debt-free in 25 months; avalanche pays about $1,490 interest vs about $1,540 for snowball (saves ~$50), but snowball clears its first debt in month 4 vs month 15 for avalanche. Message: avalanche saves the most money, snowball gives quick wins that keep people going (research, e.g. a 2012 Kellogg School study, found paying off small accounts first helps people stick with it). Narrator = avalanche, sceptic = snowball; the two race. Educational only, no financial advice.
@@ -79,3 +79,26 @@ DO NOT USE (false or unprovable): "armadillos are bulletproof" (bullets have ric
 - Wombats poop cubes
 - You can't hum while holding your nose
 - Your stomach lining renews every few days
+
+
+## Weird animal facts (owner, 2026-12-23: "weird animal facts #shorts" is trending in YouTube Studio; our top Shorts are animals: octopus 1.2K, otters 985, owls 869)
+From Friday 25 Dec, at least one of the 2 daily "wow" Shorts is a weird animal fact, numbered "Weird Animal Fact #N". Title has "weird animal fact" or the animal name first; tags #animals #weirdanimalfacts #animalfacts #shorts. Check each fact again before making it.
+- The vampire squid is not a squid and doesn't drink blood: it eats "marine snow" (drifting dead bits) and turns itself inside out when scared.
+- A shrimp's heart is in its head.
+- Koalas have fingerprints so close to ours they could confuse a crime scene.
+- Flamingos are born grey; they turn pink from the pigments in what they eat.
+- Butterflies taste with their feet.
+- Starfish have no brain and no blood (seawater is pumped round instead).
+- Crows remember human faces and can hold a grudge for years (University of Washington mask study).
+- Greenland sharks may live about 400 years (estimate 272-512), the longest-living vertebrate known.
+- One jellyfish (Turritopsis dohrnii) can turn back into its baby (polyp) stage, "the immortal jellyfish".
+- The pistol shrimp snaps a bubble that briefly reaches about 4,700 C, close to the surface of the Sun.
+- A mantis shrimp punch is fast enough to crack aquarium glass.
+- Platypuses glow blue-green under UV light (2020 study).
+- Elephants are the only mammal that can't jump.
+- Giraffes have 7 neck bones, the same number as us.
+- Hummingbirds can fly backwards.
+- Tardigrades survived 10 days in open space (2007 FOTON-M3 test).
+- Sloths can hold their breath for about 40 minutes.
+- Honeybees dance to tell each other where the food is.
+- Axolotls can regrow legs and even parts of their heart and brain.
