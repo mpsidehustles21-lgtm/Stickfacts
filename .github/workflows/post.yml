@@ -76,7 +76,9 @@ jobs:
           TT_CLIENT_SECRET: ${{ secrets.TT_CLIENT_SECRET }}
           TT_REFRESH_TOKEN: ${{ secrets.TT_REFRESH_TOKEN }}
           TT_PRIVACY: ${{ vars.TT_PRIVACY }}
-        run: python uploader/post.py
+        run: |
+          git pull --rebase -q origin main || true
+          python uploader/post.py
       - name: Keep the newest TikTok token (2) in the repository secret
         if: always()
         env:
