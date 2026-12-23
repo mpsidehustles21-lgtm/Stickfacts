@@ -29,6 +29,12 @@ The channel owner asked for this: **make 3 new Shorts every day (early morning, 
   2. One two-parter a day: the early Short ends on a real cliffhanger ("...but that's not the weird part. Part 2 at 4 pm, follow so you don't miss it"), the afternoon Short is Part 2 and opens with a 2-second recap. Captions say "Part 1/2" and "Part 2/2".
   3. Spoken comment prompt before the follow ask: a simple either/or question ("Would you swim sideways or fight it? Comment.") so people comment, which pushes reach.
   4. The follow ask gives a reason ("Follow for a weird fact every morning"), never just "follow for more".
+- **View rules (stats 2026-12-23: wow facts 740-1,110 YT views, plain money tips 450; TikTok flat at 120-190 with 0 shares ever; long-form 21 views)**:
+  1. Write useful facts as a surprise: lead with the result or a number, not the tip's name (e.g. "Your money doubles without you doing anything", not "The Rule of 72").
+  2. Titles: a short claim with a number or a twist that people want to check, max ~50 characters, at most one emoji.
+  3. Share prompt instead of a generic line at the end: "Send this to someone who..." tied to the fact (TikTok and Instagram push videos that get shared).
+  4. Aim for 20-28 s; cut any line that doesn't add to the hook or the payoff.
+  5. TikTok captions: 1-2 short sentences + question + cross-promo line + 3-4 hashtags (no long paragraph).
 - **No AI backgrounds** any more (`tools/bg.py` is retired for videos): everything is drawn in SVG on paper.
 - **Scene** `scene.html` (fonts @font-face + `../lib.js` + `../lib5.js` + `../lib6.js`): one shot function per line (or per beat), listed in `SHOTS` with hard cuts and a slow push/pan; `doodleDefs(t)`, `paper()`, drawing inside `<g filter="url(#ink)">`, then `hook()` title on frame 1 and the last 0.5 s (loop), `brand5()`, `caps5(t,1720)`, `progress5(t)`. Characters act out every line (`guy()` with `poseAt`, `legs`, faces); props, arrows, labels (`ink()`), monster, money, calendars, signs. Use word times `T.segs[i].words[j][1]` to land actions on the spoken word.
 - **Sound**: `cues.json` with effects on every action/joke (pop, whoosh, boing, ding, tick, thud, chomp, cash, scribble, slide_up, slide_down, sparkle); `python3 ../tools/mix.py` -> `mix.wav`.
