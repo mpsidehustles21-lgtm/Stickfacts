@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T19:37:20.660428+00:00",
+ "updated": "2026-12-23T01:08:16.615191+00:00",
  "videos": [
   {
    "post": "2026-12-17-pm-sea-otters",
@@ -154,7 +154,7 @@
    "youtube_id": "77Lx859beDg",
    "instagram_id": "18088604621448284",
    "youtube": {
-    "viewCount": 1111,
+    "viewCount": 1112,
     "likeCount": 4,
     "favoriteCount": 0,
     "commentCount": 0
@@ -171,8 +171,8 @@
    "youtube_id": "VVMsRkNOK88",
    "instagram_id": "18037858613875343",
    "youtube": {
-    "viewCount": 1013,
-    "likeCount": 10,
+    "viewCount": 1014,
+    "likeCount": 11,
     "favoriteCount": 0,
     "commentCount": 1
    },
@@ -188,7 +188,7 @@
    "youtube_id": "mepSZnkctkU",
    "instagram_id": "18126638047958323",
    "youtube": {
-    "viewCount": 862,
+    "viewCount": 869,
     "likeCount": 5,
     "favoriteCount": 0,
     "commentCount": 0
@@ -205,7 +205,7 @@
    "youtube_id": "b4pxnOV2KVU",
    "instagram_id": "18113086289362310",
    "youtube": {
-    "viewCount": 443,
+    "viewCount": 451,
     "likeCount": 2,
     "favoriteCount": 0,
     "commentCount": 0
@@ -222,7 +222,7 @@
    "youtube_id": "pVGIdYxfDiQ",
    "instagram_id": "18103735205652358",
    "youtube": {
-    "viewCount": 801,
+    "viewCount": 813,
     "likeCount": 8,
     "favoriteCount": 0,
     "commentCount": 0
@@ -239,7 +239,7 @@
    "youtube_id": "g4kOmXEPkAo",
    "instagram_id": "18047182628894208",
    "youtube": {
-    "viewCount": 729,
+    "viewCount": 738,
     "likeCount": 9,
     "favoriteCount": 0,
     "commentCount": 0
@@ -267,7 +267,7 @@
    "youtube_id": "g4kOmXEPkAo",
    "title": "Who Took the First Pee on the Moon? \ud83c\udf15 #shorts",
    "published": "2026-12-22T14:05:40Z",
-   "viewCount": 729,
+   "viewCount": 738,
    "likeCount": 9,
    "favoriteCount": 0,
    "commentCount": 0
@@ -276,7 +276,7 @@
    "youtube_id": "pVGIdYxfDiQ",
    "title": "We Mapped Mars Better Than Our Own Ocean Floor #shorts",
    "published": "2026-12-22T08:35:43Z",
-   "viewCount": 801,
+   "viewCount": 813,
    "likeCount": 8,
    "favoriteCount": 0,
    "commentCount": 0
@@ -285,7 +285,7 @@
    "youtube_id": "b4pxnOV2KVU",
    "title": "The Rule of 72: When Will Your Money Double? #shorts",
    "published": "2026-12-22T03:05:48Z",
-   "viewCount": 443,
+   "viewCount": 450,
    "likeCount": 2,
    "favoriteCount": 0,
    "commentCount": 0
@@ -294,7 +294,7 @@
    "youtube_id": "mepSZnkctkU",
    "title": "Owls Don't Have Eyeballs \ud83e\udd89 #shorts",
    "published": "2026-12-21T14:56:34Z",
-   "viewCount": 862,
+   "viewCount": 869,
    "likeCount": 5,
    "favoriteCount": 0,
    "commentCount": 0
@@ -303,8 +303,8 @@
    "youtube_id": "VVMsRkNOK88",
    "title": "One Black Blade Cut Bird Deaths by 70% #shorts",
    "published": "2026-12-21T09:41:11Z",
-   "viewCount": 1013,
-   "likeCount": 10,
+   "viewCount": 1014,
+   "likeCount": 11,
    "favoriteCount": 0,
    "commentCount": 1
   },
@@ -312,7 +312,7 @@
    "youtube_id": "77Lx859beDg",
    "title": "1% Better Every Day = 37x Better in a Year #shorts",
    "published": "2026-12-21T03:53:11Z",
-   "viewCount": 1111,
+   "viewCount": 1112,
    "likeCount": 4,
    "favoriteCount": 0,
    "commentCount": 0
@@ -428,147 +428,147 @@
  ],
  "tiktok_recent": [
   {
-   "id": "7722132462805060871",
-   "like_count": 5,
    "share_count": 0,
    "title": "Neil Armstrong took the first step on the Moon, and Buzz Aldrin has said he took",
-   "view_count": 118,
+   "view_count": 123,
    "comment_count": 0,
+   "id": "7722132462805060871",
+   "like_count": 5,
    "created": "2026-12-22T14:18:13+00:00"
   },
   {
-   "comment_count": 1,
    "id": "7722064533455637768",
    "like_count": 5,
    "share_count": 0,
    "title": "The whole of Mars has been mapped at about 5 metres per pixel. Most of Earth's o",
-   "view_count": 152,
+   "view_count": 153,
+   "comment_count": 1,
    "created": "2026-12-22T09:54:38+00:00"
   },
   {
+   "id": "7721963393703300359",
+   "like_count": 6,
    "share_count": 0,
    "title": "Divide 72 by the yearly interest rate and you get roughly how many years it take",
    "view_count": 141,
    "comment_count": 0,
-   "id": "7721963393703300359",
-   "like_count": 6,
    "created": "2026-12-22T03:22:07+00:00"
   },
   {
+   "like_count": 12,
+   "share_count": 0,
    "title": "Owls don't have eyeballs: their eyes are long tubes held in place by a ring of b",
    "view_count": 160,
    "comment_count": 0,
    "id": "7721779129426775303",
-   "like_count": 12,
-   "share_count": 0,
    "created": "2026-12-21T15:26:57+00:00"
   },
   {
+   "id": "7721690836026543366",
    "like_count": 9,
    "share_count": 0,
    "title": "In a trial at a wind farm in Norway, researchers painted one of the three blades",
    "view_count": 172,
    "comment_count": 0,
-   "id": "7721690836026543366",
    "created": "2026-12-21T09:44:17+00:00"
   },
   {
-   "view_count": 142,
    "comment_count": 0,
    "id": "7721604122406898962",
    "like_count": 6,
    "share_count": 0,
    "title": "Get 1% better every day and, on paper, you're about 37 times better after a year",
+   "view_count": 142,
    "created": "2026-12-21T04:07:58+00:00"
   },
   {
+   "view_count": 140,
    "comment_count": 0,
    "id": "7721379807245667592",
    "like_count": 13,
    "share_count": 0,
    "title": "The oldest shark scales are about 450 million years old. The first trees showed ",
-   "view_count": 140,
    "created": "2026-12-20T13:37:19+00:00"
   },
   {
+   "id": "7721299019078651154",
+   "like_count": 8,
    "share_count": 0,
    "title": "In the late 1700s, two Scottish doctors, John Aitken and James Jeffray, came up ",
    "view_count": 162,
    "comment_count": 0,
-   "id": "7721299019078651154",
-   "like_count": 8,
    "created": "2026-12-20T08:24:00+00:00"
   },
   {
+   "id": "7721221382591302964",
+   "like_count": 8,
    "share_count": 0,
    "title": "Two ways to pay off debt: the avalanche (extra money to the highest interest fir",
    "view_count": 152,
    "comment_count": 0,
-   "id": "7721221382591302964",
-   "like_count": 8,
    "created": "2026-12-20T03:22:41+00:00"
   },
   {
+   "view_count": 154,
+   "comment_count": 0,
    "id": "7721095893058866450",
    "like_count": 6,
    "share_count": 0,
    "title": "Pay only the minimum on a $5,000 credit card at about 22% interest and it can ta",
-   "view_count": 154,
-   "comment_count": 0,
    "created": "2026-12-19T19:15:41+00:00"
   },
   {
-   "id": "7720930962397236498",
-   "like_count": 5,
    "share_count": 0,
    "title": "For a few days in July 2011, Apple had more cash than the U.S. government! Durin",
    "view_count": 143,
    "comment_count": 0,
+   "id": "7720930962397236498",
+   "like_count": 5,
    "created": "2026-12-19T08:35:37+00:00"
   },
   {
-   "title": "T. Rex lived closer in time to you than to the Stegosaurus! Stegosaurus died out",
    "view_count": 194,
    "comment_count": 0,
    "id": "7720851255211576583",
    "like_count": 3,
    "share_count": 0,
+   "title": "T. Rex lived closer in time to you than to the Stegosaurus! Stegosaurus died out",
    "created": "2026-12-19T03:26:24+00:00"
   },
   {
-   "view_count": 150,
    "comment_count": 0,
    "id": "7720696092391656710",
    "like_count": 5,
    "share_count": 0,
    "title": "Wombats really do poop cubes! Their gut walls stretch differently and squeeze it",
+   "view_count": 150,
    "created": "2026-12-18T17:24:19+00:00"
   },
   {
-   "share_count": 0,
-   "title": "The Great Pyramid was built around 2560 BC. Cleopatra lived around 69 BC, about ",
-   "view_count": 169,
    "comment_count": 0,
    "id": "7720530862365773074",
    "like_count": 10,
+   "share_count": 0,
+   "title": "The Great Pyramid was built around 2560 BC. Cleopatra lived around 69 BC, about ",
+   "view_count": 169,
    "created": "2026-12-18T06:43:12+00:00"
   },
   {
-   "like_count": 14,
-   "share_count": 0,
-   "title": "Sea otters hold hands while they sleep so they don't drift apart \ud83e\udda6\ud83d\udca4 They also wr",
    "view_count": 134,
    "comment_count": 0,
    "id": "7720347550166813959",
+   "like_count": 14,
+   "share_count": 0,
+   "title": "Sea otters hold hands while they sleep so they don't drift apart \ud83e\udda6\ud83d\udca4 They also wr",
    "created": "2026-12-17T18:51:36+00:00"
   },
   {
-   "like_count": 11,
-   "share_count": 0,
    "title": "The Shortest War in History Lasted 38 Minutes \u23f1\ufe0f Britain vs Zanzibar, 1896. The ",
    "view_count": 140,
    "comment_count": 0,
    "id": "7720197241679465735",
+   "like_count": 11,
+   "share_count": 0,
    "created": "2026-12-17T09:08:13+00:00"
   },
   {
