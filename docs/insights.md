@@ -62,3 +62,5 @@ Owner-reported numbers until the stats connection is set up. Newest first.
 - YouTube subscribers: 3 (owner, from Studio). Goal is 1,000. Ask the owner for an update every few days and log it here.
 - 2026-12-21 (owner): YouTube back to ~100 views on the morning Short (1% Better Every Day, posted ~03:55 UTC) after the stall. First Short with the hook rule, follow ask, cross-promo caption and synthetic label off.
 - 2026-12-21 07:00 UTC (stats.json): 1% Better Every Day = 791 YT views + 4 likes in ~3 h (stalled Shorts before it: 1-7 views). IG 5 likes. Keep the hook rule.
+
+- 2026-12-24: "20-20-20 rule" (sharp first frame, eye-health tip asking "Are you reading this on a screen right now?") got 341 TikTok views + 14 likes in ~6 h, the first TikTok past ~170. The owner posted it the usual way (caption only, no sound), so the video itself made the difference. Earlier TikToks: 124-172 each. Same day it had only 5 YouTube views at 5.5 h (others had hundreds); recheck.
