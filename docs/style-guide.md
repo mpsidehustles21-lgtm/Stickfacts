@@ -31,7 +31,7 @@ The owner may update these rules to grow views and followers; the one fixed poin
 
 ## Narration: a real person talking
 - Write like you talk: informal, contractions, a little sarcastic and dry where it fits ("Great plan."), short jokes, rhetorical questions.
-- Voice: Chatterbox Turbo with the cloned **puck** reference voice (`engine/voices/ref_puck.wav`), the owner's pick on 2026-12-19 and the default in `tools/cb_lines.py`. Do not switch voices. Use its emotion tags sparingly, 1–3 per video, where a person would really do it: `[sarcastic]`, `[chuckle]`, `[sigh]`, `[surprised]`, `[gasp]`, `[laugh]`, `[groan]`.
+- Voice (owner, from 2026-12-25): voice D "British storyteller" (standard Chatterbox with exaggeration, `engine/voices/ref_storyteller.wav`), the default in `tools/cb_lines.py`. Earlier (2026-12-19 to 24 Dec): Chatterbox Turbo with the cloned **puck** reference voice (`engine/voices/ref_puck.wav`), the owner's pick on 2026-12-19 and the default in `tools/cb_lines.py`. Do not switch voices. Use its emotion tags sparingly, 1–3 per video, where a person would really do it: `[sarcastic]`, `[chuckle]`, `[sigh]`, `[surprised]`, `[gasp]`, `[laugh]`, `[groan]`.
 - Vary rhythm: mix long and short lines, use "..." for a natural beat, pauses between thoughts (voice.py varies the gaps), not after every sentence.
 - Never: robotic or monotone delivery, advert voice, dramatic documentary voice, background chatter, extra character voices.
 

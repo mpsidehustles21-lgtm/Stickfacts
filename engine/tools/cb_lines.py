@@ -10,7 +10,7 @@ sc = json.load(open("script.json"))
 ref = sc.get("ref") or (None if sc.get("voice") == "builtin" else os.path.join(here, "..", "voices", "ref_puck.wav"))
 # "cb":"std" = standard Chatterbox with exaggeration (owner's pick 2026-12-24: voice D "British storyteller",
 # ref voices/ref_storyteller.wav, exaggeration .75, cfg .4). Emotion tags are Turbo-only, so they are stripped.
-STD = sc.get("cb") == "std"
+STD = sc.get("cb", "std") == "std"   # default from 2026-12-25 (owner); "cb":"turbo" = old puck voice
 if STD:
     from chatterbox.tts import ChatterboxTTS
     m = ChatterboxTTS.from_pretrained(device="cpu")
