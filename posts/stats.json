@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T09:35:20.322350+00:00",
+ "updated": "2026-12-24T15:05:20.456956+00:00",
  "videos": [
   {
    "post": "2026-12-17-pm-sea-otters",
@@ -171,7 +171,7 @@
    "youtube_id": "VVMsRkNOK88",
    "instagram_id": "18037858613875343",
    "youtube": {
-    "viewCount": 1016,
+    "viewCount": 1017,
     "likeCount": 11,
     "favoriteCount": 0,
     "commentCount": 1
@@ -188,7 +188,7 @@
    "youtube_id": "mepSZnkctkU",
    "instagram_id": "18126638047958323",
    "youtube": {
-    "viewCount": 1086,
+    "viewCount": 1088,
     "likeCount": 6,
     "favoriteCount": 0,
     "commentCount": 0
@@ -239,7 +239,7 @@
    "youtube_id": "g4kOmXEPkAo",
    "instagram_id": "18047182628894208",
    "youtube": {
-    "viewCount": 754,
+    "viewCount": 755,
     "likeCount": 9,
     "favoriteCount": 0,
     "commentCount": 0
@@ -273,7 +273,7 @@
    "youtube_id": "EqSfPcHkM0s",
    "instagram_id": "17886539832541785",
    "youtube": {
-    "viewCount": 701,
+    "viewCount": 694,
     "likeCount": 3,
     "favoriteCount": 0,
     "commentCount": 0
@@ -290,7 +290,7 @@
    "youtube_id": "qUEjh-9-zjE",
    "instagram_id": "17986629204004445",
    "youtube": {
-    "viewCount": 731,
+    "viewCount": 742,
     "likeCount": 7,
     "favoriteCount": 0,
     "commentCount": 0
@@ -307,7 +307,7 @@
    "youtube_id": "UGNJL82ay4c",
    "instagram_id": "18130858390915099",
    "youtube": {
-    "viewCount": 5,
+    "viewCount": 9,
     "likeCount": 0,
     "favoriteCount": 0,
     "commentCount": 0
@@ -323,6 +323,23 @@
    "time": "2026-12-24T09:35:00Z",
    "youtube_id": "Rq0TAEDiZjo",
    "instagram_id": "17885740653543834",
+   "youtube": {
+    "viewCount": 7,
+    "likeCount": 0,
+    "favoriteCount": 0,
+    "commentCount": 0
+   },
+   "instagram": {
+    "like_count": 0,
+    "comments_count": 0
+   }
+  },
+  {
+   "post": "2026-12-24-pm-genghis-khan",
+   "slot": "pm15",
+   "time": "2026-12-24T15:05:00Z",
+   "youtube_id": "ctM49EwoF7M",
+   "instagram_id": "17982109587071198",
    "youtube": {
     "viewCount": 0,
     "likeCount": 0,
@@ -349,10 +366,19 @@
  ],
  "youtube_all": [
   {
+   "youtube_id": "ctM49EwoF7M",
+   "title": "1 in 200 Men May Be Related to Genghis Khan #shorts",
+   "published": "2026-12-24T15:05:47Z",
+   "viewCount": 0,
+   "likeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  {
    "youtube_id": "Rq0TAEDiZjo",
    "title": "If the Nucleus Were a Marble, the Atom Is a Stadium #shorts",
    "published": "2026-12-24T09:35:42Z",
-   "viewCount": 0,
+   "viewCount": 7,
    "likeCount": 0,
    "favoriteCount": 0,
    "commentCount": 0
@@ -361,7 +387,7 @@
    "youtube_id": "UGNJL82ay4c",
    "title": "The 20-20-20 Rule for Tired Eyes \ud83d\udc40 #shorts",
    "published": "2026-12-24T04:05:46Z",
-   "viewCount": 5,
+   "viewCount": 9,
    "likeCount": 0,
    "favoriteCount": 0,
    "commentCount": 0
@@ -370,7 +396,7 @@
    "youtube_id": "qUEjh-9-zjE",
    "title": "Ancient Egyptians Called Cats \"Miu\" \ud83d\udc31 #shorts",
    "published": "2026-12-23T14:35:47Z",
-   "viewCount": 731,
+   "viewCount": 745,
    "likeCount": 7,
    "favoriteCount": 0,
    "commentCount": 0
@@ -379,7 +405,7 @@
    "youtube_id": "EqSfPcHkM0s",
    "title": "A Dive to the Bottom of the Ocean (Part 2) \ud83c\udf0a #shorts",
    "published": "2026-12-23T09:05:41Z",
-   "viewCount": 701,
+   "viewCount": 694,
    "likeCount": 3,
    "favoriteCount": 0,
    "commentCount": 0
@@ -397,7 +423,7 @@
    "youtube_id": "g4kOmXEPkAo",
    "title": "Who Took the First Pee on the Moon? \ud83c\udf15 #shorts",
    "published": "2026-12-22T14:05:40Z",
-   "viewCount": 754,
+   "viewCount": 755,
    "likeCount": 9,
    "favoriteCount": 0,
    "commentCount": 0
@@ -424,7 +450,7 @@
    "youtube_id": "mepSZnkctkU",
    "title": "Owls Don't Have Eyeballs \ud83e\udd89 #shorts",
    "published": "2026-12-21T14:56:34Z",
-   "viewCount": 1086,
+   "viewCount": 1088,
    "likeCount": 6,
    "favoriteCount": 0,
    "commentCount": 0
@@ -433,7 +459,7 @@
    "youtube_id": "VVMsRkNOK88",
    "title": "One Black Blade Cut Bird Deaths by 70% #shorts",
    "published": "2026-12-21T09:41:11Z",
-   "viewCount": 1016,
+   "viewCount": 1017,
    "likeCount": 11,
    "favoriteCount": 0,
    "commentCount": 1
@@ -558,57 +584,66 @@
  ],
  "tiktok_recent": [
   {
-   "id": "7722721352993541383",
-   "like_count": 14,
+   "id": "7722828741474716946",
+   "like_count": 2,
+   "share_count": 0,
+   "title": "If an atom's nucleus were a marble, the whole atom would be roughly the size of ",
+   "view_count": 94,
+   "comment_count": 0,
+   "created": "2026-12-24T11:19:57+00:00"
+  },
+  {
+   "like_count": 16,
    "share_count": 0,
    "title": "Every 20 minutes, look at something 20 feet (about 6 m) away for 20 seconds. Scr",
-   "view_count": 341,
+   "view_count": 423,
    "comment_count": 0,
+   "id": "7722721352993541383",
    "created": "2026-12-24T04:23:21+00:00"
   },
   {
-   "comment_count": 0,
-   "id": "7722509072779513096",
    "like_count": 11,
    "share_count": 0,
    "title": "The ancient Egyptian word for cat was \"miu\", basically the sound cats make. Cats",
-   "view_count": 149,
+   "view_count": 150,
+   "comment_count": 0,
+   "id": "7722509072779513096",
    "created": "2026-12-23T14:39:27+00:00"
   },
   {
+   "view_count": 139,
+   "comment_count": 0,
    "id": "7722423838125968658",
    "like_count": 3,
    "share_count": 0,
    "title": "Part 2 of the ocean video: below about 1,000 m there's no sunlight at all. The T",
-   "view_count": 139,
-   "comment_count": 0,
    "created": "2026-12-23T09:08:47+00:00"
   },
   {
-   "view_count": 138,
-   "comment_count": 0,
-   "id": "7722338679368273160",
    "like_count": 6,
    "share_count": 0,
    "title": "Want something you don't need? Wait 24 hours before buying it. The urge to buy r",
+   "view_count": 138,
+   "comment_count": 0,
+   "id": "7722338679368273160",
    "created": "2026-12-23T03:38:16+00:00"
   },
   {
+   "comment_count": 0,
    "id": "7722132462805060871",
    "like_count": 5,
    "share_count": 0,
    "title": "Neil Armstrong took the first step on the Moon, and Buzz Aldrin has said he took",
    "view_count": 124,
-   "comment_count": 0,
    "created": "2026-12-22T14:18:13+00:00"
   },
   {
-   "id": "7722064533455637768",
-   "like_count": 5,
    "share_count": 0,
    "title": "The whole of Mars has been mapped at about 5 metres per pixel. Most of Earth's o",
    "view_count": 153,
    "comment_count": 1,
+   "id": "7722064533455637768",
+   "like_count": 5,
    "created": "2026-12-22T09:54:38+00:00"
   },
   {
@@ -621,57 +656,57 @@
    "created": "2026-12-22T03:22:07+00:00"
   },
   {
-   "id": "7721779129426775303",
-   "like_count": 12,
    "share_count": 0,
    "title": "Owls don't have eyeballs: their eyes are long tubes held in place by a ring of b",
    "view_count": 161,
    "comment_count": 0,
+   "id": "7721779129426775303",
+   "like_count": 12,
    "created": "2026-12-21T15:26:57+00:00"
   },
   {
+   "comment_count": 0,
    "id": "7721690836026543366",
    "like_count": 9,
    "share_count": 0,
    "title": "In a trial at a wind farm in Norway, researchers painted one of the three blades",
    "view_count": 172,
-   "comment_count": 0,
    "created": "2026-12-21T09:44:17+00:00"
   },
   {
-   "id": "7721604122406898962",
-   "like_count": 6,
    "share_count": 0,
    "title": "Get 1% better every day and, on paper, you're about 37 times better after a year",
    "view_count": 142,
    "comment_count": 0,
+   "id": "7721604122406898962",
+   "like_count": 6,
    "created": "2026-12-21T04:07:58+00:00"
   },
   {
-   "view_count": 140,
-   "comment_count": 0,
    "id": "7721379807245667592",
    "like_count": 13,
    "share_count": 0,
    "title": "The oldest shark scales are about 450 million years old. The first trees showed ",
+   "view_count": 140,
+   "comment_count": 0,
    "created": "2026-12-20T13:37:19+00:00"
   },
   {
+   "view_count": 162,
    "comment_count": 0,
    "id": "7721299019078651154",
    "like_count": 8,
    "share_count": 0,
    "title": "In the late 1700s, two Scottish doctors, John Aitken and James Jeffray, came up ",
-   "view_count": 162,
    "created": "2026-12-20T08:24:00+00:00"
   },
   {
+   "like_count": 8,
    "share_count": 0,
    "title": "Two ways to pay off debt: the avalanche (extra money to the highest interest fir",
    "view_count": 152,
    "comment_count": 0,
    "id": "7721221382591302964",
-   "like_count": 8,
    "created": "2026-12-20T03:22:41+00:00"
   },
   {
@@ -684,21 +719,21 @@
    "created": "2026-12-19T19:15:41+00:00"
   },
   {
-   "id": "7720930962397236498",
-   "like_count": 5,
-   "share_count": 0,
    "title": "For a few days in July 2011, Apple had more cash than the U.S. government! Durin",
    "view_count": 143,
    "comment_count": 0,
+   "id": "7720930962397236498",
+   "like_count": 5,
+   "share_count": 0,
    "created": "2026-12-19T08:35:37+00:00"
   },
   {
+   "comment_count": 0,
    "id": "7720851255211576583",
    "like_count": 3,
    "share_count": 0,
    "title": "T. Rex lived closer in time to you than to the Stegosaurus! Stegosaurus died out",
    "view_count": 194,
-   "comment_count": 0,
    "created": "2026-12-19T03:26:24+00:00"
   },
   {
@@ -711,31 +746,22 @@
    "created": "2026-12-18T17:24:19+00:00"
   },
   {
+   "view_count": 169,
+   "comment_count": 0,
    "id": "7720530862365773074",
    "like_count": 10,
    "share_count": 0,
    "title": "The Great Pyramid was built around 2560 BC. Cleopatra lived around 69 BC, about ",
-   "view_count": 169,
-   "comment_count": 0,
    "created": "2026-12-18T06:43:12+00:00"
   },
   {
-   "id": "7720347550166813959",
    "like_count": 14,
    "share_count": 0,
    "title": "Sea otters hold hands while they sleep so they don't drift apart \ud83e\udda6\ud83d\udca4 They also wr",
    "view_count": 134,
    "comment_count": 0,
+   "id": "7720347550166813959",
    "created": "2026-12-17T18:51:36+00:00"
-  },
-  {
-   "id": "7720197241679465735",
-   "like_count": 11,
-   "share_count": 0,
-   "title": "The Shortest War in History Lasted 38 Minutes \u23f1\ufe0f Britain vs Zanzibar, 1896. The ",
-   "view_count": 142,
-   "comment_count": 0,
-   "created": "2026-12-17T09:08:13+00:00"
   }
  ]
 }
