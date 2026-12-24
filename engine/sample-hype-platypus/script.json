@@ -1,0 +1,15 @@
+{
+ "mood": "upbeat",
+ "seed": 5,
+ "music_vol": 0.11,
+ "lines": [
+  {"say": "[happy] The platypus is the weirdest animal on Earth, and I've got five facts to prove it!", "cap": "The *platypus* is the *weirdest* animal on Earth, and I've got *five* facts to prove it!", "pause": 0.12},
+  {"say": "Number one: it's a mammal... that lays eggs.", "cap": "Number *one*: it's a mammal... that lays *eggs*.", "pause": 0.12},
+  {"say": "Number two: no nipples. The milk just sweats out of its skin, and the babies lick it up. Gross!", "cap": "Number *two*: no nipples. The milk just *sweats* out of its skin, and the babies lick it up. *Gross!*", "pause": 0.12},
+  {"say": "Number three: no stomach! Food goes straight from its throat to its gut.", "cap": "Number *three*: no *stomach!* Food goes straight from its throat to its gut.", "pause": 0.12},
+  {"say": "Number four: it hunts with its eyes shut, feeling the tiny electric sparks of its prey with its bill.", "cap": "Number *four*: it hunts with its eyes *shut*, feeling the tiny *electric* sparks of its prey with its bill.", "pause": 0.12},
+  {"say": "[surprised] And number five: the males have venom! A spike on the back leg, and the pain lasts for days.", "cap": "And number *five*: the males have *venom!* A spike on the back leg, and the pain lasts for *days*.", "pause": 0.2},
+  {"say": "[gasp] Oh, and under UV light... it glows.", "cap": "Oh, and under UV light... it *glows*.", "pause": 0.3},
+  {"say": "Send this to the weirdest person you know, and follow for a weird animal every day!", "cap": "Send this to the *weirdest* person you know, and follow for a weird animal every day!"}
+ ]
+}
