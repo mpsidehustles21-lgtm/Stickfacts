@@ -40,6 +40,12 @@ The channel owner asked for this: **make 3 new Shorts every day (early morning, 
   2. Frame 0 shows the fact's payoff picture, not a set-up (the black blade and the birds, not white blades; the diver at the bottom, not the boat on top).
   3. Main character big and close in the first shot (at least a third of the frame height), with motion from frame 0.
   4. Voice and a sound effect start at 0.0 s; no silent lead-in.
+- **Viral-channel rules (YouTube API scan 2026-12-24, research/yt_scan.json: 216 top animated fact/stick Shorts)**. The big ones (Hoodie Guy 2.5M subs in 19 months, Health Manager 764K, FactPaw 580K, FactoHolic 24M) share:
+  1. One subject, 3-5 escalating weird facts in one Short (not one fact), the weirdest last. E.g. "Platypuses are weird...": venom, glows under UV, no stomach, lays eggs.
+  2. An emotional angle in the title: weird / disturbing / depressing / sad / "is an alien". Title formula: "[Animal] Are Disturbing...", "Why [Animal] Is Weird...", "Animals With Depressing Love Lives", "What Really Happens When You...". No #shorts clutter in the visible title.
+  3. A recurring character things happen TO (Health Manager's unlucky hero). Ours: the sceptic with glasses is the unlucky one who tries everything.
+  4. Body "Why..." questions do huge numbers ("Why does food go up your nose?"): use these as the useful/health slot.
+  5. Daily, consistent volume; like rate 2-3% (ours ~1%), comments in the thousands come from dark or relatable takes.
 - **No AI backgrounds** any more (`tools/bg.py` is retired for videos): everything is drawn in SVG on paper.
 - **Scene** `scene.html` (fonts @font-face + `../lib.js` + `../lib5.js` + `../lib6.js`): one shot function per line (or per beat), listed in `SHOTS` with hard cuts and a slow push/pan; `doodleDefs(t)`, `paper()`, drawing inside `<g filter="url(#ink)">`, then `hook()` title on frame 1 and the last 0.5 s (loop), `brand5()`, `caps5(t,1720)`, `progress5(t)`. Characters act out every line (`guy()` with `poseAt`, `legs`, faces); props, arrows, labels (`ink()`), monster, money, calendars, signs. Use word times `T.segs[i].words[j][1]` to land actions on the spoken word.
 - **Sound**: `cues.json` with effects on every action/joke (pop, whoosh, boing, ding, tick, thud, chomp, cash, scribble, slide_up, slide_down, sparkle); `python3 ../tools/mix.py` -> `mix.wav`.
