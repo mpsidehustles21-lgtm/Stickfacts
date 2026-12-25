@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T21:29:53.467314+00:00",
+ "updated": "2026-12-25T00:42:56.340401+00:00",
  "videos": [
   {
    "post": "2026-12-17-pm-sea-otters",
@@ -205,7 +205,7 @@
    "youtube_id": "b4pxnOV2KVU",
    "instagram_id": "18113086289362310",
    "youtube": {
-    "viewCount": 465,
+    "viewCount": 466,
     "likeCount": 2,
     "favoriteCount": 0,
     "commentCount": 0
@@ -239,7 +239,7 @@
    "youtube_id": "g4kOmXEPkAo",
    "instagram_id": "18047182628894208",
    "youtube": {
-    "viewCount": 755,
+    "viewCount": 756,
     "likeCount": 9,
     "favoriteCount": 0,
     "commentCount": 0
@@ -256,7 +256,7 @@
    "youtube_id": "VZyFiS5pmfk",
    "instagram_id": "18263620096307994",
    "youtube": {
-    "viewCount": 574,
+    "viewCount": 575,
     "likeCount": 5,
     "favoriteCount": 0,
     "commentCount": 0
@@ -369,8 +369,8 @@
    "youtube_id": "ctM49EwoF7M",
    "title": "1 in 200 Men May Be Related to Genghis Khan #shorts",
    "published": "2026-12-24T15:05:47Z",
-   "viewCount": 4,
-   "likeCount": 0,
+   "viewCount": 6,
+   "likeCount": 1,
    "favoriteCount": 0,
    "commentCount": 0
   },
@@ -396,7 +396,7 @@
    "youtube_id": "qUEjh-9-zjE",
    "title": "Ancient Egyptians Called Cats \"Miu\" \ud83d\udc31 #shorts",
    "published": "2026-12-23T14:35:47Z",
-   "viewCount": 754,
+   "viewCount": 756,
    "likeCount": 7,
    "favoriteCount": 0,
    "commentCount": 0
@@ -414,7 +414,7 @@
    "youtube_id": "VZyFiS5pmfk",
    "title": "The 24-Hour Rule That Stops Impulse Buys #shorts",
    "published": "2026-12-23T03:35:48Z",
-   "viewCount": 574,
+   "viewCount": 575,
    "likeCount": 5,
    "favoriteCount": 0,
    "commentCount": 0
@@ -423,7 +423,7 @@
    "youtube_id": "g4kOmXEPkAo",
    "title": "Who Took the First Pee on the Moon? \ud83c\udf15 #shorts",
    "published": "2026-12-22T14:05:40Z",
-   "viewCount": 755,
+   "viewCount": 756,
    "likeCount": 9,
    "favoriteCount": 0,
    "commentCount": 0
@@ -441,7 +441,7 @@
    "youtube_id": "b4pxnOV2KVU",
    "title": "The Rule of 72: When Will Your Money Double? #shorts",
    "published": "2026-12-22T03:05:48Z",
-   "viewCount": 465,
+   "viewCount": 466,
    "likeCount": 2,
    "favoriteCount": 0,
    "commentCount": 0
@@ -584,39 +584,39 @@
  ],
  "tiktok_recent": [
   {
-   "view_count": 30,
-   "comment_count": 0,
    "id": "7722900360125500680",
    "like_count": 0,
    "share_count": 0,
    "title": "A 2003 study found the same Y-chromosome pattern in about 8% of men across the f",
+   "view_count": 30,
+   "comment_count": 0,
    "created": "2026-12-24T15:57:48+00:00"
   },
   {
+   "comment_count": 0,
    "id": "7722828741474716946",
-   "like_count": 4,
+   "like_count": 6,
    "share_count": 0,
    "title": "If an atom's nucleus were a marble, the whole atom would be roughly the size of ",
-   "view_count": 315,
-   "comment_count": 0,
+   "view_count": 379,
    "created": "2026-12-24T11:19:57+00:00"
   },
   {
-   "like_count": 16,
    "share_count": 0,
    "title": "Every 20 minutes, look at something 20 feet (about 6 m) away for 20 seconds. Scr",
    "view_count": 423,
    "comment_count": 0,
    "id": "7722721352993541383",
+   "like_count": 16,
    "created": "2026-12-24T04:23:21+00:00"
   },
   {
+   "title": "The ancient Egyptian word for cat was \"miu\", basically the sound cats make. Cats",
    "view_count": 150,
    "comment_count": 0,
    "id": "7722509072779513096",
    "like_count": 11,
    "share_count": 0,
-   "title": "The ancient Egyptian word for cat was \"miu\", basically the sound cats make. Cats",
    "created": "2026-12-23T14:39:27+00:00"
   },
   {
@@ -629,30 +629,30 @@
    "created": "2026-12-23T09:08:47+00:00"
   },
   {
-   "id": "7722338679368273160",
-   "like_count": 6,
    "share_count": 0,
    "title": "Want something you don't need? Wait 24 hours before buying it. The urge to buy r",
    "view_count": 139,
    "comment_count": 0,
+   "id": "7722338679368273160",
+   "like_count": 6,
    "created": "2026-12-23T03:38:16+00:00"
   },
   {
-   "comment_count": 0,
    "id": "7722132462805060871",
    "like_count": 5,
    "share_count": 0,
    "title": "Neil Armstrong took the first step on the Moon, and Buzz Aldrin has said he took",
    "view_count": 124,
+   "comment_count": 0,
    "created": "2026-12-22T14:18:13+00:00"
   },
   {
+   "view_count": 153,
    "comment_count": 1,
    "id": "7722064533455637768",
    "like_count": 5,
    "share_count": 0,
    "title": "The whole of Mars has been mapped at about 5 metres per pixel. Most of Earth's o",
-   "view_count": 153,
    "created": "2026-12-22T09:54:38+00:00"
   },
   {
@@ -665,12 +665,12 @@
    "created": "2026-12-22T03:22:07+00:00"
   },
   {
-   "title": "Owls don't have eyeballs: their eyes are long tubes held in place by a ring of b",
    "view_count": 161,
    "comment_count": 0,
    "id": "7721779129426775303",
    "like_count": 12,
    "share_count": 0,
+   "title": "Owls don't have eyeballs: their eyes are long tubes held in place by a ring of b",
    "created": "2026-12-21T15:26:57+00:00"
   },
   {
@@ -701,30 +701,30 @@
    "created": "2026-12-20T13:37:19+00:00"
   },
   {
+   "comment_count": 0,
    "id": "7721299019078651154",
    "like_count": 8,
    "share_count": 0,
    "title": "In the late 1700s, two Scottish doctors, John Aitken and James Jeffray, came up ",
    "view_count": 162,
-   "comment_count": 0,
    "created": "2026-12-20T08:24:00+00:00"
   },
   {
-   "view_count": 152,
-   "comment_count": 0,
    "id": "7721221382591302964",
    "like_count": 8,
    "share_count": 0,
    "title": "Two ways to pay off debt: the avalanche (extra money to the highest interest fir",
+   "view_count": 152,
+   "comment_count": 0,
    "created": "2026-12-20T03:22:41+00:00"
   },
   {
+   "id": "7721095893058866450",
+   "like_count": 6,
    "share_count": 0,
    "title": "Pay only the minimum on a $5,000 credit card at about 22% interest and it can ta",
    "view_count": 154,
    "comment_count": 0,
-   "id": "7721095893058866450",
-   "like_count": 6,
    "created": "2026-12-19T19:15:41+00:00"
   },
   {
@@ -737,30 +737,30 @@
    "created": "2026-12-19T08:35:37+00:00"
   },
   {
-   "comment_count": 0,
    "id": "7720851255211576583",
    "like_count": 3,
    "share_count": 0,
    "title": "T. Rex lived closer in time to you than to the Stegosaurus! Stegosaurus died out",
    "view_count": 196,
+   "comment_count": 0,
    "created": "2026-12-19T03:26:24+00:00"
   },
   {
-   "title": "Wombats really do poop cubes! Their gut walls stretch differently and squeeze it",
    "view_count": 150,
    "comment_count": 0,
    "id": "7720696092391656710",
    "like_count": 5,
    "share_count": 0,
+   "title": "Wombats really do poop cubes! Their gut walls stretch differently and squeeze it",
    "created": "2026-12-18T17:24:19+00:00"
   },
   {
-   "title": "The Great Pyramid was built around 2560 BC. Cleopatra lived around 69 BC, about ",
-   "view_count": 169,
    "comment_count": 0,
    "id": "7720530862365773074",
    "like_count": 10,
    "share_count": 0,
+   "title": "The Great Pyramid was built around 2560 BC. Cleopatra lived around 69 BC, about ",
+   "view_count": 169,
    "created": "2026-12-18T06:43:12+00:00"
   }
  ]
