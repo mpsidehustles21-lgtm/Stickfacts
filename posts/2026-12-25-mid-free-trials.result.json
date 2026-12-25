@@ -12,9 +12,10 @@
   "id": "18161520970549869"
  },
  "tiktok": {
-  "ok": false,
-  "tries": 1,
-  "error": "TikTok refresh failed: invalid_grant Refresh token is invalid or expired. (reconnect TikTok: docs/setup-tiktok.md)",
-  "at": "2026-12-25T09:35:34.322641+00:00"
+  "ok": true,
+  "at": "2026-12-25T09:37:22.256441+00:00",
+  "mode": "inbox_draft",
+  "publish_id": "v_inbox_file~v2.7723173105383917588",
+  "note": "Open TikTok inbox notification to finish posting; paste the caption from posts/*.json"
  }
 }
