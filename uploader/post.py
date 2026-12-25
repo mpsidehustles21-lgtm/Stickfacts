@@ -72,7 +72,7 @@ def post_youtube(p, video_path):
     meta = {
         "snippet": {"title": p["title"][:100], "description": p.get("description", p["caption"])[:5000],
                     "tags": p.get("tags", [])[:15], "categoryId": "27"},
-        "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False,
+        "status": {"privacyStatus": p.get("privacy", "public"), "selfDeclaredMadeForKids": False,
                    "containsSyntheticMedia": False},
     }
     size = os.path.getsize(video_path)
@@ -86,6 +86,11 @@ def post_youtube(p, video_path):
     vid = r["id"]
     out = {"id": vid, "url": f"https://youtube.com/{'watch?v=' if p.get('long') else 'shorts/'}{vid}",
            "privacy": r.get("status", {}).get("privacyStatus")}
+    if p.get("playlist"):  # needs a token with the full youtube scope; a failure here doesn't fail the upload
+        try:
+            out["playlist"] = youtube_add_to_playlist(tok, vid, p["playlist"], p.get("playlist_description", ""))
+        except Exception as e:
+            out["playlist"] = "failed: " + str(e)[:300]
     if p.get("thumbnail"):  # custom thumbnails need a verified channel; a failure here doesn't fail the upload
         try:
             with open(p["thumbnail"], "rb") as f:
@@ -95,6 +100,27 @@ def post_youtube(p, video_path):
         except Exception as e:
             out["thumbnail"] = "failed: " + str(e)[:300]
     return out
+
+
+def youtube_add_to_playlist(tok, vid, title, description=""):
+    """Add the video to the channel's playlist with this title, creating the playlist if it doesn't exist."""
+    h = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8"}
+    api = "https://www.googleapis.com/youtube/v3/"
+    pid, page = None, ""
+    while pid is None:
+        r = http("GET", api + "playlists?part=snippet&mine=true&maxResults=50" + (f"&pageToken={page}" if page else ""), headers=h)
+        pid = next((it["id"] for it in r.get("items", []) if it["snippet"]["title"] == title), None)
+        page = r.get("nextPageToken")
+        if not page:
+            break
+    created = False
+    if pid is None:
+        r = http("POST", api + "playlists?part=snippet,status",
+                 {"snippet": {"title": title[:150], "description": description[:5000]}, "status": {"privacyStatus": "public"}}, h)
+        pid, created = r["id"], True
+    http("POST", api + "playlistItems?part=snippet",
+         {"snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": vid}}}, h)
+    return {"id": pid, "title": title, "created": created}
 
 
 def youtube_stats(ids):
