@@ -9,12 +9,12 @@ function axo(x,y,s,t,o){ o=o||{}; const leg=o.leg===undefined?1:o.leg, w=Math.si
 window.render=function(t){
   const tank="#3bc9db";
   const shots=[
-  beat(0,"none",(t)=>({m:water(t,"#1098ad")+axo(560,1100,1.5,t)+`<text x="540" y="1350" text-anchor="middle" ${MK} font-size="70" fill="#fff">*sparkle*</text>`,scr:ov(t,0,"anything",1500,"REGROWS ANYTHING",100,"#fff")}),{z:1.12}),
-  beat(1,"none",(t)=>{ const gb=WF(1,"grows"); return {m:water(t,"#1098ad")+axo(560,1100,1.4,t,{leg:t<WF(1,"leg")?1:t<gb?0:clamp((t-gb)*.8)}),scr:numSlam(t,1)+ov(t,1,"leg",430,"LOST A LEG?",96,"#fff")+ovc(t,1,"no",560,"GROWS BACK · NO SCAR",64,INK,Y)}; }),
-  beat(2,"none",(t)=>({m:water(t,"#1098ad")+axo(560,1100,1.4,t,{heart:t>WF(2,"heart")}),scr:numSlam(t,2)+ov(t,2,"heart",430,"HEART",96,RED)+ov(t,2,"spinal",540,"SPINAL CORD",86,"#fff")+ov(t,2,"brain",650,"BRAIN!",110,Y)})),
-  beat(3,"none",(t)=>({m:water(t,"#1098ad")+axo(560,1100,1.5,t),scr:numSlam(t,3)+ov(t,3,"baby",430,"A BABY FOREVER",96,"#fff")+ovc(t,3,"gills",560,"THE FRILLS = GILLS",66,INK,Y)}),{dz:.25}),
-  beat(4,"desert",(t)=>({m:axo(540,1150,1,t)+g5(540,760,1,0,`<path d="M-150 60 L-120 -60 L0 -100 L120 -60 L150 60Z" fill="#e8590c" opacity=".25" ${P5}/>`),scr:numSlam(t,4)+ov(t,4,"xolotl",430,"NAMED AFTER XOLOTL",80,INK)+ovc(t,4,"god",560,"AN AZTEC GOD",72,INK,Y)})),
-  beat(5,"none",(t)=>{ const ce=WF(5,"critically"); return {m:`<rect x="-400" y="-400" width="1880" height="2720" fill="${t>ce?"#868e96":"#e3fafc"}"/>`+axo(560,1100,1.1,t)+(t<ce?[0,1,2,3].map(i=>axo(200+i*230,800,.35,t+i)).join(""):""),scr:numSlam(t,5)+ov(t,5,"millions",430,"MILLIONS IN TANKS...",80,INK)+ovc(t,5,"critically",560,"WILD: CRITICALLY ENDANGERED",54,"#fff",RED)}; }),
+  beat(0,"none",(t)=>({m:water(t,"#1098ad")+axo(560,1260,1.5,t)+`<text x="540" y="1480" text-anchor="middle" ${MK} font-size="70" fill="#fff">*sparkle*</text>`,scr:ov(t,0,"anything",1500,"REGROWS ANYTHING",100,"#fff")}),{z:1.12}),
+  beat(1,"none",(t)=>{ const gb=WF(1,"grows"); return {m:water(t,"#1098ad")+axo(560,1260,1.4,t,{leg:t<WF(1,"leg")?1:t<gb?0:clamp((t-gb)*.8)}),scr:numSlam(t,1)+ov(t,1,"leg",430,"LOST A LEG?",96,"#fff")+ovc(t,1,"no",560,"GROWS BACK · NO SCAR",64,INK,Y)}; }),
+  beat(2,"none",(t)=>({m:water(t,"#1098ad")+axo(560,1260,1.4,t,{heart:t>WF(2,"heart")}),scr:numSlam(t,2)+ov(t,2,"heart",430,"HEART",96,RED)+ov(t,2,"spinal",540,"SPINAL CORD",86,"#fff")+ov(t,2,"brain",650,"BRAIN!",110,Y)})),
+  beat(3,"none",(t)=>({m:water(t,"#1098ad")+axo(560,1260,1.5,t),scr:numSlam(t,3)+ov(t,3,"baby",430,"A BABY FOREVER",96,"#fff")+ovc(t,3,"gills",560,"THE FRILLS = GILLS",66,INK,Y)}),{dz:.25}),
+  beat(4,"savanna",(t)=>({m:axo(540,1250,1,t)+g5(540,900,1,0,`<path d="M-150 60 L-120 -60 L0 -100 L120 -60 L150 60Z" fill="#e8590c" opacity=".25" ${P5}/>`),scr:numSlam(t,4)+ov(t,4,"xolotl",430,"NAMED AFTER XOLOTL",80,INK)+ovc(t,4,"god",560,"AN AZTEC GOD",72,INK,Y)})),
+  beat(5,"none",(t)=>{ const ce=WF(5,"critically"); return {m:`<rect x="-400" y="-400" width="1880" height="2720" fill="${t>ce?"#868e96":"#e3fafc"}"/>`+axo(560,1260,1.1,t)+(t<ce?[0,1,2,3].map(i=>axo(200+i*230,1500,.3,t+i)).join(""):""),scr:numSlam(t,5)+ov(t,5,"millions",430,"MILLIONS IN TANKS...",80,INK)+ovc(t,5,"critically",560,"WILD: CRITICALLY ENDANGERED",54,"#fff",RED)}; }),
   beat(6,"day",(t)=>({m:axo(380,1100,.6,t)+who(840,t,"narrator",poseAt6(t,[[0,"point"],[WF(6,"follow"),"pointUp"]])),scr:ov(t,6,"which",430,"WHICH ONE GOT YOU?",84,RED)+followSign(t,6)}),{z:1.15}),
   ];
   document.getElementById("s").innerHTML=run7(t,shots,hook7("THIS ANIMAL REGROWS","ALMOST ANYTHING",PUR),S(1)-.15);

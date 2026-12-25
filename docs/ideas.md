@@ -104,3 +104,6 @@ From Friday 25 Dec, at least one of the 2 daily "wow" Shorts is a weird animal f
 - Axolotls can regrow legs and even parts of their heart and brain.
 
 **Fri 25 Dec weird-animal slot: already made.** Use `videos/sample-hype-platypus.mp4` ("Platypuses Are Weird...", Weird Animal Fact #1, 41.6 s, voice D, hype style, owner approved 2026-12-24) for one of Friday's slots: copy it to videos/2026-12-25-<slot>-platypus.mp4 and queue it; make only the other 2 Shorts.
+
+## Parked (made-ahead batch 25 Dec)
+- Honey never goes off (ancient Egyptian tomb honey, low water + acidic, bees fan it dry; crystallised honey is fine). Script was written, not made.

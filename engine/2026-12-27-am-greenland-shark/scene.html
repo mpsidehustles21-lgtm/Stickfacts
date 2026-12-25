@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>@font-face{font-family:Marker;src:url(../fonts/PermanentMarker-Regular.ttf)}@font-face{font-family:Hand;src:url(../fonts/PatrickHand-Regular.ttf)}
+html,body{margin:0;padding:0;background:#fbf8f0;overflow:hidden}svg{display:block}</style></head>
+<body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../lib.js"></script>
+<script src="../lib5.js"></script>
+<script src="../lib6.js"></script>
+<script src="../lib7.js"></script>
+<script>
+// HYPE STYLE helpers (owner-approved 2026-12-24, from sample-hype-platypus): slam, flash, punch, txt
+// big number slam with shake: scale 2.4 -> 1, tilt, then a little bounce
+function slam(t,t0,txt,col){ const lt=t-t0; if(lt<0) return ""; const k=clamp(lt/.16), sc=lerp(2.6,1,eio6(k))*(1+.06*Math.sin(clamp(lt-.16,0,.4)*25)*Math.exp(-lt*4)), r=lerp(-18,-6,k);
+  return g5(170,300,sc,r,`<circle r="105" fill="${col||RED}" ${P5} stroke-width="8"/><text y="${txt.length>2?24:42}" text-anchor="middle" ${MK} font-size="${txt.length>2?72:130}" fill="#fff" stroke="${INK}" stroke-width="5" paint-order="stroke">${txt}</text>`); }
+function flash(t,t0){ const k=1-clamp((t-t0)/.12); return t>=t0&&k>0?`<rect x="0" y="0" width="1080" height="1920" fill="#fff" opacity="${k*.55}"/>`:""; }
+// punch zoom keys for a shot: base cam + a kick on given times
+function punch(c,t,ts){ let z=0; for(const a of ts){ const d=t-a; if(d>=0&&d<.35) z+=.09*Math.sin(Math.PI*clamp(d/.35))*(1-d/.35)*2; } c.z*=1+z; c.r=(c.r||0)+z*12*Math.sin(t*40); return c; }
+function txt(t,a,y,str,fs,col){ return pop5(540,y,vis(t,a),ink(540,y,str,fs,col,{stroke:true})); }
+// KIT (2026-12-25): quick shot builders on top of the hype helpers. One beat per script line.
+function starsOf(i){ return T.segs[i].words.filter(w=>w[0].indexOf("*")>=0).map(w=>w[1]); }
+function beat(i,kind,draw,o){ o=o||{}; const t0=i?S(i)-.1:0, t1=i+1<T.segs.length?S(i+1)-.1:T.dur, z=o.z||1.27, y=o.y||1220, x=o.x||540;
+  return {t:t0,kind,dof:o.dof,cam:[{t:t0,x,y,z},{t:t1,x:x+(o.dx||0),y:y+(o.dy||0),z:z+(o.dz===undefined?.12:o.dz)}],grade:o.grade,
+    draw:(t,lt,cam)=>{ punch(cam,t,starsOf(i)); return draw(t,t0,t1,cam)||{}; }}; }
+function ov(t,i,w,y,str,fs,col,n){ fs=fs||96; fs=Math.min(fs,990*fs/tw(str,fs)); return txt(t,WF(i,w,n),y,str,fs,col||INK); }
+function ovc(t,i,w,y,str,fs,col,bg){ const a=WF(i,w); fs=fs||68; fs=Math.min(fs,930*fs/(tw(str,fs)+60)); return pop5(540,y,vis(t,a),counter7(540,y,str,fs||68,col||INK,bg||Y)); }
+function who(x,t,w,arms,face,o){ return guy6(Object.assign({x,y:FL7,s:1.1,t,who:w,flip:x>540,arms:typeof arms==="string"?POSES[arms]:arms,face:face||{e:"happy",m:"grin"}},o||{})); }
+function shock(x,t,w,o){ return who(x,t,w,"up",{e:"wide",m:"scream",brow:1},Object.assign({squash:Math.abs(Math.sin(t*12))*.1},o||{})); }
+function followSign(t,i){ const fo=WF(i,"follow"); return pop5(540,700,vis(t,fo),sign(540,700,1,"FOLLOW +",70,Y,-4)); }
+function numSlam(t,i){ const w=T.segs[i].words; for(const x of w){ const b=x[0].toLowerCase().replace(/[^a-z]/g,""); if(b==="number"){ const nx=w[w.indexOf(x)+1]; const n={one:1,two:2,three:3,four:4,five:5}[(nx?nx[0]:"").toLowerCase().replace(/[^a-z]/g,"")]; if(n) return slam(t,x[1],"#"+n)+flash(t,x[1]); } } return ""; }
+function water(t,col){ let g=`<rect x="-400" y="-400" width="1880" height="2720" fill="${col||"#0b4f6c"}"/>`; for(let i=0;i<14;i++){ const p=(t*.25+i*.13)%1; g+=`<circle cx="${80+i*70}" cy="${1700-p*1400}" r="${8+i%3*4}" fill="none" stroke="#a5d8ff" stroke-width="3" opacity="${.6*(1-p)}"/>`; } return g; }
+function snowfall(t,n){ let g=""; for(let i=0;i<(n||30);i++){ const p=(t*.08+i*.033)%1; g+=`<circle cx="${(i*137)%1080+Math.sin(t+i)*20}" cy="${300+p*1300}" r="${3+i%3*2}" fill="#e9ecef" opacity=".7"/>`; } return g; }
+// Weird Animal Fact #3: Greenland shark (length test)
+function gshark(x,y,s,t,o){ o=o||{}; const sw=Math.sin(t*1.2)*6; let g=`<path d="M-300 0 Q-200 -110 60 -100 Q240 -90 320 -20 L420 -90 L400 0 L420 80 L320 20 Q240 90 60 90 Q-200 100 -300 0Z" fill="#6c7a89" ${P5}/>`+
+  `<path d="M40 -98 L100 -170 L130 -92Z M-40 85 L-10 150 L40 88Z" fill="#5c6878" ${P5}/><path d="M-220 30 Q-160 50 -110 30" fill="none" stroke="${INK}" stroke-width="5"/>`+
+  [0,1,2,3].map(i=>`<path d="M${-150+i*18} -40 l0 40" stroke="${INK}" stroke-width="4"/>`).join("")+`<circle cx="-230" cy="-30" r="12" fill="#dee2e6" ${P5} stroke-width="4"/>`;
+  if(o.parasite) g+=`<path d="M-230 -18 q-6 30 4 50 q10 -20 4 -50" fill="#ffd8a8" stroke="${INK}" stroke-width="3"/>`;
+  if(o.old) g+=`<path d="M-250 -60 q-30 -40 -10 -70 M-210 -70 q-10 -40 20 -60" fill="none" stroke="#f1f3f5" stroke-width="5"/>`;
+  return g5(x,y,s,sw*.3,g); }
+function tape(x,y,w,t,k){ return `<rect x="${x}" y="${y}" width="${w*k}" height="40" fill="${Y}" ${P5}/>`+[...Array(Math.floor(w*k/40))].map((_,i)=>`<path d="M${x+i*40} ${y} l0 ${i%5?14:26}" stroke="${INK}" stroke-width="3"/>`).join(""); }
+function cake(x,y,s,n){ let g=`<rect x="-150" y="-80" width="300" height="100" rx="10" fill="#ffdeeb" ${P5}/>`; for(let i=0;i<n;i++) g+=`<path d="M${-130+i*(260/(n-1))} -80 l0 -50" stroke="${Y}" stroke-width="8"/><circle cx="${-130+i*(260/(n-1))}" cy="-140" r="8" fill="#ff922b"/>`; return g5(x,y,s,0,g); }
+window.render=function(t){
+  const ice="#0d2f45";
+  const shots=[
+  beat(0,"none",(t)=>({m:water(t,ice)+gshark(540,1150,1.25,t,{old:true})+cake(540,1450,.9,9),scr:ov(t,0,"older",1500,"400 YEARS OLD?!",110,Y)}),{z:1.12}),
+  beat(1,"none",(t)=>({m:water(t,ice)+gshark(560,1120,1.1,t,{old:true}),scr:numSlam(t,1)+ovc(t,1,"four",430,"~400 YEARS",90,INK,Y)+ov(t,1,"longest",570,"LONGEST-LIVING BACKBONE",68,"#fff")})),
+  beat(2,"none",(t)=>{ const cm=WF(2,"one"), ad=WF(2,"one",1); return {m:water(t,ice)+gshark(560,1080,1,t)+tape(180,1330,720,t,clamp((t-cm)*.6+.1)),scr:numSlam(t,2)+ov(t,2,"one",430,"1 CM A YEAR",100,"#fff")+ovc(t,2,"adults",560,"ADULT AT ~150",76,INK,Y)}; }),
+  beat(3,"none",(t)=>({m:water(t,ice)+gshark(lerp(620,540,prog(t,S(3),E(3))),1120,1,t),scr:numSlam(t,3)+ov(t,3,"slower",430,"SLOWER THAN YOU WALK",80,"#fff")+ovc(t,3,"barely",560,"~1 KM/H",80,INK,Y)}),{dz:.05}),
+  beat(4,"none",(t)=>({m:water(t,ice)+gshark(620,1120,1.6,t,{parasite:t>WF(4,"eyes")-.3}),scr:numSlam(t,4)+ov(t,4,"parasite",430,"PARASITE ON ITS EYE",80,"#fff")+ov(t,4,"anyway",560,"HUNTS ANYWAY",96,Y)}),{x:420,dz:.2}),
+  beat(5,"indoor",(t)=>{ const tx=WF(5,"toxic"), de=WF(5,"delicacy"); return {m:g5(380,FL7-60,1,0,`<rect x="-140" y="-40" width="280" height="80" rx="40" fill="#fff" ${P5}/><rect x="-90" y="-80" width="180" height="60" rx="10" fill="#e9ecef" ${P5}/>`)+who(820,t,"sceptic",t>de?"hold2":"idle",t>de?{e:"x",m:"wavy",brow:1}:{e:"dot",m:"smile"}),
+    scr:numSlam(t,5)+ov(t,5,"toxic",430,"TOXIC WHEN FRESH",90,RED)+ovc(t,5,"ferment",560,"FERMENTED FOR MONTHS",66,INK,Y)+ov(t,5,"delicacy",690,"A DELICACY?!",100,GRN)}; }),
+  beat(6,"day",(t)=>({m:gshark(400,1100,.6,t)+who(840,t,"narrator",poseAt6(t,[[0,"point"],[WF(6,"follow"),"pointUp"]])),scr:ov(t,6,"which",430,"WHICH ONE GOT YOU?",84,RED)+followSign(t,6)}),{z:1.15}),
+  ];
+  document.getElementById("s").innerHTML=run7(t,shots,hook7("THIS SHARK MAY BE","400 YEARS OLD",BLU),S(1)-.15);
+};
+document.fonts.ready.then(()=>render(0));
+</script>
+</body></html>

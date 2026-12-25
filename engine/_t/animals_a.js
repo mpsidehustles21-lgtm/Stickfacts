@@ -5,14 +5,17 @@ function gshark(x,y,s,t,o){ o=o||{}; const sw=Math.sin(t*1.2)*6; let g=`<path d=
   if(o.parasite) g+=`<path d="M-230 -18 q-6 30 4 50 q10 -20 4 -50" fill="#ffd8a8" stroke="${INK}" stroke-width="3"/>`;
   if(o.old) g+=`<path d="M-250 -60 q-30 -40 -10 -70 M-210 -70 q-10 -40 20 -60" fill="none" stroke="#f1f3f5" stroke-width="5"/>`;
   return g5(x,y,s,sw*.3,g); }
-function mantis(x,y,s,t,o){ o=o||{}; const pk=o.punch||0; let g="";
-  g+=`<path d="M-260 0 Q-200 -80 0 -80 Q180 -80 240 -20 L300 -60 L290 0 L300 60 L240 20 Q180 80 0 80 Q-200 80 -260 0Z" fill="#20c997" ${P5}/>`;
-  for(let i=0;i<5;i++) g+=`<path d="M${-150+i*70} -78 L${-150+i*70} 78" stroke="${INK}" stroke-width="4"/><path d="M${-150+i*70} -78 L${-150+i*70} -78" />`;
-  g+=[["#ff6b6b",-150],["#ffd43b",-80],["#4dabf7",-10],["#cc5de8",60]].map(([c,a])=>`<rect x="${a}" y="-76" width="60" height="30" fill="${c}" opacity=".7"/>`).join("");
-  g+=`<path d="M-250 -40 L-300 -120 M-240 -50 L-280 -140" ${P5}/><circle cx="-300" cy="-130" r="24" fill="#ffd43b" ${P5}/><circle cx="-280" cy="-150" r="24" fill="#ffd43b" ${P5}/><path d="M-312 -130 L-288 -130 M-292 -150 L-268 -150" stroke="${INK}" stroke-width="5"/>`;
-  const ax=-260-pk*140; g+=`<path d="M-230 30 L${ax+40} 60" ${P5} stroke-width="14"/><circle cx="${ax}" cy="64" r="34" fill="#ff922b" ${P5}/>`;
-  if(pk>.8) g+=`<path d="M${ax-40} 64 l-60 -40 M${ax-40} 64 l-70 0 M${ax-40} 64 l-60 40" stroke="${Y}" stroke-width="10" stroke-linecap="round"/>`;
-  return g5(x,y,s*(o.flip?-1:1)*-1,0,g).replace(/scale\(-?[\d.]+\)/,m=>m); }
+function mantis(x,y,s,t,o){ o=o||{}; const pk=o.punch||0, cols=["#20c997","#51cf66","#fcc419","#ff922b","#ff6b6b","#4dabf7"]; let g="";
+  // tail fan (right) -> segments -> head (left). Faces left; the club shoots left.
+  g+=`<path d="M230 0 L320 -70 L340 0 L320 70Z" fill="#4dabf7" ${P5}/>`;
+  for(let i=5;i>=0;i--) g+=`<ellipse cx="${200-i*62}" cy="${Math.sin(i*.6+t*2)*6}" rx="56" ry="${62+i*4}" fill="${cols[i]}" ${P5}/>`;
+  g+=`<path d="M-150 -40 Q-260 -60 -280 0 Q-260 50 -150 40Z" fill="#20c997" ${P5}/>`;
+  for(const [ex,ey] of [[-240,-150],[-200,-160]]) g+=`<path d="M-230 -40 L${ex} ${ey+20}" stroke="${INK}" stroke-width="7"/><ellipse cx="${ex}" cy="${ey}" rx="22" ry="30" fill="#ffd43b" ${P5} stroke-width="5"/><path d="M${ex-18} ${ey} L${ex+18} ${ey}" stroke="${INK}" stroke-width="6"/>`;
+  g+=`<path d="M-270 -20 Q-330 -90 -360 -110 M-265 -10 Q-340 -50 -380 -50" fill="none" stroke="${INK}" stroke-width="4"/>`;
+  const cx=-250-pk*170, cy=70; g+=`<path d="M-180 50 L-220 110 L${cx+30} ${cy+20}" fill="none" stroke="#ff6b6b" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M-180 50 L-220 110 L${cx+30} ${cy+20}" fill="none" stroke="${INK}" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" opacity=".0"/><circle cx="${cx}" cy="${cy+20}" r="30" fill="#ff6b6b" ${P5}/>`;
+  if(pk>.8) g+=`<path d="M${cx-40} ${cy+20} l-60 -40 M${cx-40} ${cy+20} l-70 0 M${cx-40} ${cy+20} l-60 40" stroke="${Y}" stroke-width="10" stroke-linecap="round"/>`;
+  for(let i=0;i<4;i++) g+=`<path d="M${120-i*60} 60 l-10 50" stroke="${INK}" stroke-width="6"/>`;
+  return g5(x,y,s,0,g); }
 function bubble(x,y,r,t,k){ return k>0?`<circle cx="${x}" cy="${y}" r="${r*k}" fill="none" stroke="#e7f5ff" stroke-width="8"/>`+(k>.8?`<circle cx="${x}" cy="${y}" r="${r*.5}" fill="#fff9db" opacity="${(k-.8)*5}"/>`:""):""; }
 function tardi(x,y,s,t,o){ o=o||{}; const tun=o.tun||0; if(tun>.5) return g5(x,y,s,Math.sin(t)*5,`<ellipse rx="120" ry="90" fill="#d8b48a" ${P5}/><path d="M-80 -20 Q0 -40 80 -20 M-90 20 Q0 0 90 20" fill="none" stroke="${INK}" stroke-width="4"/><path d="M-30 -5 l15 10 M15 -5 l15 10" stroke="${INK}" stroke-width="5"/>`);
   let g=`<path d="M-200 0 Q-210 -120 -60 -130 Q100 -140 190 -60 Q230 0 190 60 Q100 130 -60 120 Q-210 110 -200 0Z" fill="#e9c9a0" ${P5}/>`;

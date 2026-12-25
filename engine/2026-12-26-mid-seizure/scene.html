@@ -22,8 +22,8 @@ function starsOf(i){ return T.segs[i].words.filter(w=>w[0].indexOf("*")>=0).map(
 function beat(i,kind,draw,o){ o=o||{}; const t0=i?S(i)-.1:0, t1=i+1<T.segs.length?S(i+1)-.1:T.dur, z=o.z||1.27, y=o.y||1220, x=o.x||540;
   return {t:t0,kind,dof:o.dof,cam:[{t:t0,x,y,z},{t:t1,x:x+(o.dx||0),y:y+(o.dy||0),z:z+(o.dz===undefined?.12:o.dz)}],grade:o.grade,
     draw:(t,lt,cam)=>{ punch(cam,t,starsOf(i)); return draw(t,t0,t1,cam)||{}; }}; }
-function ov(t,i,w,y,str,fs,col,n){ return txt(t,WF(i,w,n),y,str,fs||96,col||INK); }
-function ovc(t,i,w,y,str,fs,col,bg){ const a=WF(i,w); return pop5(540,y,vis(t,a),counter7(540,y,str,fs||68,col||INK,bg||Y)); }
+function ov(t,i,w,y,str,fs,col,n){ fs=fs||96; fs=Math.min(fs,990*fs/tw(str,fs)); return txt(t,WF(i,w,n),y,str,fs,col||INK); }
+function ovc(t,i,w,y,str,fs,col,bg){ const a=WF(i,w); fs=fs||68; fs=Math.min(fs,930*fs/(tw(str,fs)+60)); return pop5(540,y,vis(t,a),counter7(540,y,str,fs||68,col||INK,bg||Y)); }
 function who(x,t,w,arms,face,o){ return guy6(Object.assign({x,y:FL7,s:1.1,t,who:w,flip:x>540,arms:typeof arms==="string"?POSES[arms]:arms,face:face||{e:"happy",m:"grin"}},o||{})); }
 function shock(x,t,w,o){ return who(x,t,w,"up",{e:"wide",m:"scream",brow:1},Object.assign({squash:Math.abs(Math.sin(t*12))*.1},o||{})); }
 function followSign(t,i){ const fo=WF(i,"follow"); return pop5(540,700,vis(t,fo),sign(540,700,1,"FOLLOW +",70,Y,-4)); }
@@ -39,7 +39,7 @@ function xmark(x,y,s,k){ return k>0?g5(x,y,s*k,0,`<path d="M-90 -90 L90 90 M90 -
 window.render=function(t){
   const shots=[
   beat(0,"indoor",(t)=>({m:lying(560,FL7-30,t,true)+who(880,t,"narrator","up",{e:"wide",m:"o",brow:1}),scr:ov(t,0,"seizure",1500,"WHAT DO YOU DO?",100,RED)}),{z:1.15}),
-  beat(1,"indoor",(t)=>{ const tm=WF(1,"time"), hd=WF(1,"hard"), he=WF(1,"head"); return {m:lying(600,FL7-30,t,true)+(t>he?pillow(380,FL7-40,.8):"")+chair(t>hd?lerp(520,980,clamp((t-hd)*2)):520,FL7,1)+watch(250,900,.9,t,t>tm),
+  beat(1,"indoor",(t)=>{ const tm=WF(1,"time"), hd=WF(1,"hard"), he=WF(1,"head"); return {m:lying(600,FL7-30,t,true)+(t>he?pillow(380,FL7-40,.8):"")+chair(t>hd?lerp(520,980,clamp((t-hd)*2)):520,FL7,1)+watch(860,1080,.8,t,t>tm),
     scr:ov(t,1,"time",430,"1. TIME IT",96,INK)+ov(t,1,"hard",540,"2. MOVE HARD THINGS",80,INK)+ov(t,1,"head",650,"3. CUSHION THE HEAD",80,BLU)}; }),
   beat(2,"indoor",(t)=>{ const dn=WF(2,"down"), mo=WF(2,"mouth"); return {m:lying(560,FL7-30,t,true)+xmark(400,1100,1,clamp((t-dn)*4))+xmark(720,1100,1,clamp((t-mo)*4)),
     scr:ov(t,2,"down",430,"DON'T HOLD THEM DOWN",80,RED)+ov(t,2,"mouth",550,"NOTHING IN THEIR MOUTH",76,RED)}; }),

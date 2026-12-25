@@ -8,11 +8,11 @@ function gas(t,x0,x1,y,k){ let g=""; for(let i=0;i<8;i++){ const p=((t*.4+i*.125
 function wind(x,y,t){ return [0,1,2].map(i=>`<path d="M${x+((t*200+i*120)%300)} ${y+i*50} l120 0 m-20 -14 l20 14 l-20 14" fill="none" stroke="#74c0fc" stroke-width="7" stroke-linecap="round"/>`).join(""); }
 window.render=function(t){
   const shots=[
-  beat(0,"desert",(t)=>({m:acacia(300,FL7,1,t,false)+acacia(800,FL7,.9,t,false)+gas(t,350,760,980,1)+shock(560,t,"sceptic",{s:.9}),scr:ov(t,0,"warn",1500,"TREES TALK?!",120,PUR)}),{z:1.15}),
-  beat(1,"desert",(t)=>{ const tn=WF(1,"tannins"); return {m:acacia(380,FL7,1.1,t,t>tn)+giraffe(780,FL7,1,t,true),scr:ov(t,1,"giraffe",430,"CHOMP!",110,INK)+ovc(t,1,"tannins",560,"BITTER TANNINS",76,"#fff",BROWN6)}; }),
-  beat(2,"desert",(t)=>{ const et=WF(2,"ethylene"); return {m:acacia(250,FL7,.9,t,true)+acacia(850,FL7,.8,t,false)+gas(t,300,820,900,clamp((t-et)*.8+.2))+wind(380,1180,t),scr:ov(t,2,"ethylene",430,"A WARNING GAS",96,PUR)+ovc(t,2,"wind",560,"ETHYLENE ON THE WIND",64,INK,Y)}; }),
-  beat(3,"desert",(t)=>{ const bt=WF(3,"bitter"); return {m:acacia(250,FL7,.9,t,true)+acacia(800,FL7,.9,t,t>bt)+giraffe(560,FL7,.7,t,false),scr:ov(t,3,"bitter",430,"BITTER TOO!",110,RED)+ov(t,3,"before",560,"BEFORE THE GIRAFFE ARRIVES",64,INK)}; }),
-  beat(4,"desert",(t)=>({m:wind(80,1000,t)+giraffe(lerp(700,380,prog(t,S(4),E(4))),FL7,.85,t,false)+acacia(900,FL7,.7,t,true)+acacia(150,FL7,.8,t,false),scr:ov(t,4,"into",430,"WALK INTO THE WIND",88,BLU)+ovc(t,4,"message",560,"TREES THAT DIDN'T GET THE MESSAGE",50,INK,Y)}),{dx:-40}),
+  beat(0,"savanna",(t)=>({m:acacia(300,FL7,1,t,false)+acacia(800,FL7,.9,t,false)+gas(t,350,760,980,1)+shock(560,t,"sceptic",{s:.9}),scr:ov(t,0,"warn",1500,"TREES TALK?!",120,PUR)}),{z:1.15}),
+  beat(1,"savanna",(t)=>{ const tn=WF(1,"tannins"); return {m:acacia(380,FL7,1.1,t,t>tn)+giraffe(780,FL7,1,t,true),scr:ov(t,1,"giraffe",430,"CHOMP!",110,INK)+ovc(t,1,"tannins",560,"BITTER TANNINS",76,"#fff",BROWN6)}; }),
+  beat(2,"savanna",(t)=>{ const et=WF(2,"ethylene"); return {m:acacia(250,FL7,.9,t,true)+acacia(850,FL7,.8,t,false)+gas(t,300,820,900,clamp((t-et)*.8+.2))+wind(380,1180,t),scr:ov(t,2,"ethylene",430,"A WARNING GAS",96,PUR)+ovc(t,2,"wind",560,"ETHYLENE ON THE WIND",64,INK,Y)}; }),
+  beat(3,"savanna",(t)=>{ const bt=WF(3,"bitter"); return {m:acacia(250,FL7,.9,t,true)+acacia(800,FL7,.9,t,t>bt)+giraffe(560,FL7,.7,t,false),scr:ov(t,3,"bitter",430,"BITTER TOO!",110,RED)+ov(t,3,"before",560,"BEFORE THE GIRAFFE ARRIVES",64,INK)}; }),
+  beat(4,"savanna",(t)=>({m:wind(80,1000,t)+giraffe(lerp(700,380,prog(t,S(4),E(4))),FL7,.85,t,false)+acacia(900,FL7,.7,t,true)+acacia(150,FL7,.8,t,false),scr:ov(t,4,"into",430,"WALK INTO THE WIND",88,BLU)+ovc(t,4,"message",560,"TREES THAT DIDN'T GET THE MESSAGE",50,INK,Y)}),{dx:-40}),
   beat(5,"day",(t)=>({m:acacia(330,FL7,.9,t,false)+who(820,t,"narrator",poseAt6(t,[[0,"point"],[WF(5,"follow"),"pointUp"]])),scr:ov(t,5,"trees",430,"DID YOU KNOW?",96,RED)+followSign(t,5)}),{z:1.15}),
   ];
   document.getElementById("s").innerHTML=run7(t,shots,hook7("THESE TREES","WARN EACH OTHER",GRN),S(1)-.15);

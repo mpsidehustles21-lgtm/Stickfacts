@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>@font-face{font-family:Marker;src:url(../fonts/PermanentMarker-Regular.ttf)}@font-face{font-family:Hand;src:url(../fonts/PatrickHand-Regular.ttf)}
+html,body{margin:0;padding:0;background:#fbf8f0;overflow:hidden}svg{display:block}</style></head>
+<body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../lib.js"></script>
+<script src="../lib5.js"></script>
+<script src="../lib6.js"></script>
+<script src="../lib7.js"></script>
+<script>
+// HYPE STYLE helpers (owner-approved 2026-12-24, from sample-hype-platypus): slam, flash, punch, txt
+// big number slam with shake: scale 2.4 -> 1, tilt, then a little bounce
+function slam(t,t0,txt,col){ const lt=t-t0; if(lt<0) return ""; const k=clamp(lt/.16), sc=lerp(2.6,1,eio6(k))*(1+.06*Math.sin(clamp(lt-.16,0,.4)*25)*Math.exp(-lt*4)), r=lerp(-18,-6,k);
+  return g5(170,300,sc,r,`<circle r="105" fill="${col||RED}" ${P5} stroke-width="8"/><text y="${txt.length>2?24:42}" text-anchor="middle" ${MK} font-size="${txt.length>2?72:130}" fill="#fff" stroke="${INK}" stroke-width="5" paint-order="stroke">${txt}</text>`); }
+function flash(t,t0){ const k=1-clamp((t-t0)/.12); return t>=t0&&k>0?`<rect x="0" y="0" width="1080" height="1920" fill="#fff" opacity="${k*.55}"/>`:""; }
+// punch zoom keys for a shot: base cam + a kick on given times
+function punch(c,t,ts){ let z=0; for(const a of ts){ const d=t-a; if(d>=0&&d<.35) z+=.09*Math.sin(Math.PI*clamp(d/.35))*(1-d/.35)*2; } c.z*=1+z; c.r=(c.r||0)+z*12*Math.sin(t*40); return c; }
+function txt(t,a,y,str,fs,col){ return pop5(540,y,vis(t,a),ink(540,y,str,fs,col,{stroke:true})); }
+// KIT (2026-12-25): quick shot builders on top of the hype helpers. One beat per script line.
+function starsOf(i){ return T.segs[i].words.filter(w=>w[0].indexOf("*")>=0).map(w=>w[1]); }
+function beat(i,kind,draw,o){ o=o||{}; const t0=i?S(i)-.1:0, t1=i+1<T.segs.length?S(i+1)-.1:T.dur, z=o.z||1.27, y=o.y||1220, x=o.x||540;
+  return {t:t0,kind,dof:o.dof,cam:[{t:t0,x,y,z},{t:t1,x:x+(o.dx||0),y:y+(o.dy||0),z:z+(o.dz===undefined?.12:o.dz)}],grade:o.grade,
+    draw:(t,lt,cam)=>{ punch(cam,t,starsOf(i)); return draw(t,t0,t1,cam)||{}; }}; }
+function ov(t,i,w,y,str,fs,col,n){ fs=fs||96; fs=Math.min(fs,990*fs/tw(str,fs)); return txt(t,WF(i,w,n),y,str,fs,col||INK); }
+function ovc(t,i,w,y,str,fs,col,bg){ const a=WF(i,w); fs=fs||68; fs=Math.min(fs,930*fs/(tw(str,fs)+60)); return pop5(540,y,vis(t,a),counter7(540,y,str,fs||68,col||INK,bg||Y)); }
+function who(x,t,w,arms,face,o){ return guy6(Object.assign({x,y:FL7,s:1.1,t,who:w,flip:x>540,arms:typeof arms==="string"?POSES[arms]:arms,face:face||{e:"happy",m:"grin"}},o||{})); }
+function shock(x,t,w,o){ return who(x,t,w,"up",{e:"wide",m:"scream",brow:1},Object.assign({squash:Math.abs(Math.sin(t*12))*.1},o||{})); }
+function followSign(t,i){ const fo=WF(i,"follow"); return pop5(540,700,vis(t,fo),sign(540,700,1,"FOLLOW +",70,Y,-4)); }
+function numSlam(t,i){ const w=T.segs[i].words; for(const x of w){ const b=x[0].toLowerCase().replace(/[^a-z]/g,""); if(b==="number"){ const nx=w[w.indexOf(x)+1]; const n={one:1,two:2,three:3,four:4,five:5}[(nx?nx[0]:"").toLowerCase().replace(/[^a-z]/g,"")]; if(n) return slam(t,x[1],"#"+n)+flash(t,x[1]); } } return ""; }
+function water(t,col){ let g=`<rect x="-400" y="-400" width="1880" height="2720" fill="${col||"#0b4f6c"}"/>`; for(let i=0;i<14;i++){ const p=(t*.25+i*.13)%1; g+=`<circle cx="${80+i*70}" cy="${1700-p*1400}" r="${8+i%3*4}" fill="none" stroke="#a5d8ff" stroke-width="3" opacity="${.6*(1-p)}"/>`; } return g; }
+function snowfall(t,n){ let g=""; for(let i=0;i<(n||30);i++){ const p=(t*.08+i*.033)%1; g+=`<circle cx="${(i*137)%1080+Math.sin(t+i)*20}" cy="${300+p*1300}" r="${3+i%3*2}" fill="#e9ecef" opacity=".7"/>`; } return g; }
+// Weird Animal Fact #6: axolotl
+function axo(x,y,s,t,o){ o=o||{}; const leg=o.leg===undefined?1:o.leg, w=Math.sin(t*3)*6; let g=`<path d="M60 0 Q260 ${-20+w} 330 ${10+w} Q260 50 60 40Z" fill="#fcc2d7" ${P5}/>`;
+  g+=`<path d="M-40 40 L-60 ${40+90*leg} M80 40 L90 ${40+90*leg}" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M-30 40 L-10 130 M100 40 L120 130" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>`;
+  g+=`<ellipse cx="40" cy="10" rx="140" ry="55" fill="#fcc2d7" ${P5}/><ellipse cx="-110" cy="-10" rx="90" ry="70" fill="#fcc2d7" ${P5}/>`;
+  for(const sy of [-1,1]) for(let i=0;i<3;i++) g+=`<path d="M-120 ${-10+sy*40} q${-40+i*10} ${sy*(30+i*20)} ${-60+i*30} ${sy*(70+i*15)}" fill="none" stroke="#f06595" stroke-width="12" stroke-linecap="round"/>`;
+  g+=`<circle cx="-150" cy="-25" r="9" fill="${INK}"/><circle cx="-80" cy="-25" r="9" fill="${INK}"/><path d="M-150 15 Q-115 40 -80 15" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`;
+  if(o.heart) g+=`<path d="M20 0 c-20 -30 -60 -5 -30 25 l30 25 l30 -25 c30 -30 -10 -55 -30 -25Z" fill="${RED}" stroke="${INK}" stroke-width="4" opacity="${.6+.4*Math.sin(t*8)}"/>`;
+  return g5(x,y,s,0,g); }
+window.render=function(t){
+  const tank="#3bc9db";
+  const shots=[
+  beat(0,"none",(t)=>({m:water(t,"#1098ad")+axo(560,1260,1.5,t)+`<text x="540" y="1480" text-anchor="middle" ${MK} font-size="70" fill="#fff">*sparkle*</text>`,scr:ov(t,0,"anything",1500,"REGROWS ANYTHING",100,"#fff")}),{z:1.12}),
+  beat(1,"none",(t)=>{ const gb=WF(1,"grows"); return {m:water(t,"#1098ad")+axo(560,1260,1.4,t,{leg:t<WF(1,"leg")?1:t<gb?0:clamp((t-gb)*.8)}),scr:numSlam(t,1)+ov(t,1,"leg",430,"LOST A LEG?",96,"#fff")+ovc(t,1,"no",560,"GROWS BACK · NO SCAR",64,INK,Y)}; }),
+  beat(2,"none",(t)=>({m:water(t,"#1098ad")+axo(560,1260,1.4,t,{heart:t>WF(2,"heart")}),scr:numSlam(t,2)+ov(t,2,"heart",430,"HEART",96,RED)+ov(t,2,"spinal",540,"SPINAL CORD",86,"#fff")+ov(t,2,"brain",650,"BRAIN!",110,Y)})),
+  beat(3,"none",(t)=>({m:water(t,"#1098ad")+axo(560,1260,1.5,t),scr:numSlam(t,3)+ov(t,3,"baby",430,"A BABY FOREVER",96,"#fff")+ovc(t,3,"gills",560,"THE FRILLS = GILLS",66,INK,Y)}),{dz:.25}),
+  beat(4,"savanna",(t)=>({m:axo(540,1250,1,t)+g5(540,900,1,0,`<path d="M-150 60 L-120 -60 L0 -100 L120 -60 L150 60Z" fill="#e8590c" opacity=".25" ${P5}/>`),scr:numSlam(t,4)+ov(t,4,"xolotl",430,"NAMED AFTER XOLOTL",80,INK)+ovc(t,4,"god",560,"AN AZTEC GOD",72,INK,Y)})),
+  beat(5,"none",(t)=>{ const ce=WF(5,"critically"); return {m:`<rect x="-400" y="-400" width="1880" height="2720" fill="${t>ce?"#868e96":"#e3fafc"}"/>`+axo(560,1260,1.1,t)+(t<ce?[0,1,2,3].map(i=>axo(200+i*230,1500,.3,t+i)).join(""):""),scr:numSlam(t,5)+ov(t,5,"millions",430,"MILLIONS IN TANKS...",80,INK)+ovc(t,5,"critically",560,"WILD: CRITICALLY ENDANGERED",54,"#fff",RED)}; }),
+  beat(6,"day",(t)=>({m:axo(380,1100,.6,t)+who(840,t,"narrator",poseAt6(t,[[0,"point"],[WF(6,"follow"),"pointUp"]])),scr:ov(t,6,"which",430,"WHICH ONE GOT YOU?",84,RED)+followSign(t,6)}),{z:1.15}),
+  ];
+  document.getElementById("s").innerHTML=run7(t,shots,hook7("THIS ANIMAL REGROWS","ALMOST ANYTHING",PUR),S(1)-.15);
+};
+document.fonts.ready.then(()=>render(0));
+</script>
+</body></html>

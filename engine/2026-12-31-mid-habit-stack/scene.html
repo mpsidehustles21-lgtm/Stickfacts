@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>@font-face{font-family:Marker;src:url(../fonts/PermanentMarker-Regular.ttf)}@font-face{font-family:Hand;src:url(../fonts/PatrickHand-Regular.ttf)}
+html,body{margin:0;padding:0;background:#fbf8f0;overflow:hidden}svg{display:block}</style></head>
+<body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../lib.js"></script>
+<script src="../lib5.js"></script>
+<script src="../lib6.js"></script>
+<script src="../lib7.js"></script>
+<script>
+// HYPE STYLE helpers (owner-approved 2026-12-24, from sample-hype-platypus): slam, flash, punch, txt
+// big number slam with shake: scale 2.4 -> 1, tilt, then a little bounce
+function slam(t,t0,txt,col){ const lt=t-t0; if(lt<0) return ""; const k=clamp(lt/.16), sc=lerp(2.6,1,eio6(k))*(1+.06*Math.sin(clamp(lt-.16,0,.4)*25)*Math.exp(-lt*4)), r=lerp(-18,-6,k);
+  return g5(170,300,sc,r,`<circle r="105" fill="${col||RED}" ${P5} stroke-width="8"/><text y="${txt.length>2?24:42}" text-anchor="middle" ${MK} font-size="${txt.length>2?72:130}" fill="#fff" stroke="${INK}" stroke-width="5" paint-order="stroke">${txt}</text>`); }
+function flash(t,t0){ const k=1-clamp((t-t0)/.12); return t>=t0&&k>0?`<rect x="0" y="0" width="1080" height="1920" fill="#fff" opacity="${k*.55}"/>`:""; }
+// punch zoom keys for a shot: base cam + a kick on given times
+function punch(c,t,ts){ let z=0; for(const a of ts){ const d=t-a; if(d>=0&&d<.35) z+=.09*Math.sin(Math.PI*clamp(d/.35))*(1-d/.35)*2; } c.z*=1+z; c.r=(c.r||0)+z*12*Math.sin(t*40); return c; }
+function txt(t,a,y,str,fs,col){ return pop5(540,y,vis(t,a),ink(540,y,str,fs,col,{stroke:true})); }
+// KIT (2026-12-25): quick shot builders on top of the hype helpers. One beat per script line.
+function starsOf(i){ return T.segs[i].words.filter(w=>w[0].indexOf("*")>=0).map(w=>w[1]); }
+function beat(i,kind,draw,o){ o=o||{}; const t0=i?S(i)-.1:0, t1=i+1<T.segs.length?S(i+1)-.1:T.dur, z=o.z||1.27, y=o.y||1220, x=o.x||540;
+  return {t:t0,kind,dof:o.dof,cam:[{t:t0,x,y,z},{t:t1,x:x+(o.dx||0),y:y+(o.dy||0),z:z+(o.dz===undefined?.12:o.dz)}],grade:o.grade,
+    draw:(t,lt,cam)=>{ punch(cam,t,starsOf(i)); return draw(t,t0,t1,cam)||{}; }}; }
+function ov(t,i,w,y,str,fs,col,n){ fs=fs||96; fs=Math.min(fs,990*fs/tw(str,fs)); return txt(t,WF(i,w,n),y,str,fs,col||INK); }
+function ovc(t,i,w,y,str,fs,col,bg){ const a=WF(i,w); fs=fs||68; fs=Math.min(fs,930*fs/(tw(str,fs)+60)); return pop5(540,y,vis(t,a),counter7(540,y,str,fs||68,col||INK,bg||Y)); }
+function who(x,t,w,arms,face,o){ return guy6(Object.assign({x,y:FL7,s:1.1,t,who:w,flip:x>540,arms:typeof arms==="string"?POSES[arms]:arms,face:face||{e:"happy",m:"grin"}},o||{})); }
+function shock(x,t,w,o){ return who(x,t,w,"up",{e:"wide",m:"scream",brow:1},Object.assign({squash:Math.abs(Math.sin(t*12))*.1},o||{})); }
+function followSign(t,i){ const fo=WF(i,"follow"); return pop5(540,700,vis(t,fo),sign(540,700,1,"FOLLOW +",70,Y,-4)); }
+function numSlam(t,i){ const w=T.segs[i].words; for(const x of w){ const b=x[0].toLowerCase().replace(/[^a-z]/g,""); if(b==="number"){ const nx=w[w.indexOf(x)+1]; const n={one:1,two:2,three:3,four:4,five:5}[(nx?nx[0]:"").toLowerCase().replace(/[^a-z]/g,"")]; if(n) return slam(t,x[1],"#"+n)+flash(t,x[1]); } } return ""; }
+function water(t,col){ let g=`<rect x="-400" y="-400" width="1880" height="2720" fill="${col||"#0b4f6c"}"/>`; for(let i=0;i<14;i++){ const p=(t*.25+i*.13)%1; g+=`<circle cx="${80+i*70}" cy="${1700-p*1400}" r="${8+i%3*4}" fill="none" stroke="#a5d8ff" stroke-width="3" opacity="${.6*(1-p)}"/>`; } return g; }
+function snowfall(t,n){ let g=""; for(let i=0;i<(n||30);i++){ const p=(t*.08+i*.033)%1; g+=`<circle cx="${(i*137)%1080+Math.sin(t+i)*20}" cy="${300+p*1300}" r="${3+i%3*2}" fill="#e9ecef" opacity=".7"/>`; } return g; }
+// Useful: habit stacking for New Year's resolutions
+function mug(x,y,s,t){ return g5(x,y,s,0,`<rect x="-60" y="-70" width="120" height="140" rx="14" fill="#fff" ${P5}/><path d="M60 -30 Q110 -30 110 10 Q110 40 60 40" fill="none" ${P5}/>`+[0,1].map(i=>`<path d="M${-20+i*40} -90 q-14 -30 0 -60" fill="none" stroke="#adb5bd" stroke-width="6" opacity="${.5+.5*Math.sin(t*3+i)}"/>`).join("")); }
+function block(x,y,s,txt,c,k){ return k>0?g5(x,y-(1-k)*200,s,0,`<rect x="-200" y="-55" width="400" height="110" rx="16" fill="${c}" ${P5}/><text y="18" text-anchor="middle" ${MK} font-size="46" fill="${INK}">${txt}</text>`):""; }
+window.render=function(t){
+  const shots=[
+  beat(0,"day",(t)=>({m:calendar(540,1020,1.1,"JAN","1",0)+who(860,t,"narrator","point",{e:"happy",m:"grin"},{s:1}),scr:ov(t,0,"resolution",1500,"KEEP YOUR RESOLUTION",86,RED)}),{z:1.12}),
+  beat(1,"indoor",(t)=>({m:block(540,1180,1.2,"OLD HABIT",Y,1)+block(540,1040,1.2,"+ NEW HABIT",GRN,clamp((t-WF(1,"tie"))*3)),scr:ov(t,1,"already",430,"TIE IT TO SOMETHING",80,INK)+ovc(t,1,"already",560,"YOU ALREADY DO",72,INK,Y)})),
+  beat(2,"indoor",(t)=>{ const pu=WF(2,"ten"), br=WF(2,"brush"), pg=WF(2,"one"); return {m:t<br?mug(330,1100,1.2,t)+who(760,t,"sceptic",t>pu?POSES.up:POSES.idle,{e:"happy",m:"grin"},{squash:t>pu?Math.abs(Math.sin(t*6))*.15:0}):who(540,t,"sceptic",t>pg?"hold":"idle",{e:"dot",m:"smile"}),scr:(t<br?ov(t,2,"coffee",430,"COFFEE → 10 PUSH-UPS",76,INK):ov(t,2,"brush",430,"TEETH → 1 PAGE",86,INK))}; }),
+  beat(3,"indoor",(t)=>({m:block(540,1180,1.2,"OLD HABIT",Y,1)+block(540,1040,1.2,"NEW HABIT",GRN,1)+g5(800,960,1,0,`<path d="M0 -60 Q40 -60 40 -20 L40 20 L-40 20 L-40 -20 Q-40 -60 0 -60Z M-50 20 L50 20 L60 40 L-60 40Z" fill="${Y}" ${P5}/>`),scr:ov(t,3,"reminder",430,"THE OLD ONE = THE REMINDER",66,INK)+ovc(t,3,"willpower",560,"NO WILLPOWER NEEDED",66,"#fff",GRN)})),
+  beat(4,"day",(t)=>({m:mug(330,1100,1,t)+who(820,t,"narrator",poseAt6(t,[[0,"point"],[WF(4,"follow"),"pointUp"]])),scr:ov(t,4,"stack",430,"WHAT WILL YOU STACK?",80,RED)+followSign(t,4)}),{z:1.15}),
+  ];
+  document.getElementById("s").innerHTML=run7(t,shots,hook7("KEEP YOUR","RESOLUTION",GRN),S(1)-.15);
+};
+document.fonts.ready.then(()=>render(0));
+</script>
+</body></html>

@@ -28,3 +28,22 @@
 | 2026-12-25 | 2026-12-25-am-platypus (LENGTH TEST 41.6 s, voice D, hype style; Weird Animal Fact #1) | Platypus: mammal that lays eggs; milk seeps from skin patches (no nipples); no stomach; hunts eyes shut using electroreception in its bill; males have venomous hind-leg spurs, pain lasts days; glows blue-green under UV (2020 study) |
 | 2026-12-25 | 2026-12-25-mid-free-trials (voice D, hype style, 27.6 s) | Useful: free trials auto-renew into paid plans if you don't cancel; set a reminder for 2 days before the trial ends, then keep or cancel |
 | 2026-12-25 | 2026-12-25-pm-first-call (voice D, hype style, 27.5 s) | 3 Apr 1973, Martin Cooper made the first handheld mobile call on a New York street, to a rival engineer building the same thing; prototype ~1 kg, battery ~20-30 min (said 'about half an hour'); no brand names shown |
+| 2026-12-26 | 2026-12-26-am-vampire-squid (Weird Animal Fact #2, 42 s length test) | vampire squid: own ancient order (Vampyromorphida), eats marine snow, oxygen minimum zone ~600-900 m, cloak defence, Vampyroteuthis infernalis |
+| 2026-12-26 | 2026-12-26-mid-seizure (useful) | seizure first aid: time it, clear area, cushion head, don't restrain, nothing in mouth, recovery position, ambulance if >5 min |
+| 2026-12-26 | 2026-12-26-pm-holland-drinks (wow, topical) | Tom Holland stocked a reshoot set with his own alcohol-free beer brand (brother bought it from a supermarket), not a paid deal; film and brand not named on screen |
+| 2026-12-27 | 2026-12-27-am-greenland-shark (Weird Animal Fact #3) | Greenland shark ~400 yr, ~1 cm/yr, adult ~150, very slow, eye parasite, toxic fresh meat fermented in Iceland |
+| 2026-12-27 | 2026-12-27-mid-crying-nose (body) | tears drain via puncta and nasolacrimal duct into the nose |
+| 2026-12-27 | 2026-12-27-pm-curie (history) | Marie Curie: 2 Nobels in 2 sciences, notebooks still radioactive, kept in lead-lined boxes, waiver |
+| 2026-12-28 | 2026-12-28-am-mantis-shrimp (Weird Animal Fact #4) | mantis shrimp: ~80 km/h strike, cavitation flash, cracks aquarium glass, up to 16 photoreceptor types but poor at fine colour discrimination |
+| 2026-12-28 | 2026-12-28-mid-two-minute (useful) | two-minute rule for procrastination |
+| 2026-12-28 | 2026-12-28-pm-acacia (nature) | acacias make leaves bitter (tannins) and release ethylene that warns nearby trees; giraffes browse upwind |
+| 2026-12-29 | 2026-12-29-am-crows (Weird Animal Fact #5) | Univ. of Washington mask study, crows teach each other, tools, crow 'funerals', gifts |
+| 2026-12-29 | 2026-12-29-mid-burns (useful) | burns: cool running water 20 min, no ice/butter/toothpaste, cling film, get help for big/deep/face/hands |
+| 2026-12-29 | 2026-12-29-pm-bananas (food) | botanically bananas, grapes, tomatoes, avocados are berries; strawberries aren't |
+| 2026-12-30 | 2026-12-30-am-axolotl (Weird Animal Fact #6) | axolotl regeneration (limbs, heart, spinal cord, brain), neoteny, named after Xolotl, critically endangered in the wild |
+| 2026-12-30 | 2026-12-30-mid-choking (useful) | adult choking: up to 5 back blows, up to 5 abdominal thrusts, repeat, call ambulance |
+| 2026-12-30 | 2026-12-30-pm-hum (try-it, 17.7 s) | you can't keep humming with your nose pinched |
+| 2026-12-31 | 2026-12-31-am-tardigrade (Weird Animal Fact #7) | tardigrades ~0.5 mm, 2007 FOTON-M3 open space 10 days, tun state, near absolute zero + radiation, in moss |
+| 2026-12-31 | 2026-12-31-mid-habit-stack (useful) | habit stacking for New Year's resolutions |
+| 2026-12-31 | 2026-12-31-pm-new-year (geography) | New Year spans ~26 h: Kiribati Line Islands first (UTC+14), American Samoa among last inhabited, Baker Island last (UTC-12) |
+| 2026-12-26 | long-2026-12-26-weird-animals (16:9 long-form) | 25 weird animal facts (octopus hearts, wombat cubes, otters holding hands, koala prints, flamingo colour, butterfly feet, sloth breath, shrimp heart, hummingbirds backwards, elephants can't jump, cats no sweet taste, owl eyes, sea stars, giraffe tongue, horned lizard blood, pufferfish sand art, immortal jellyfish, Greenland shark, waggle dance, gentoo pebbles, dolphin names, woodpecker tongue, cow friends, mantis shrimp, tardigrades) |

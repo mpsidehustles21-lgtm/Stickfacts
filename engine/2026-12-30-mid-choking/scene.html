@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>@font-face{font-family:Marker;src:url(../fonts/PermanentMarker-Regular.ttf)}@font-face{font-family:Hand;src:url(../fonts/PatrickHand-Regular.ttf)}
+html,body{margin:0;padding:0;background:#fbf8f0;overflow:hidden}svg{display:block}</style></head>
+<body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../lib.js"></script>
+<script src="../lib5.js"></script>
+<script src="../lib6.js"></script>
+<script src="../lib7.js"></script>
+<script>
+// HYPE STYLE helpers (owner-approved 2026-12-24, from sample-hype-platypus): slam, flash, punch, txt
+// big number slam with shake: scale 2.4 -> 1, tilt, then a little bounce
+function slam(t,t0,txt,col){ const lt=t-t0; if(lt<0) return ""; const k=clamp(lt/.16), sc=lerp(2.6,1,eio6(k))*(1+.06*Math.sin(clamp(lt-.16,0,.4)*25)*Math.exp(-lt*4)), r=lerp(-18,-6,k);
+  return g5(170,300,sc,r,`<circle r="105" fill="${col||RED}" ${P5} stroke-width="8"/><text y="${txt.length>2?24:42}" text-anchor="middle" ${MK} font-size="${txt.length>2?72:130}" fill="#fff" stroke="${INK}" stroke-width="5" paint-order="stroke">${txt}</text>`); }
+function flash(t,t0){ const k=1-clamp((t-t0)/.12); return t>=t0&&k>0?`<rect x="0" y="0" width="1080" height="1920" fill="#fff" opacity="${k*.55}"/>`:""; }
+// punch zoom keys for a shot: base cam + a kick on given times
+function punch(c,t,ts){ let z=0; for(const a of ts){ const d=t-a; if(d>=0&&d<.35) z+=.09*Math.sin(Math.PI*clamp(d/.35))*(1-d/.35)*2; } c.z*=1+z; c.r=(c.r||0)+z*12*Math.sin(t*40); return c; }
+function txt(t,a,y,str,fs,col){ return pop5(540,y,vis(t,a),ink(540,y,str,fs,col,{stroke:true})); }
+// KIT (2026-12-25): quick shot builders on top of the hype helpers. One beat per script line.
+function starsOf(i){ return T.segs[i].words.filter(w=>w[0].indexOf("*")>=0).map(w=>w[1]); }
+function beat(i,kind,draw,o){ o=o||{}; const t0=i?S(i)-.1:0, t1=i+1<T.segs.length?S(i+1)-.1:T.dur, z=o.z||1.27, y=o.y||1220, x=o.x||540;
+  return {t:t0,kind,dof:o.dof,cam:[{t:t0,x,y,z},{t:t1,x:x+(o.dx||0),y:y+(o.dy||0),z:z+(o.dz===undefined?.12:o.dz)}],grade:o.grade,
+    draw:(t,lt,cam)=>{ punch(cam,t,starsOf(i)); return draw(t,t0,t1,cam)||{}; }}; }
+function ov(t,i,w,y,str,fs,col,n){ fs=fs||96; fs=Math.min(fs,990*fs/tw(str,fs)); return txt(t,WF(i,w,n),y,str,fs,col||INK); }
+function ovc(t,i,w,y,str,fs,col,bg){ const a=WF(i,w); fs=fs||68; fs=Math.min(fs,930*fs/(tw(str,fs)+60)); return pop5(540,y,vis(t,a),counter7(540,y,str,fs||68,col||INK,bg||Y)); }
+function who(x,t,w,arms,face,o){ return guy6(Object.assign({x,y:FL7,s:1.1,t,who:w,flip:x>540,arms:typeof arms==="string"?POSES[arms]:arms,face:face||{e:"happy",m:"grin"}},o||{})); }
+function shock(x,t,w,o){ return who(x,t,w,"up",{e:"wide",m:"scream",brow:1},Object.assign({squash:Math.abs(Math.sin(t*12))*.1},o||{})); }
+function followSign(t,i){ const fo=WF(i,"follow"); return pop5(540,700,vis(t,fo),sign(540,700,1,"FOLLOW +",70,Y,-4)); }
+function numSlam(t,i){ const w=T.segs[i].words; for(const x of w){ const b=x[0].toLowerCase().replace(/[^a-z]/g,""); if(b==="number"){ const nx=w[w.indexOf(x)+1]; const n={one:1,two:2,three:3,four:4,five:5}[(nx?nx[0]:"").toLowerCase().replace(/[^a-z]/g,"")]; if(n) return slam(t,x[1],"#"+n)+flash(t,x[1]); } } return ""; }
+function water(t,col){ let g=`<rect x="-400" y="-400" width="1880" height="2720" fill="${col||"#0b4f6c"}"/>`; for(let i=0;i<14;i++){ const p=(t*.25+i*.13)%1; g+=`<circle cx="${80+i*70}" cy="${1700-p*1400}" r="${8+i%3*4}" fill="none" stroke="#a5d8ff" stroke-width="3" opacity="${.6*(1-p)}"/>`; } return g; }
+function snowfall(t,n){ let g=""; for(let i=0;i<(n||30);i++){ const p=(t*.08+i*.033)%1; g+=`<circle cx="${(i*137)%1080+Math.sin(t+i)*20}" cy="${300+p*1300}" r="${3+i%3*2}" fill="#e9ecef" opacity=".7"/>`; } return g; }
+// Useful: adult choking first aid (UK Resus Council / NHS: 5 back blows, 5 abdominal thrusts, call 999/112)
+function hand(x,y,s,r){ return g5(x,y,s,r||0,`<path d="M-40 -30 Q-50 30 0 40 Q50 30 40 -30Z" fill="#fff" ${P5}/>`); }
+window.render=function(t){
+  const shots=[
+  beat(0,"indoor",(t)=>({m:who(540,t,"sceptic",POSES.hold2,{e:"wide",m:"o",brow:1},{lean:.2,squash:Math.abs(Math.sin(t*10))*.06}),scr:ov(t,0,"choking",1500,"CAN'T SPEAK OR COUGH?",80,RED)}),{z:1.12}),
+  beat(1,"indoor",(t)=>{ const n=Math.floor(Math.max(0,t-WF(1,"five"))*2.5), hit=Math.abs(Math.sin(t*8)); return {m:who(470,t,"sceptic","idle",{e:"wide",m:"o"},{lean:.4,squash:hit*.05})+who(720,t,"narrator",POSES.point,{e:"dot",m:"flat"},{flip:true})+hand(610,940-hit*20,.9),scr:ov(t,1,"forward",430,"LEAN THEM FORWARD",86,INK)+ovc(t,1,"back",560,`5 BACK BLOWS (${Math.min(5,n)})`,72,"#fff",RED)}; }),
+  beat(2,"indoor",(t)=>({m:who(560,t,"sceptic","idle",{e:"wide",m:"o"},{lean:.25})+who(640,t,"narrator",POSES.hold,{e:"dot",m:"flat"},{flip:true,s:1.05})+`<path d="M590 ${1000-Math.abs(Math.sin(t*6))*40} l0 -50 l-20 20 m20 -20 l20 20" stroke="${RED}" stroke-width="8" fill="none"/>`,scr:ov(t,2,"stuck",430,"STILL STUCK?",96,INK)+ovc(t,2,"abdominal",560,"5 ABDOMINAL THRUSTS",68,"#fff",RED)+ov(t,2,"upwards",690,"IN & UP",90,RED)})),
+  beat(3,"indoor",(t)=>({m:phone7(540,1100,1.2,"CALL",t>WF(3,"ambulance")?1:0),scr:ov(t,3,"switching",430,"KEEP SWITCHING",90,INK)+ov(t,3,"ambulance",560,"CALL AN AMBULANCE",86,RED)+flash(t,WF(3,"ambulance"))})),
+  beat(4,"day",(t)=>({m:who(330,t,"sceptic","thumb",{e:"happy",m:"grin"})+who(820,t,"narrator",poseAt6(t,[[0,"point"],[WF(4,"follow"),"pointUp"]])),scr:ov(t,4,"known",430,"WOULD YOU HAVE KNOWN?",80,RED)+followSign(t,4)}),{z:1.15}),
+  ];
+  document.getElementById("s").innerHTML=run7(t,shots,hook7("SOMEONE'S CHOKING?","DO THIS",RED),S(1)-.15);
+};
+document.fonts.ready.then(()=>render(0));
+</script>
+</body></html>
