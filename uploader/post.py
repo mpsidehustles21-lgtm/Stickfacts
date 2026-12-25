@@ -191,7 +191,7 @@ def post_instagram(p, video_url):
     # "IG..." tokens = Instagram Login; others (system-user / Facebook tokens) use the Facebook Graph host
     base = "https://graph.instagram.com/v21.0" if tok.startswith("IG") else "https://graph.facebook.com/v21.0"
     c = http("POST", f"{base}/{uid}/media", {"media_type": "REELS", "video_url": video_url,
-                                              "caption": p["caption"][:2200], "share_to_feed": "true",
+                                              "caption": p.get("caption_instagram", p["caption"])[:2200], "share_to_feed": "true",
                                               "access_token": tok})
     cid = c["id"]
     for _ in range(60):
@@ -273,7 +273,7 @@ def post_tiktok(p, video_path):
             want = os.environ.get("TT_PRIVACY") or "PUBLIC_TO_EVERYONE"
             privacy = want if want in allowed else (allowed or ["SELF_ONLY"])[0]
             init = http("POST", "https://open.tiktokapis.com/v2/post/publish/video/init/", {
-                "post_info": {"title": p["caption"][:2200], "privacy_level": privacy, "is_aigc": True,
+                "post_info": {"title": p.get("caption_tiktok", p["caption"])[:2200], "privacy_level": privacy, "is_aigc": True,
                               "disable_comment": False, "disable_duet": False, "disable_stitch": False},
                 "source_info": src}, h)
             _tiktok_put(init["data"]["upload_url"], video_path)
