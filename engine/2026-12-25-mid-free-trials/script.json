@@ -1,0 +1,7 @@
+{"mood":"upbeat","seed":7,"music_vol":0.11,"lines":[
+{"say":"Free trials are built for one thing... you forgetting to cancel.","cap":"Free trials are built for one thing... you *forgetting* to cancel.","pause":0.12},
+{"say":"You sign up for free, the trial quietly ends, and the payments just start.","cap":"You sign up for *free*, the trial quietly ends, and the *payments* just start.","pause":0.12},
+{"say":"Month after month, for something you don't even use!","cap":"Month after month, for something you don't even *use!*","pause":0.12},
+{"say":"So here's the trick: the day you sign up, set a reminder for two days before it ends.","cap":"So here's the trick: the day you sign up, set a *reminder* for *two* days before it ends.","pause":0.12},
+{"say":"Still want it? Keep it. If not, cancel. Done.","cap":"Still want it? *Keep* it. If not, *cancel*. Done.","pause":0.2},
+{"say":"How many are you paying for right now? Send this to a friend who needs it, and follow for a smart fact every day!","cap":"How many are you paying for right now? Send this to a friend who needs it, and follow for a smart fact every day!"}]}
