@@ -1,0 +1,41 @@
+{
+ "mood": "upbeat",
+ "seed": 49,
+ "music_vol": 0.11,
+ "lines": [
+  {
+   "say": "The axolotl can regrow almost anything.",
+   "cap": "The axolotl can regrow almost *anything*.",
+   "pause": 0.12
+  },
+  {
+   "say": "Number one: lose a leg? It grows back. Bones, muscles, nerves, the lot, with no scar.",
+   "cap": "Number *one*: lose a leg? It grows back. Bones, muscles, nerves, the lot, with *no* scar.",
+   "pause": 0.12
+  },
+  {
+   "say": "Number two: it can even repair parts of its heart, its spinal cord and its brain.",
+   "cap": "Number *two*: it can even repair parts of its *heart*, its *spinal* *cord* and its *brain*.",
+   "pause": 0.12
+  },
+  {
+   "say": "Number three: it stays a baby its whole life. Those frilly things on its head are gills.",
+   "cap": "Number *three*: it stays a *baby* its whole life. Those frilly things on its head are gills.",
+   "pause": 0.12
+  },
+  {
+   "say": "Number four: its name comes from Xolotl, an Aztec god said to have turned into one to escape.",
+   "cap": "Number *four*: its name comes from *Xolotl*, an Aztec god said to have turned into one to escape.",
+   "pause": 0.12
+  },
+  {
+   "say": "And number five: there are millions in fish tanks, but in the wild it's critically endangered.",
+   "cap": "And number *five*: there are millions in fish tanks, but in the wild it's *critically* *endangered*.",
+   "pause": 0.12
+  },
+  {
+   "say": "Which one got you? Send this to someone who'd love it, and follow for a weird animal every day!",
+   "cap": "Which one got you? Send this to someone who'd love it, and follow for a *weird* animal every day!"
+  }
+ ]
+}

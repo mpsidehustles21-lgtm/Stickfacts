@@ -1,0 +1,31 @@
+{
+ "mood": "upbeat",
+ "seed": 5,
+ "music_vol": 0.11,
+ "lines": [
+  {
+   "say": "Here's a rule that kills procrastination: the two-minute rule.",
+   "cap": "Here's a rule that kills *procrastination*: the two-minute rule.",
+   "pause": 0.12
+  },
+  {
+   "say": "If a task takes less than two minutes, do it right now.",
+   "cap": "If a task takes less than *two* *minutes*, do it right now.",
+   "pause": 0.12
+  },
+  {
+   "say": "Reply to that message. Put that cup in the dishwasher. Hang up that coat.",
+   "cap": "Reply to that message. Put that cup in the dishwasher. Hang up that *coat*.",
+   "pause": 0.12
+  },
+  {
+   "say": "Tiny jobs pile up into a mountain that feels huge, but it's just lots of two-minute jobs.",
+   "cap": "Tiny jobs pile up into a mountain that *feels* huge, but it's just lots of two-minute jobs.",
+   "pause": 0.12
+  },
+  {
+   "say": "Start now: what's one thing you could finish in two minutes? Follow for a smart fact every day!",
+   "cap": "Start now: what's one thing you could finish in *two* *minutes*? Follow for a smart fact every day!"
+  }
+ ]
+}

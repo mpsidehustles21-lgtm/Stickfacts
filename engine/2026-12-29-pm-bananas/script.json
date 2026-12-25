@@ -1,0 +1,31 @@
+{
+ "mood": "upbeat",
+ "seed": 2,
+ "music_vol": 0.11,
+ "lines": [
+  {
+   "say": "Bananas are berries... and strawberries aren't.",
+   "cap": "Bananas are *berries*... and strawberries *aren't*.",
+   "pause": 0.12
+  },
+  {
+   "say": "To a botanist, a berry is a fruit that grows from one flower, with the seeds inside.",
+   "cap": "To a botanist, a berry is a fruit that grows from *one* flower, with the seeds *inside*.",
+   "pause": 0.12
+  },
+  {
+   "say": "Bananas, grapes, tomatoes... even avocados: all berries.",
+   "cap": "Bananas, grapes, tomatoes... even *avocados*: all berries.",
+   "pause": 0.12
+  },
+  {
+   "say": "Strawberries wear their seeds on the outside, so they don't count!",
+   "cap": "Strawberries wear their seeds on the *outside*, so they don't count!",
+   "pause": 0.12
+  },
+  {
+   "say": "Botany is chaos. Did you know this? Follow for a weird fact every day!",
+   "cap": "Botany is *chaos*. Did you know this? Follow for a weird fact every day!"
+  }
+ ]
+}

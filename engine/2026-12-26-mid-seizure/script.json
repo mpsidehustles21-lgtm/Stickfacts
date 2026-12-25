@@ -1,0 +1,36 @@
+{
+ "mood": "chill",
+ "seed": 27,
+ "music_vol": 0.11,
+ "lines": [
+  {
+   "say": "If someone has a seizure in front of you... here's exactly what to do.",
+   "cap": "If someone has a *seizure* in front of you... here's exactly what to do.",
+   "pause": 0.12
+  },
+  {
+   "say": "First, time it. Then move anything hard or sharp out of the way, and cushion their head.",
+   "cap": "First, *time* it. Then move anything *hard* or sharp out of the way, and cushion their *head*.",
+   "pause": 0.12
+  },
+  {
+   "say": "Don't hold them down, and never put anything in their mouth.",
+   "cap": "Don't hold them *down*, and never put anything in their *mouth*.",
+   "pause": 0.12
+  },
+  {
+   "say": "When the shaking stops, roll them gently onto their side, and stay with them until they're fully awake.",
+   "cap": "When the shaking stops, roll them gently onto their *side*, and stay with them until they're fully awake.",
+   "pause": 0.12
+  },
+  {
+   "say": "If it lasts more than five minutes, or they're hurt, call an ambulance.",
+   "cap": "If it lasts more than *five* minutes, or they're hurt, call an *ambulance*.",
+   "pause": 0.12
+  },
+  {
+   "say": "Would you have known what to do? Send this to someone, it could help one day, and follow for a useful fact every day!",
+   "cap": "Would you have known what to do? Send this to someone, it could help one day, and follow for a useful fact every day!"
+  }
+ ]
+}

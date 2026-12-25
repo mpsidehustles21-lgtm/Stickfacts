@@ -1,0 +1,41 @@
+{
+ "mood": "upbeat",
+ "seed": 27,
+ "music_vol": 0.11,
+ "lines": [
+  {
+   "say": "The mantis shrimp has the most powerful punch in the ocean.",
+   "cap": "The mantis shrimp has the most *powerful* punch in the ocean.",
+   "pause": 0.12
+  },
+  {
+   "say": "Number one: its club strikes at around eighty kilometres an hour, faster than you can blink.",
+   "cap": "Number *one*: its club strikes at around *eighty* kilometres an hour, faster than you can blink.",
+   "pause": 0.12
+  },
+  {
+   "say": "Number two: the punch is so fast, it makes the water boil into a bubble that collapses with a flash of light and a second hit.",
+   "cap": "Number *two*: the punch is so fast, it makes the water *boil* into a bubble that collapses with a flash of light and a second hit.",
+   "pause": 0.12
+  },
+  {
+   "say": "Number three: big ones can crack aquarium glass, so some are kept in plastic tanks.",
+   "cap": "Number *three*: big ones can crack *aquarium* glass, so some are kept in plastic tanks.",
+   "pause": 0.12
+  },
+  {
+   "say": "Number four: it has up to sixteen kinds of colour sensors in its eyes. You have three.",
+   "cap": "Number *four*: it has up to *sixteen* kinds of colour sensors in its eyes. You have *three*.",
+   "pause": 0.12
+  },
+  {
+   "say": "And number five: despite all that, it's actually worse than you at telling similar colours apart!",
+   "cap": "And number *five*: despite all that, it's actually *worse* than you at telling similar colours apart!",
+   "pause": 0.12
+  },
+  {
+   "say": "Which one got you? Send this to someone who'd love it, and follow for a weird animal every day!",
+   "cap": "Which one got you? Send this to someone who'd love it, and follow for a *weird* animal every day!"
+  }
+ ]
+}

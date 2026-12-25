@@ -1,0 +1,41 @@
+{
+ "mood": "mystery",
+ "seed": 45,
+ "music_vol": 0.11,
+ "lines": [
+  {
+   "say": "This tiny animal survived open space.",
+   "cap": "This tiny animal *survived* open space.",
+   "pause": 0.12
+  },
+  {
+   "say": "Number one: tardigrades, or water bears, are about half a millimetre long, with eight chubby legs.",
+   "cap": "Number *one*: tardigrades, or water bears, are about *half* a *millimetre* long, with eight chubby legs.",
+   "pause": 0.12
+  },
+  {
+   "say": "Number two: in 2007 scientists sent some into space, outside the spacecraft, for ten days. Many survived.",
+   "cap": "Number *two*: in 2007 scientists sent some into *space*, outside the spacecraft, for *ten* days. Many survived.",
+   "pause": 0.12
+  },
+  {
+   "say": "Number three: they can dry out into a little ball called a tun, and come back to life when you add water.",
+   "cap": "Number *three*: they can dry out into a little ball called a *tun*, and come back to life when you add water.",
+   "pause": 0.12
+  },
+  {
+   "say": "Number four: they've survived lab tests close to absolute zero, and doses of radiation that would kill us.",
+   "cap": "Number *four*: they've survived lab tests close to *absolute* *zero*, and doses of radiation that would kill us.",
+   "pause": 0.12
+  },
+  {
+   "say": "And number five: they live almost everywhere, even in the moss outside your house.",
+   "cap": "And number *five*: they live almost *everywhere*, even in the moss outside your house.",
+   "pause": 0.12
+  },
+  {
+   "say": "Which one got you? Send this to someone who'd love it, and follow for a weird animal every day!",
+   "cap": "Which one got you? Send this to someone who'd love it, and follow for a *weird* animal every day!"
+  }
+ ]
+}

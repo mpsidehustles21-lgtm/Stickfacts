@@ -1,0 +1,41 @@
+{
+ "mood": "mystery",
+ "seed": 40,
+ "music_vol": 0.11,
+ "lines": [
+  {
+   "say": "The vampire squid is the creepiest name in the ocean... and it's not even a squid.",
+   "cap": "The vampire squid is the creepiest name in the ocean... and it's *not* even a squid.",
+   "pause": 0.12
+  },
+  {
+   "say": "Number one: it's not a squid, and it's not an octopus. It's the last of its own ancient group.",
+   "cap": "Number *one*: it's not a squid, and it's not an octopus. It's the *last* of its own ancient group.",
+   "pause": 0.12
+  },
+  {
+   "say": "Number two: it doesn't drink blood. It eats marine snow: drifting flakes of dead stuff, glued together with slime.",
+   "cap": "Number *two*: it doesn't drink blood. It eats *marine* *snow*: drifting flakes of dead stuff, glued together with slime.",
+   "pause": 0.12
+  },
+  {
+   "say": "Number three: it lives where there's almost no oxygen, hundreds of metres down, where most hunters can't follow.",
+   "cap": "Number *three*: it lives where there's almost *no* *oxygen*, hundreds of metres down, where most hunters can't follow.",
+   "pause": 0.12
+  },
+  {
+   "say": "Number four: when it's scared, it flips its webbed arms inside out and hides under them, like a spiky cloak.",
+   "cap": "Number *four*: when it's scared, it flips its webbed arms *inside* *out* and hides under them, like a spiky cloak.",
+   "pause": 0.12
+  },
+  {
+   "say": "And number five: its scientific name means... vampire squid from hell.",
+   "cap": "And number *five*: its scientific name means... *vampire* *squid* *from* *hell*.",
+   "pause": 0.12
+  },
+  {
+   "say": "Which one got you? Send this to someone who'd love it, and follow for a weird animal every day!",
+   "cap": "Which one got you? Send this to someone who'd love it, and follow for a *weird* animal every day!"
+  }
+ ]
+}

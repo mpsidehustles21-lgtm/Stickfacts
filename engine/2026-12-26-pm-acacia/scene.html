@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>@font-face{font-family:Marker;src:url(../fonts/PermanentMarker-Regular.ttf)}@font-face{font-family:Hand;src:url(../fonts/PatrickHand-Regular.ttf)}
+html,body{margin:0;padding:0;background:#fbf8f0;overflow:hidden}svg{display:block}</style></head>
+<body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../lib.js"></script>
+<script src="../lib5.js"></script>
+<script src="../lib6.js"></script>
+<script src="../lib7.js"></script>
+<script>
+// HYPE STYLE helpers (owner-approved 2026-12-24, from sample-hype-platypus): slam, flash, punch, txt
+// big number slam with shake: scale 2.4 -> 1, tilt, then a little bounce
+function slam(t,t0,txt,col){ const lt=t-t0; if(lt<0) return ""; const k=clamp(lt/.16), sc=lerp(2.6,1,eio6(k))*(1+.06*Math.sin(clamp(lt-.16,0,.4)*25)*Math.exp(-lt*4)), r=lerp(-18,-6,k);
+  return g5(170,300,sc,r,`<circle r="105" fill="${col||RED}" ${P5} stroke-width="8"/><text y="${txt.length>2?24:42}" text-anchor="middle" ${MK} font-size="${txt.length>2?72:130}" fill="#fff" stroke="${INK}" stroke-width="5" paint-order="stroke">${txt}</text>`); }
+function flash(t,t0){ const k=1-clamp((t-t0)/.12); return t>=t0&&k>0?`<rect x="0" y="0" width="1080" height="1920" fill="#fff" opacity="${k*.55}"/>`:""; }
+// punch zoom keys for a shot: base cam + a kick on given times
+function punch(c,t,ts){ let z=0; for(const a of ts){ const d=t-a; if(d>=0&&d<.35) z+=.09*Math.sin(Math.PI*clamp(d/.35))*(1-d/.35)*2; } c.z*=1+z; c.r=(c.r||0)+z*12*Math.sin(t*40); return c; }
+function txt(t,a,y,str,fs,col){ return pop5(540,y,vis(t,a),ink(540,y,str,fs,col,{stroke:true})); }
+// KIT (2026-12-25): quick shot builders on top of the hype helpers. One beat per script line.
+function starsOf(i){ return T.segs[i].words.filter(w=>w[0].indexOf("*")>=0).map(w=>w[1]); }
+function beat(i,kind,draw,o){ o=o||{}; const t0=i?S(i)-.1:0, t1=i+1<T.segs.length?S(i+1)-.1:T.dur, z=o.z||1.27, y=o.y||1220, x=o.x||540;
+  return {t:t0,kind,dof:o.dof,cam:[{t:t0,x,y,z},{t:t1,x:x+(o.dx||0),y:y+(o.dy||0),z:z+(o.dz===undefined?.12:o.dz)}],grade:o.grade,
+    draw:(t,lt,cam)=>{ punch(cam,t,starsOf(i)); return draw(t,t0,t1,cam)||{}; }}; }
+function ov(t,i,w,y,str,fs,col,n){ return txt(t,WF(i,w,n),y,str,fs||96,col||INK); }
+function ovc(t,i,w,y,str,fs,col,bg){ const a=WF(i,w); return pop5(540,y,vis(t,a),counter7(540,y,str,fs||68,col||INK,bg||Y)); }
+function who(x,t,w,arms,face,o){ return guy6(Object.assign({x,y:FL7,s:1.1,t,who:w,flip:x>540,arms:typeof arms==="string"?POSES[arms]:arms,face:face||{e:"happy",m:"grin"}},o||{})); }
+function shock(x,t,w,o){ return who(x,t,w,"up",{e:"wide",m:"scream",brow:1},Object.assign({squash:Math.abs(Math.sin(t*12))*.1},o||{})); }
+function followSign(t,i){ const fo=WF(i,"follow"); return pop5(540,700,vis(t,fo),sign(540,700,1,"FOLLOW +",70,Y,-4)); }
+function numSlam(t,i){ const w=T.segs[i].words; for(const x of w){ const b=x[0].toLowerCase().replace(/[^a-z]/g,""); if(b==="number"){ const nx=w[w.indexOf(x)+1]; const n={one:1,two:2,three:3,four:4,five:5}[(nx?nx[0]:"").toLowerCase().replace(/[^a-z]/g,"")]; if(n) return slam(t,x[1],"#"+n)+flash(t,x[1]); } } return ""; }
+function water(t,col){ let g=`<rect x="-400" y="-400" width="1880" height="2720" fill="${col||"#0b4f6c"}"/>`; for(let i=0;i<14;i++){ const p=(t*.25+i*.13)%1; g+=`<circle cx="${80+i*70}" cy="${1700-p*1400}" r="${8+i%3*4}" fill="none" stroke="#a5d8ff" stroke-width="3" opacity="${.6*(1-p)}"/>`; } return g; }
+function snowfall(t,n){ let g=""; for(let i=0;i<(n||30);i++){ const p=(t*.08+i*.033)%1; g+=`<circle cx="${(i*137)%1080+Math.sin(t+i)*20}" cy="${300+p*1300}" r="${3+i%3*2}" fill="#e9ecef" opacity=".7"/>`; } return g; }
+// Wow: acacia trees warn each other (tannins + ethylene, giraffes walk into the wind)
+function acacia(x,y,s,t,bitter){ const c=bitter?"#9c6b3f":"#69db7c"; return g5(x,y,s,0,`<path d="M-10 0 L-6 -220 Q-60 -260 -120 -270 M-6 -220 Q40 -270 110 -280 M-6 -150 L10 -220" fill="none" ${P5} stroke-width="12"/>`+
+  `<path d="M-230 -270 Q-200 -340 -60 -340 Q20 -380 120 -350 Q240 -340 230 -280 Q100 -250 -40 -260 Q-180 -250 -230 -270Z" fill="${c}" ${P5}/>`+(bitter?`<text x="0" y="-285" text-anchor="middle" ${MK} font-size="40" fill="#fff">YUCK</text>`:"")); }
+function giraffe(x,y,s,t,eat){ const nk=eat?-10:0; return g5(x,y,s,0,`<path d="M-80 -150 L-80 0 M-40 -150 L-40 0 M50 -150 L50 0 M90 -150 L90 0" ${P5} stroke-width="10"/><ellipse cx="5" cy="-180" rx="120" ry="55" fill="#ffd43b" ${P5}/>`+
+  `<g transform="rotate(${nk} -80 -200)"><path d="M-90 -200 L-150 -440 L-110 -450 L-50 -210Z" fill="#ffd43b" ${P5}/><ellipse cx="-160" cy="-460" rx="45" ry="28" fill="#ffd43b" ${P5}/><circle cx="-160" cy="-470" r="6" fill="${INK}"/><path d="M-145 -490 l0 -25 M-125 -488 l4 -24" ${P5} stroke-width="6"/>`+(eat?`<path d="M-205 -455 q12 8 0 16" stroke="${INK}" stroke-width="4" fill="none"/>`:"")+`</g>`+
+  [[-30,-190],[40,-170],[0,-205],[-120,-330]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="13" fill="#e8590c" opacity=".7"/>`).join("")); }
+function gas(t,x0,x1,y,k){ let g=""; for(let i=0;i<8;i++){ const p=((t*.4+i*.125)%1)*k; g+=`<path d="M${lerp(x0,x1,p)} ${y+Math.sin(p*9+i)*30} q20 -20 40 0 q20 20 40 0" fill="none" stroke="#b197fc" stroke-width="6" opacity="${.8*(1-p)}"/>`; } return g; }
+function wind(x,y,t){ return [0,1,2].map(i=>`<path d="M${x+((t*200+i*120)%300)} ${y+i*50} l120 0 m-20 -14 l20 14 l-20 14" fill="none" stroke="#74c0fc" stroke-width="7" stroke-linecap="round"/>`).join(""); }
+window.render=function(t){
+  const shots=[
+  beat(0,"desert",(t)=>({m:acacia(300,FL7,1,t,false)+acacia(800,FL7,.9,t,false)+gas(t,350,760,980,1)+shock(560,t,"sceptic",{s:.9}),scr:ov(t,0,"warn",1500,"TREES TALK?!",120,PUR)}),{z:1.15}),
+  beat(1,"desert",(t)=>{ const tn=WF(1,"tannins"); return {m:acacia(380,FL7,1.1,t,t>tn)+giraffe(780,FL7,1,t,true),scr:ov(t,1,"giraffe",430,"CHOMP!",110,INK)+ovc(t,1,"tannins",560,"BITTER TANNINS",76,"#fff",BROWN6)}; }),
+  beat(2,"desert",(t)=>{ const et=WF(2,"ethylene"); return {m:acacia(250,FL7,.9,t,true)+acacia(850,FL7,.8,t,false)+gas(t,300,820,900,clamp((t-et)*.8+.2))+wind(380,1180,t),scr:ov(t,2,"ethylene",430,"A WARNING GAS",96,PUR)+ovc(t,2,"wind",560,"ETHYLENE ON THE WIND",64,INK,Y)}; }),
+  beat(3,"desert",(t)=>{ const bt=WF(3,"bitter"); return {m:acacia(250,FL7,.9,t,true)+acacia(800,FL7,.9,t,t>bt)+giraffe(560,FL7,.7,t,false),scr:ov(t,3,"bitter",430,"BITTER TOO!",110,RED)+ov(t,3,"before",560,"BEFORE THE GIRAFFE ARRIVES",64,INK)}; }),
+  beat(4,"desert",(t)=>({m:wind(80,1000,t)+giraffe(lerp(700,380,prog(t,S(4),E(4))),FL7,.85,t,false)+acacia(900,FL7,.7,t,true)+acacia(150,FL7,.8,t,false),scr:ov(t,4,"into",430,"WALK INTO THE WIND",88,BLU)+ovc(t,4,"message",560,"TREES THAT DIDN'T GET THE MESSAGE",50,INK,Y)}),{dx:-40}),
+  beat(5,"day",(t)=>({m:acacia(330,FL7,.9,t,false)+who(820,t,"narrator",poseAt6(t,[[0,"point"],[WF(5,"follow"),"pointUp"]])),scr:ov(t,5,"trees",430,"DID YOU KNOW?",96,RED)+followSign(t,5)}),{z:1.15}),
+  ];
+  document.getElementById("s").innerHTML=run7(t,shots,hook7("THESE TREES","WARN EACH OTHER",GRN),S(1)-.15);
+};
+const BROWN6="#9c6b3f";
+document.fonts.ready.then(()=>render(0));
+</script>
+</body></html>

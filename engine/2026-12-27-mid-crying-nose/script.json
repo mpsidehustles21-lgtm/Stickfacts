@@ -1,0 +1,36 @@
+{
+ "mood": "upbeat",
+ "seed": 43,
+ "music_vol": 0.11,
+ "lines": [
+  {
+   "say": "Ever wonder why your nose runs when you cry?",
+   "cap": "Ever wonder why your nose *runs* when you cry?",
+   "pause": 0.12
+  },
+  {
+   "say": "Your eyes make tears all the time, and they drain away through tiny holes in the corners of your eyelids.",
+   "cap": "Your eyes make tears *all* the time, and they drain away through tiny *holes* in the corners of your eyelids.",
+   "pause": 0.12
+  },
+  {
+   "say": "Those holes lead into a duct that empties straight into your nose.",
+   "cap": "Those holes lead into a duct that empties straight into your *nose*.",
+   "pause": 0.12
+  },
+  {
+   "say": "So when you cry, there's too much to drain, and the extra comes out of your nose!",
+   "cap": "So when you cry, there's too much to drain, and the extra comes out of your *nose*!",
+   "pause": 0.12
+  },
+  {
+   "say": "Basically... your nose is crying too.",
+   "cap": "Basically... your nose is *crying* too.",
+   "pause": 0.12
+  },
+  {
+   "say": "Did you know that? Send this to a friend who cries at films, and follow for a weird fact every day!",
+   "cap": "Did you know that? Send this to a friend who cries at films, and follow for a weird fact every day!"
+  }
+ ]
+}

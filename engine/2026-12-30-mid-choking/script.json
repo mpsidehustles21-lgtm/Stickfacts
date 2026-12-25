@@ -1,0 +1,31 @@
+{
+ "mood": "chill",
+ "seed": 2,
+ "music_vol": 0.11,
+ "lines": [
+  {
+   "say": "If an adult is choking and can't speak or cough... do this.",
+   "cap": "If an adult is *choking* and can't speak or cough... do this.",
+   "pause": 0.12
+  },
+  {
+   "say": "Lean them forward, and give up to five sharp back blows between the shoulder blades.",
+   "cap": "Lean them forward, and give up to *five* sharp *back* *blows* between the shoulder blades.",
+   "pause": 0.12
+  },
+  {
+   "say": "Still stuck? Stand behind them and give up to five abdominal thrusts: pull sharply inwards and upwards.",
+   "cap": "Still stuck? Stand behind them and give up to *five* *abdominal* *thrusts*: pull sharply inwards and upwards.",
+   "pause": 0.12
+  },
+  {
+   "say": "Keep switching, and if it doesn't clear, call an ambulance straight away.",
+   "cap": "Keep switching, and if it doesn't clear, call an *ambulance* straight away.",
+   "pause": 0.12
+  },
+  {
+   "say": "Would you have known? Send this to someone, it could save a life, and follow for a useful fact every day!",
+   "cap": "Would you have known? Send this to someone, it could save a life, and follow for a useful fact every day!"
+  }
+ ]
+}

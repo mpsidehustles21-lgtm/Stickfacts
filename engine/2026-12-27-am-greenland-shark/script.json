@@ -1,0 +1,41 @@
+{
+ "mood": "mystery",
+ "seed": 8,
+ "music_vol": 0.11,
+ "lines": [
+  {
+   "say": "This shark could be older than your country.",
+   "cap": "This shark could be *older* than your country.",
+   "pause": 0.12
+  },
+  {
+   "say": "Number one: Greenland sharks may live around four hundred years, the longest-living animal with a backbone we know of.",
+   "cap": "Number *one*: Greenland sharks may live around *four* *hundred* years, the longest-living animal with a backbone we know of.",
+   "pause": 0.12
+  },
+  {
+   "say": "Number two: they grow about one centimetre a year, and only become adults at around one hundred and fifty.",
+   "cap": "Number *two*: they grow about *one* *centimetre* a year, and only become adults at around *one* *hundred* *and* *fifty*.",
+   "pause": 0.12
+  },
+  {
+   "say": "Number three: they cruise slower than you walk, so slowly they barely seem to move.",
+   "cap": "Number *three*: they cruise *slower* than you walk, so slowly they barely seem to move.",
+   "pause": 0.12
+  },
+  {
+   "say": "Number four: many have a little parasite hanging off their eyes, and they hunt anyway.",
+   "cap": "Number *four*: many have a little parasite hanging off their *eyes*, and they hunt anyway.",
+   "pause": 0.12
+  },
+  {
+   "say": "And number five: their meat is toxic when fresh. In Iceland, people ferment it for months and eat it as a delicacy.",
+   "cap": "And number *five*: their meat is *toxic* when fresh. In Iceland, people ferment it for months and eat it as a *delicacy*.",
+   "pause": 0.12
+  },
+  {
+   "say": "Which one got you? Send this to someone who'd love it, and follow for a weird animal every day!",
+   "cap": "Which one got you? Send this to someone who'd love it, and follow for a *weird* animal every day!"
+  }
+ ]
+}

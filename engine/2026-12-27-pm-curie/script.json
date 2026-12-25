@@ -1,0 +1,31 @@
+{
+ "mood": "chill",
+ "seed": 37,
+ "music_vol": 0.11,
+ "lines": [
+  {
+   "say": "Marie Curie's notebooks are still radioactive, more than a hundred years later.",
+   "cap": "Marie Curie's notebooks are *still* radioactive, more than a hundred years later.",
+   "pause": 0.12
+  },
+  {
+   "say": "She won two Nobel Prizes, in physics and in chemistry, the only person ever to win in two different sciences.",
+   "cap": "She won *two* Nobel Prizes, in physics and in chemistry, the only person ever to win in two different sciences.",
+   "pause": 0.12
+  },
+  {
+   "say": "She worked with radium and polonium, often with no protection at all.",
+   "cap": "She worked with radium and polonium, often with *no* protection at all.",
+   "pause": 0.12
+  },
+  {
+   "say": "Today her notebooks are kept in lead-lined boxes, and visitors may have to sign a waiver to see them!",
+   "cap": "Today her notebooks are kept in *lead*-lined boxes, and visitors may have to sign a waiver to see them!",
+   "pause": 0.12
+  },
+  {
+   "say": "Would you sign it? Follow for a weird fact every day!",
+   "cap": "Would you sign it? Follow for a weird fact every day!"
+  }
+ ]
+}

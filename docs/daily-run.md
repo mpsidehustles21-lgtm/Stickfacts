@@ -2,6 +2,9 @@
 
 The channel owner asked for this: **make 3 new Shorts every day (early morning, late morning, afternoon) plus 1 long-form video every week, any kind of fact, be creative, experiment with posting times, and grow the channel.** (3 a day + weekly long-form: owner's decision 2026-12-19, for the monetisation deadline in `docs/growth-plan.md`.) Posting to YouTube/TikTok/Instagram at the queued time is already approved; nothing needs confirming each day.
 
+## 0. Already made?
+- Videos are sometimes made days ahead (e.g. 26-31 Dec were made on 25 Dec). If `posts/<today>-*.json` already holds today's 3 Shorts (and, on Saturdays, the long-form), don't make new ones: check yesterday's `*.result.json` for posting errors, update stats, and send the owner the summary (with the TikTok captions from those posts).
+
 ## 1. Set up (fresh container)
 - Repository: `mpsidehustles21-lgtm/Stickfacts` (attach with push access, clone to `/home/user/stickfacts-repo`).
 - Voice + tools: run `bash engine/tools/setup.sh` (natural voice Chatterbox Turbo in `/home/user/cbenv`, Kokoro fallback; the background generator it also installs is no longer needed for videos; ~10-15 min). Needs Hugging Face access, which this environment allows. Use `HF_HUB_DISABLE_XET=1` for any Hugging Face download.

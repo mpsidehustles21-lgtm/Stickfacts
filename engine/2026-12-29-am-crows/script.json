@@ -1,0 +1,41 @@
+{
+ "mood": "mystery",
+ "seed": 4,
+ "music_vol": 0.11,
+ "lines": [
+  {
+   "say": "Crows can remember your face... and hold a grudge for years.",
+   "cap": "Crows can remember your *face*... and hold a grudge for years.",
+   "pause": 0.12
+  },
+  {
+   "say": "Number one: scientists in Seattle wore a mask while catching crows. Years later, crows still scolded anyone wearing it.",
+   "cap": "Number *one*: scientists in Seattle wore a *mask* while catching crows. Years later, crows still scolded anyone wearing it.",
+   "pause": 0.12
+  },
+  {
+   "say": "Number two: crows that were never caught joined in too. They taught each other who to hate.",
+   "cap": "Number *two*: crows that were never caught joined in too. They *taught* each other who to hate.",
+   "pause": 0.12
+  },
+  {
+   "say": "Number three: they make and use tools, like bending sticks into hooks to fish out food.",
+   "cap": "Number *three*: they make and use *tools*, like bending sticks into hooks to fish out food.",
+   "pause": 0.12
+  },
+  {
+   "say": "Number four: they gather around a dead crow, probably to learn what danger is nearby.",
+   "cap": "Number *four*: they gather around a *dead* crow, probably to learn what danger is nearby.",
+   "pause": 0.12
+  },
+  {
+   "say": "And number five: some crows have been seen leaving little gifts for people who feed them.",
+   "cap": "And number *five*: some crows have been seen leaving little *gifts* for people who feed them.",
+   "pause": 0.12
+  },
+  {
+   "say": "Be nice to crows. Send this to someone who'd love it, and follow for a weird animal every day!",
+   "cap": "Be nice to crows. Send this to someone who'd love it, and follow for a *weird* animal every day!"
+  }
+ ]
+}

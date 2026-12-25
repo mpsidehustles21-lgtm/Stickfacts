@@ -1,0 +1,31 @@
+{
+ "mood": "upbeat",
+ "seed": 42,
+ "music_vol": 0.11,
+ "lines": [
+  {
+   "say": "The easiest way to keep a New Year's resolution: habit stacking.",
+   "cap": "The easiest way to keep a New Year's *resolution*: habit stacking.",
+   "pause": 0.12
+  },
+  {
+   "say": "Tie your new habit to something you already do every day.",
+   "cap": "Tie your new habit to something you *already* do every day.",
+   "pause": 0.12
+  },
+  {
+   "say": "After I pour my coffee, I'll do ten push-ups. After I brush my teeth, I'll read one page.",
+   "cap": "After I pour my coffee, I'll do *ten* *push-ups*. After I brush my teeth, I'll read *one* *page*.",
+   "pause": 0.12
+  },
+  {
+   "say": "Your old habit becomes the reminder, so you don't need willpower to remember.",
+   "cap": "Your old habit becomes the *reminder*, so you don't need willpower to remember.",
+   "pause": 0.12
+  },
+  {
+   "say": "What will you stack first? Follow for a smart fact every day!",
+   "cap": "What will you stack first? Follow for a smart fact every day!"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "mood": "upbeat",
+ "seed": 21,
+ "music_vol": 0.11,
+ "lines": [
+  {
+   "say": "Tom Holland snuck his own drinks into his new superhero movie... and nobody paid for it.",
+   "cap": "Tom Holland snuck his *own* drinks into his new superhero movie... and nobody paid for it.",
+   "pause": 0.12
+  },
+  {
+   "say": "He co-founded a company that makes non-alcoholic beer.",
+   "cap": "He co-founded a company that makes *non-alcoholic* beer.",
+   "pause": 0.12
+  },
+  {
+   "say": "During reshoots of a corner-shop scene, he realised the shelves didn't have his drinks on them.",
+   "cap": "During *reshoots* of a corner-shop scene, he realised the shelves didn't have his drinks on them.",
+   "pause": 0.12
+  },
+  {
+   "say": "So he sent his brother to the supermarket to buy as many as he could, and they went straight onto the shelves!",
+   "cap": "So he sent his brother to the *supermarket* to buy as many as he could, and they went straight onto the shelves!",
+   "pause": 0.12
+  },
+  {
+   "say": "He says it wasn't a paid deal. Just free advertising, hiding in plain sight.",
+   "cap": "He says it wasn't a paid *deal*. Just free advertising, hiding in plain sight.",
+   "pause": 0.12
+  },
+  {
+   "say": "Would you have spotted it? Follow for a weird fact every day!",
+   "cap": "Would you have spotted it? Follow for a weird fact every day!"
+  }
+ ]
+}

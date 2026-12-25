@@ -1,0 +1,31 @@
+{
+ "mood": "upbeat",
+ "seed": 20,
+ "music_vol": 0.11,
+ "lines": [
+  {
+   "say": "New Year happens over about twenty-six hours, not one night.",
+   "cap": "New Year happens over about *twenty-six* hours, not one night.",
+   "pause": 0.12
+  },
+  {
+   "say": "Kiribati's Line Islands, in the Pacific, are the first place to hit midnight.",
+   "cap": "Kiribati's Line Islands, in the Pacific, are the *first* place to hit midnight.",
+   "pause": 0.12
+  },
+  {
+   "say": "American Samoa, not far away, is among the last inhabited places, about a day later.",
+   "cap": "American Samoa, not far away, is among the *last* inhabited places, about a *day* later.",
+   "pause": 0.12
+  },
+  {
+   "say": "And tiny uninhabited Baker Island is last of all.",
+   "cap": "And tiny uninhabited Baker Island is *last* of all.",
+   "pause": 0.12
+  },
+  {
+   "say": "So someone, somewhere, is celebrating for over a day! Happy New Year, and follow for a weird fact every day!",
+   "cap": "So someone, somewhere, is celebrating for over a *day*! Happy New Year, and follow for a weird fact every day!"
+  }
+ ]
+}

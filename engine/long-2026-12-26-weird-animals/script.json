@@ -1,0 +1,401 @@
+{
+ "mood": "upbeat",
+ "seed": 7,
+ "music_vol": 0.1,
+ "lines": [
+  {
+   "say": "These animal facts sound completely fake... but every single one is true.",
+   "cap": "These animal facts sound *completely* *fake*... but every single one is *true*.",
+   "pause": 0.25
+  },
+  {
+   "say": "Keep count of how many you already knew, and tell me your score at the end!",
+   "cap": "Keep *count* of how many you already knew, and tell me your *score* at the end!",
+   "pause": 1.1
+  },
+  {
+   "say": "Number one. An octopus has three hearts, and blue blood.",
+   "cap": "Number *one*. An octopus has *three* *hearts*, and *blue* blood.",
+   "pause": 0.25
+  },
+  {
+   "say": "Two hearts pump blood through the gills. The third one actually stops when it swims, so octopuses would rather crawl.",
+   "cap": "Two hearts pump blood through the *gills*. The third one actually *stops* when it swims, so octopuses would rather *crawl*.",
+   "pause": 0.25
+  },
+  {
+   "say": "Oh, and each of its eight arms can taste what it touches. Imagine tasting the floor.",
+   "cap": "Oh, and each of its eight arms can *taste* what it touches. Imagine tasting the *floor*.",
+   "pause": 1.1
+  },
+  {
+   "say": "Number two. Wombats poop cubes.",
+   "cap": "Number *two*. Wombats poop *cubes*.",
+   "pause": 0.25
+  },
+  {
+   "say": "Their gut squeezes it into little blocks, and they stack them on rocks and logs to mark their territory. The cubes don't roll away!",
+   "cap": "Their gut squeezes it into little *blocks*, and they stack them on rocks and logs to *mark* their territory. The cubes don't *roll* away!",
+   "pause": 0.25
+  },
+  {
+   "say": "A single wombat can drop around eighty to a hundred little cubes in one night. Busy bum.",
+   "cap": "A single wombat can drop around *eighty* to *a* *hundred* little cubes in one night. Busy bum.",
+   "pause": 1.1
+  },
+  {
+   "say": "Number three. Sea otters hold hands while they sleep.",
+   "cap": "Number *three*. Sea otters hold *hands* while they sleep.",
+   "pause": 0.25
+  },
+  {
+   "say": "Floating on their backs, they link paws, or wrap themselves in kelp, so they don't drift apart in the night.",
+   "cap": "Floating on their backs, they link paws, or wrap themselves in *kelp*, so they don't drift *apart* in the night.",
+   "pause": 0.25
+  },
+  {
+   "say": "They also keep a favourite rock in a pouch of loose skin under their arm, to crack open shellfish.",
+   "cap": "They also keep a favourite *rock* in a pouch of loose skin under their arm, to crack open *shellfish*.",
+   "pause": 1.1
+  },
+  {
+   "say": "Number four. Koalas have fingerprints, and they look almost exactly like ours.",
+   "cap": "Number *four*. Koalas have *fingerprints*, and they look almost exactly like *ours*.",
+   "pause": 0.25
+  },
+  {
+   "say": "Even under a microscope, they're really hard to tell apart from human prints.",
+   "cap": "Even under a microscope, they're *really* hard to tell apart from human prints.",
+   "pause": 0.25
+  },
+  {
+   "say": "So, in theory, a koala could leave prints at a crime scene that fool an investigator. Suspicious.",
+   "cap": "So, in theory, a koala could leave prints at a *crime* scene that fool an investigator. Suspicious.",
+   "pause": 1.1
+  },
+  {
+   "say": "Number five. Flamingos aren't born pink.",
+   "cap": "Number *five*. Flamingos aren't born *pink*.",
+   "pause": 0.25
+  },
+  {
+   "say": "Chicks are grey. They turn pink from pigments in the algae and tiny shrimp they eat. No pink food, no pink flamingo!",
+   "cap": "Chicks are *grey*. They turn pink from pigments in the *algae* and tiny *shrimp* they eat. No pink food, no pink flamingo!",
+   "pause": 0.25
+  },
+  {
+   "say": "And when they stand on one leg, it may help them save energy and keep warm.",
+   "cap": "And when they stand on *one* leg, it may help them *save* energy and keep warm.",
+   "pause": 1.1
+  },
+  {
+   "say": "Number six. Butterflies taste with their feet.",
+   "cap": "Number *six*. Butterflies taste with their *feet*.",
+   "pause": 0.25
+  },
+  {
+   "say": "They have taste sensors on their legs, so landing on a leaf is like licking it, to check if it's good for their eggs.",
+   "cap": "They have taste sensors on their legs, so landing on a leaf is like *licking* it, to check if it's good for their *eggs*.",
+   "pause": 0.25
+  },
+  {
+   "say": "Imagine tasting everything you step on. Every sock, every floor. No thanks.",
+   "cap": "Imagine tasting *everything* you step on. Every *sock*, every *floor*. No thanks.",
+   "pause": 1.1
+  },
+  {
+   "say": "Number seven. A sloth can hold its breath for up to forty minutes.",
+   "cap": "Number *seven*. A sloth can hold its breath for up to *forty* *minutes*.",
+   "pause": 0.25
+  },
+  {
+   "say": "They slow their heart right down, and they're surprisingly good swimmers.",
+   "cap": "They slow their heart right *down*, and they're surprisingly good *swimmers*.",
+   "pause": 0.25
+  },
+  {
+   "say": "And they only come down from the trees about once a week... to poop.",
+   "cap": "And they only come down from the trees about *once* a *week*... to *poop*.",
+   "pause": 1.1
+  },
+  {
+   "say": "Number eight. A shrimp's heart is in its head.",
+   "cap": "Number *eight*. A shrimp's *heart* is in its *head*.",
+   "pause": 0.25
+  },
+  {
+   "say": "Most of its vital organs are packed into the front part of its body, right behind its eyes.",
+   "cap": "Most of its vital organs are packed into the front part of its body, right *behind* its eyes.",
+   "pause": 0.25
+  },
+  {
+   "say": "So if a shrimp ever falls in love, it's thinking with its heart. Literally.",
+   "cap": "So if a shrimp ever falls in love, it's thinking *with* its heart. Literally.",
+   "pause": 1.1
+  },
+  {
+   "say": "Number nine. Hummingbirds can fly backwards.",
+   "cap": "Number *nine*. Hummingbirds can fly *backwards*.",
+   "pause": 0.25
+  },
+  {
+   "say": "Their wings beat dozens of times a second, in a figure-of-eight, so they can hover, fly sideways, even upside down for a moment.",
+   "cap": "Their wings beat dozens of times a *second*, in a figure-of-eight, so they can hover, fly *sideways*, even upside down for a moment.",
+   "pause": 0.25
+  },
+  {
+   "say": "To keep that up, some hummingbirds visit hundreds or even a thousand or more flowers in a single day.",
+   "cap": "To keep that up, some hummingbirds visit *hundreds* or even a *thousand* or more flowers in a single day.",
+   "pause": 1.1
+  },
+  {
+   "say": "Number ten. Elephants can't jump.",
+   "cap": "Number *ten*. Elephants *can't* *jump*.",
+   "pause": 0.25
+  },
+  {
+   "say": "Their legs point straight down to hold all that weight, and they always keep at least one foot on the ground.",
+   "cap": "Their legs point straight down to hold all that *weight*, and they always keep at least one foot on the *ground*.",
+   "pause": 0.25
+  },
+  {
+   "say": "But they can hear rumbles through the ground with their feet. Pretty good trade.",
+   "cap": "But they *can* hear rumbles through the ground with their *feet*. Pretty good trade.",
+   "pause": 1.1
+  },
+  {
+   "say": "Number eleven. Cats can't taste sweet.",
+   "cap": "Number *eleven*. Cats *can't* taste *sweet*.",
+   "pause": 0.25
+  },
+  {
+   "say": "A gene for sweet taste is broken in cats. Meat-eaters just don't need it.",
+   "cap": "A gene for sweet taste is *broken* in cats. Meat-eaters just don't *need* it.",
+   "pause": 0.25
+  },
+  {
+   "say": "So if your cat steals your cake... it's probably after the fat, not the sugar.",
+   "cap": "So if your cat steals your *cake*... it's probably after the fat, not the sugar.",
+   "pause": 1.1
+  },
+  {
+   "say": "Number twelve. Owls can't move their eyes.",
+   "cap": "Number *twelve*. Owls *can't* move their *eyes*.",
+   "pause": 0.25
+  },
+  {
+   "say": "Their eyes are tubes, fixed in place, so instead they turn their heads, up to about two hundred and seventy degrees.",
+   "cap": "Their eyes are tubes, fixed in place, so instead they turn their *heads*, up to about *two* *hundred* *and* *seventy* degrees.",
+   "pause": 0.25
+  },
+  {
+   "say": "Special blood vessels in their necks keep blood flowing, so they don't faint mid-turn.",
+   "cap": "Special blood vessels in their necks keep blood flowing, so they don't *faint* mid-turn.",
+   "pause": 1.1
+  },
+  {
+   "say": "Number thirteen. Sea stars have no brain, and no blood.",
+   "cap": "Number *thirteen*. Sea stars have *no* *brain*, and no *blood*.",
+   "pause": 0.25
+  },
+  {
+   "say": "But they do have an eye at the tip of every arm!",
+   "cap": "But they do have an *eye* at the tip of *every* arm!",
+   "pause": 0.25
+  },
+  {
+   "say": "And to eat, some push their stomach out of their body, digest the food, then pull it back in.",
+   "cap": "And to eat, some push their *stomach* *out* of their body, digest the food, then pull it back in.",
+   "pause": 1.1
+  },
+  {
+   "say": "Number fourteen. A giraffe's tongue can be about half a metre long, and it's dark purple.",
+   "cap": "Number *fourteen*. A giraffe's tongue can be about *half* a *metre* long, and it's *dark* *purple*.",
+   "pause": 0.25
+  },
+  {
+   "say": "The dark colour might help protect it from sunburn while it eats all day.",
+   "cap": "The dark colour might help protect it from *sunburn* while it eats all day.",
+   "pause": 0.25
+  },
+  {
+   "say": "And a giraffe's heart weighs around eleven kilos, to pump blood all the way up that neck.",
+   "cap": "And a giraffe's heart weighs around *eleven* *kilos*, to pump blood all the way up that neck.",
+   "pause": 1.1
+  },
+  {
+   "say": "Number fifteen. Some horned lizards squirt blood from their eyes.",
+   "cap": "Number *fifteen*. Some horned lizards *squirt* *blood* from their *eyes*.",
+   "pause": 0.25
+  },
+  {
+   "say": "It can shoot over a metre, and it tastes so bad to dogs and coyotes, they leave it alone.",
+   "cap": "It can shoot over a *metre*, and it tastes so bad to dogs and coyotes, they *leave* it alone.",
+   "pause": 0.25
+  },
+  {
+   "say": "It does this by building up blood pressure in its head until tiny vessels near its eyes burst.",
+   "cap": "It does this by building up blood pressure in its head until tiny vessels near its eyes *burst*.",
+   "pause": 1.1
+  },
+  {
+   "say": "Number sixteen. A tiny male pufferfish draws sand art on the sea floor.",
+   "cap": "Number *sixteen*. A tiny male pufferfish draws *sand* *art* on the sea floor.",
+   "pause": 0.25
+  },
+  {
+   "say": "He swims for days making a circle about two metres wide, with perfect ridges, to impress a female.",
+   "cap": "He swims for days making a *circle* about two metres wide, with perfect *ridges*, to impress a *female*.",
+   "pause": 0.25
+  },
+  {
+   "say": "He's only about twelve centimetres long. That's like you building a stadium with your hands.",
+   "cap": "He's only about *twelve* *centimetres* long. That's like you building a *stadium* with your hands.",
+   "pause": 1.1
+  },
+  {
+   "say": "Number seventeen. There's a jellyfish that can turn back into a baby.",
+   "cap": "Number *seventeen*. There's a jellyfish that can turn back into a *baby*.",
+   "pause": 0.25
+  },
+  {
+   "say": "When it's hurt or stressed, it can turn back into its young form and start life again. That's why it's called the immortal jellyfish.",
+   "cap": "When it's hurt or stressed, it can turn back into its *young* form and start life *again*. That's why it's called the *immortal* jellyfish.",
+   "pause": 0.25
+  },
+  {
+   "say": "It can still be eaten, or get sick, so it's not truly immortal. But still... wow.",
+   "cap": "It can still be *eaten*, or get sick, so it's not *truly* immortal. But still... *wow*.",
+   "pause": 1.1
+  },
+  {
+   "say": "Number eighteen. The Greenland shark may live around four hundred years.",
+   "cap": "Number *eighteen*. The Greenland shark may live around *four* *hundred* years.",
+   "pause": 0.25
+  },
+  {
+   "say": "Some swimming today could have been born before your great-great-great... well, you get it.",
+   "cap": "Some swimming today could have been born before your *great-great-great*... well, you get it.",
+   "pause": 0.25
+  },
+  {
+   "say": "They grow just about one centimetre a year, and only become adults at around one hundred and fifty.",
+   "cap": "They grow just about *one* *centimetre* a year, and only become adults at around *one* *hundred* *and* *fifty*.",
+   "pause": 1.1
+  },
+  {
+   "say": "Number nineteen. Honeybees dance to give directions.",
+   "cap": "Number *nineteen*. Honeybees *dance* to give *directions*.",
+   "pause": 0.25
+  },
+  {
+   "say": "The waggle dance shows the other bees which way the flowers are, and how far away.",
+   "cap": "The *waggle* *dance* shows the other bees which way the flowers are, and *how* far away.",
+   "pause": 0.25
+  },
+  {
+   "say": "And a honeybee makes only about a twelfth of a teaspoon of honey in its whole life.",
+   "cap": "And a honeybee makes only about a *twelfth* of a *teaspoon* of honey in its whole life.",
+   "pause": 1.1
+  },
+  {
+   "say": "Number twenty. Some male penguins propose with a pebble.",
+   "cap": "Number *twenty*. Some male penguins *propose* with a *pebble*.",
+   "pause": 0.25
+  },
+  {
+   "say": "Gentoo penguins hunt for the smoothest stone to offer for the nest. Some even steal them from neighbours!",
+   "cap": "Gentoo penguins hunt for the *smoothest* stone to offer for the *nest*. Some even *steal* them from neighbours!",
+   "pause": 0.25
+  },
+  {
+   "say": "Gentoos are also the fastest swimming penguins, at up to about thirty-six kilometres an hour.",
+   "cap": "Gentoos are also the *fastest* swimming penguins, at up to about *thirty-six* kilometres an hour.",
+   "pause": 1.1
+  },
+  {
+   "say": "Number twenty-one. Dolphins have names.",
+   "cap": "Number *twenty-one*. Dolphins have *names*.",
+   "pause": 0.25
+  },
+  {
+   "say": "Each one has its own signature whistle, and others use it to call them.",
+   "cap": "Each one has its own *signature* *whistle*, and others use it to *call* them.",
+   "pause": 0.25
+  },
+  {
+   "say": "And they sleep with half their brain at a time, so they can keep breathing and watch for danger.",
+   "cap": "And they sleep with *half* their brain at a time, so they can keep *breathing* and watch for danger.",
+   "pause": 1.1
+  },
+  {
+   "say": "Number twenty-two. A woodpecker's tongue wraps around its skull.",
+   "cap": "Number *twenty-two*. A woodpecker's tongue *wraps* around its *skull*.",
+   "pause": 0.25
+  },
+  {
+   "say": "When it's not in use, it curls around the back of the head, which may help cushion all that hammering.",
+   "cap": "When it's not in use, it curls around the back of the head, which may help *cushion* all that *hammering*.",
+   "pause": 0.25
+  },
+  {
+   "say": "It can peck around twenty times a second, and somehow it doesn't seem to get a headache.",
+   "cap": "It can peck around *twenty* times a *second*, and somehow it doesn't seem to get a *headache*.",
+   "pause": 1.1
+  },
+  {
+   "say": "Number twenty-three. Cows can have best friends.",
+   "cap": "Number *twenty-three*. Cows can have *best* *friends*.",
+   "pause": 0.25
+  },
+  {
+   "say": "In one study, cows were calmer when they were paired with their favourite buddy.",
+   "cap": "In one study, cows were *calmer* when they were paired with their favourite *buddy*.",
+   "pause": 0.25
+  },
+  {
+   "say": "And cows that are given names may make a little more milk, according to one survey of farmers.",
+   "cap": "And cows that are given *names* may make a little *more* milk, according to one survey of farmers.",
+   "pause": 1.1
+  },
+  {
+   "say": "Number twenty-four. The mantis shrimp punches at around eighty kilometres an hour.",
+   "cap": "Number *twenty-four*. The mantis shrimp punches at around *eighty* kilometres an *hour*.",
+   "pause": 0.25
+  },
+  {
+   "say": "It's so fast, the water around it boils into a bubble that pops with a flash of light.",
+   "cap": "It's so fast, the water around it *boils* into a bubble that *pops* with a flash of light.",
+   "pause": 0.25
+  },
+  {
+   "say": "Big ones can even crack aquarium glass.",
+   "cap": "Big ones can even crack aquarium *glass*.",
+   "pause": 1.1
+  },
+  {
+   "say": "And number twenty-five. Tardigrades survived open space.",
+   "cap": "And number *twenty-five*. Tardigrades survived open *space*.",
+   "pause": 0.25
+  },
+  {
+   "say": "In two thousand and seven, scientists left some outside a spacecraft for ten days, and many came back alive.",
+   "cap": "In two thousand and seven, scientists left some outside a spacecraft for *ten* *days*, and many came back *alive*.",
+   "pause": 0.25
+  },
+  {
+   "say": "And there could be some living in the moss outside your house right now.",
+   "cap": "And there could be some living in the *moss* outside your house right *now*.",
+   "pause": 1.1
+  },
+  {
+   "say": "So, how many did you know? Be honest, and drop your score out of twenty-five in the comments!",
+   "cap": "So, how many did you *know*? Be honest, and drop your *score* out of *twenty-five* in the comments!",
+   "pause": 0.25
+  },
+  {
+   "say": "If you learned something, hit subscribe, there's a new Stick Fact every day. See you in the next one!",
+   "cap": "If you learned something, hit *subscribe*, there's a new Stick Fact every *day*. See you in the next one!"
+  }
+ ]
+}

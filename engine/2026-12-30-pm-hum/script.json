@@ -1,0 +1,31 @@
+{
+ "mood": "upbeat",
+ "seed": 9,
+ "music_vol": 0.11,
+ "lines": [
+  {
+   "say": "You can't hum with your nose pinched... try it right now.",
+   "cap": "You *can't* hum with your nose pinched... try it right now.",
+   "pause": 0.12
+  },
+  {
+   "say": "Close your mouth, pinch your nose, and hum.",
+   "cap": "Close your mouth, pinch your nose, and *hum*.",
+   "pause": 0.12
+  },
+  {
+   "say": "It stops in a second or two, doesn't it?",
+   "cap": "It stops in a second or two, *doesn't* it?",
+   "pause": 0.12
+  },
+  {
+   "say": "Humming pushes air out through your nose. Block it, and the air has nowhere to go!",
+   "cap": "Humming pushes air out through your *nose*. Block it, and the air has nowhere to go!",
+   "pause": 0.12
+  },
+  {
+   "say": "Did you just try it? Be honest, and follow for a weird fact every day!",
+   "cap": "Did you just try it? Be honest, and follow for a weird fact every day!"
+  }
+ ]
+}

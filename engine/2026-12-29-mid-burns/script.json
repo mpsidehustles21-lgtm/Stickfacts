@@ -1,0 +1,36 @@
+{
+ "mood": "chill",
+ "seed": 22,
+ "music_vol": 0.11,
+ "lines": [
+  {
+   "say": "If you burn yourself, here's the one thing to do.",
+   "cap": "If you *burn* yourself, here's the one thing to do.",
+   "pause": 0.12
+  },
+  {
+   "say": "Hold it under cool running water for a full twenty minutes.",
+   "cap": "Hold it under *cool* running water for a full *twenty* minutes.",
+   "pause": 0.12
+  },
+  {
+   "say": "Not ice. Not butter. Not toothpaste. Just cool running water.",
+   "cap": "Not *ice*. Not butter. Not toothpaste. Just cool running water.",
+   "pause": 0.12
+  },
+  {
+   "say": "Take off rings or watches near the burn, then cover it loosely with cling film.",
+   "cap": "Take off rings or watches near the burn, then cover it loosely with *cling* *film*.",
+   "pause": 0.12
+  },
+  {
+   "say": "If it's big, deep, or on the face or hands, get medical help.",
+   "cap": "If it's big, deep, or on the face or hands, get *medical* help.",
+   "pause": 0.12
+  },
+  {
+   "say": "Did you know it was twenty minutes? Send this to someone, and follow for a useful fact every day!",
+   "cap": "Did you know it was twenty minutes? Send this to someone, and follow for a useful fact every day!"
+  }
+ ]
+}

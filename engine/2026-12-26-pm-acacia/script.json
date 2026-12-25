@@ -1,0 +1,36 @@
+{
+ "mood": "mystery",
+ "seed": 42,
+ "music_vol": 0.11,
+ "lines": [
+  {
+   "say": "Some trees can warn each other when they're being eaten.",
+   "cap": "Some trees can *warn* each other when they're being eaten.",
+   "pause": 0.12
+  },
+  {
+   "say": "When a giraffe starts munching an acacia, the tree pumps bitter tannins into its leaves.",
+   "cap": "When a giraffe starts munching an acacia, the tree pumps bitter *tannins* into its leaves.",
+   "pause": 0.12
+  },
+  {
+   "say": "And it releases a gas, ethylene, that drifts on the wind to the trees nearby.",
+   "cap": "And it releases a gas, *ethylene*, that drifts on the wind to the trees nearby.",
+   "pause": 0.12
+  },
+  {
+   "say": "Those trees start making bitter leaves too... before the giraffe even gets there!",
+   "cap": "Those trees start making *bitter* leaves too... before the giraffe even gets there!",
+   "pause": 0.12
+  },
+  {
+   "say": "So giraffes often walk into the wind, to reach trees that haven't got the message yet.",
+   "cap": "So giraffes often walk *into* the wind, to reach trees that haven't got the message yet.",
+   "pause": 0.12
+  },
+  {
+   "say": "Did you know trees could do this? Follow for a weird fact every day!",
+   "cap": "Did you know trees could do this? Follow for a weird fact every day!"
+  }
+ ]
+}
