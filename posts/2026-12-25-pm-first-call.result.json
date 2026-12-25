@@ -1,0 +1,21 @@
+{
+ "youtube": {
+  "ok": true,
+  "at": "2026-12-25T15:05:23.458303+00:00",
+  "id": "TcoC_p93PTc",
+  "url": "https://youtube.com/shorts/TcoC_p93PTc",
+  "privacy": "public"
+ },
+ "instagram": {
+  "ok": true,
+  "at": "2026-12-25T15:05:23.458303+00:00",
+  "id": "18188878729380591"
+ },
+ "tiktok": {
+  "ok": true,
+  "at": "2026-12-25T15:05:23.458303+00:00",
+  "mode": "inbox_draft",
+  "publish_id": "v_inbox_file~v2.7723258223133935623",
+  "note": "Open TikTok inbox notification to finish posting; paste the caption from posts/*.json"
+ }
+}
