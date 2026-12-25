@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}svg{display:block}</style></head><body>
+<iframe id="f" src="logo_v2.html?transparent" style="display:none"></iframe>
+<svg id="s" width="150" height="150" viewBox="150 30 724 724" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+document.getElementById('f').onload=()=>{const src=document.getElementById('f').contentDocument.getElementById('s');
+src.querySelectorAll('circle[fill="url(#glow)"],circle[fill="url(#bg)"]').forEach(c=>c.remove());src.querySelectorAll('g').forEach(g=>{if((g.getAttribute('transform')||'').startsWith('translate(512 838)'))g.remove()});
+document.getElementById('s').innerHTML=`<defs><filter id="o" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="22" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#o)">${src.innerHTML}</g>`;document.title='ready'};
+</script></body></html>
