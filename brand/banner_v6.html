@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0}svg{display:block}</style></head><body>
+<svg id="s" width="2560" height="1440" viewBox="0 0 2560 1440" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="../engine/lib.js"></script><script src="/video2d/fig.js"></script><script src="/video2d/locations.js"></script>
+<script>
+(async()=>{const C=await (await fetch('/video2d/chars.json')).json(),by=id=>JSON.parse(JSON.stringify(C.find(c=>c.id===id)));
+const F='font-family="Arial Black, Arial, sans-serif" font-weight="900"';
+let g=`<defs>${headDefs()}${LOC_DEFS}<radialGradient id="bgg" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#262626"/><stop offset="1" stop-color="#0c0c0c"/></radialGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="${Y}" stop-opacity=".45"/><stop offset="1" stop-color="${Y}" stop-opacity="0"/></radialGradient>
+<filter id="wline" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="5" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter><pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="17" cy="17" r="3" fill="#fff" opacity=".05"/></pattern></defs>`;
+g+=`<rect width="2560" height="1440" fill="url(#bgg)"/><rect width="2560" height="1440" fill="url(#dots)"/>`;
+// gold rays from the logo
+const cx=820,cy=720;for(let i=0;i<24;i++){const a1=i*15*Math.PI/180,a2=(i*15+6)*Math.PI/180;g+=`<path d="M${cx} ${cy} L${cx+Math.cos(a1)*2400} ${cy+Math.sin(a1)*2400} L${cx+Math.cos(a2)*2400} ${cy+Math.sin(a2)*2400}Z" fill="${Y}" opacity=".07"/>`}
+g+=`<circle cx="${cx}" cy="${cy}" r="420" fill="url(#halo)"/>`;
+// gold stripes top and bottom
+g+=`<rect y="0" width="2560" height="22" fill="${Y}"/><rect y="1418" width="2560" height="22" fill="${Y}"/>`;
+// logo
+g+=`<circle cx="${cx}" cy="${cy}" r="232" fill="#fff" stroke="${INK}" stroke-width="10"/><image href="stickfact_tv_logo_transparent.png" x="${cx-230}" y="${cy-230}" width="460" height="460"/>`;
+// tagline
+g+=`<text x="1120" y="672" ${F} font-size="118" fill="#fff" stroke="${INK}" stroke-width="18" paint-order="stroke" stroke-linejoin="round">FACTS THAT</text>`;
+g+=`<text x="1120" y="796" ${F} font-size="118" fill="${Y}" stroke="${INK}" stroke-width="18" paint-order="stroke" stroke-linejoin="round">SOUND FAKE</text>`;
+g+=`<g><rect x="1120" y="830" width="830" height="92" rx="46" fill="${Y}" stroke="${INK}" stroke-width="8"/><text x="1535" y="892" text-anchor="middle" ${F} font-size="48" fill="${INK}">+ STICK TV STORY SERIES</text></g>`;
+g+=`<text x="1124" y="540" ${F} font-size="44" fill="#bbb" letter-spacing="6">NEW VIDEOS EVERY DAY</text>`;
+// a few stick characters at the edges (outside the mobile safe area)
+g+=`<g filter="url(#wline)" transform="translate(270 1418) scale(.72) translate(-270 -1250)">`+actor({x:270,ground:1250,scale:1,arms:POSES.point,face:{lookX:.6,lookY:-.3,lid:0,brow:.6,mouth:"smile",eyeScale:1.15},tilt:4,t:0,talk:false,cap:Y,hs:1.2,shade:false,hands:true})+`</g>`;
+const ham=by('hamlet');ham.look.prop='sword';ham.look.pose='hold';ham.look.face='wide';
+g+=`<circle cx="2380" cy="1000" r="260" fill="url(#ghostglow)"/>`+placeFig(by('ghost'),2400,1300,1.85,'',true)+placeFig(ham,2170,1430,2.1);
+document.getElementById('s').innerHTML=g;document.title='ready'})();
+</script></body></html>
