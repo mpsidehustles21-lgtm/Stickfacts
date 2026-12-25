@@ -1,0 +1,20 @@
+{
+ "youtube": {
+  "ok": true,
+  "at": "2026-12-25T09:35:34.322641+00:00",
+  "id": "SaYMzzbeyYk",
+  "url": "https://youtube.com/shorts/SaYMzzbeyYk",
+  "privacy": "public"
+ },
+ "instagram": {
+  "ok": true,
+  "at": "2026-12-25T09:35:34.322641+00:00",
+  "id": "18161520970549869"
+ },
+ "tiktok": {
+  "ok": false,
+  "tries": 1,
+  "error": "TikTok refresh failed: invalid_grant Refresh token is invalid or expired. (reconnect TikTok: docs/setup-tiktok.md)",
+  "at": "2026-12-25T09:35:34.322641+00:00"
+ }
+}
