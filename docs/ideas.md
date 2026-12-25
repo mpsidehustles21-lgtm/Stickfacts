@@ -9,7 +9,7 @@
 | Tue 22 | ~~Rule of 72 (useful)~~ made | ~~Ocean floor vs Mars~~ made | ~~First pee on the Moon (Buzz Aldrin)~~ made |
 | Wed 23 | ~~24-hour rule (useful)~~ made | ~~Dive to the ocean bottom (Part 2)~~ made | ~~Ancient Egyptian for cat = "miu"~~ made |
 | Thu 24 | ~~20-20-20 eye rule (useful)~~ made | ~~Atom vs football stadium~~ made | ~~1 in 200 men from Genghis Khan~~ made |
-| Fri 25 | Free trials that bank on you forgetting (useful) | Green sea turtles bounce back | First mobile phone call (1973) |
+| ~~Fri 25~~ (made: platypus, free trials, first call) | ~~Free trials that bank on you forgetting (useful)~~ | Green sea turtles bounce back (not made) | ~~First mobile phone call (1973)~~ |
 | Sat 26 | Seizure first aid (useful) | Acacia trees warn each other | Marie Curie's 2 Nobels |
 | Sat 26 long-form (16:30 owner time) | "25 Weird Animal Facts That Sound Fake (But Are True)" from the list below (owner, 2026-12-23: weird animal facts are trending) | | |
 If a fact fails its check, swap in another from the checked lists and say so in the summary.
@@ -94,7 +94,7 @@ From Friday 25 Dec, at least one of the 2 daily "wow" Shorts is a weird animal f
 - One jellyfish (Turritopsis dohrnii) can turn back into its baby (polyp) stage, "the immortal jellyfish".
 - The pistol shrimp snaps a bubble that briefly reaches about 4,700 C, close to the surface of the Sun.
 - A mantis shrimp punch is fast enough to crack aquarium glass.
-- Platypuses glow blue-green under UV light (2020 study).
+- ~~Platypuses glow blue-green under UV light (2020 study).~~ (made 25 Dec as Weird Animal Fact #1)
 - Elephants are the only mammal that can't jump.
 - Giraffes have 7 neck bones, the same number as us.
 - Hummingbirds can fly backwards.
