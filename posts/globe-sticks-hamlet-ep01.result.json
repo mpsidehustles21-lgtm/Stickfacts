@@ -1,0 +1,11 @@
+{
+ "youtube": {
+  "ok": true,
+  "at": "2026-12-25T12:40:32+00:00",
+  "id": "p6JQ6S9FqM8",
+  "url": "https://youtube.com/watch?v=p6JQ6S9FqM8",
+  "privacy": "public",
+  "thumbnail": "set",
+  "playlist": "failed: 403 insufficient authentication scopes (YouTube keys are upload-only)"
+ }
+}
