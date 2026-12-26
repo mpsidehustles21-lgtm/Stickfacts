@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T20:37:43.359183+00:00",
+ "updated": "2026-12-26T02:08:54.420821+00:00",
  "videos": [
   {
    "post": "2026-12-17-pm-sea-otters",
@@ -171,7 +171,7 @@
    "youtube_id": "VVMsRkNOK88",
    "instagram_id": "18037858613875343",
    "youtube": {
-    "viewCount": 1020,
+    "viewCount": 1021,
     "likeCount": 11,
     "favoriteCount": 0,
     "commentCount": 1
@@ -256,7 +256,7 @@
    "youtube_id": "VZyFiS5pmfk",
    "instagram_id": "18263620096307994",
    "youtube": {
-    "viewCount": 576,
+    "viewCount": 575,
     "likeCount": 6,
     "favoriteCount": 0,
     "commentCount": 0
@@ -307,7 +307,7 @@
    "youtube_id": "UGNJL82ay4c",
    "instagram_id": "18130858390915099",
    "youtube": {
-    "viewCount": 13,
+    "viewCount": 15,
     "likeCount": 0,
     "favoriteCount": 0,
     "commentCount": 0
@@ -358,7 +358,7 @@
    "youtube_id": "BDKw0QeTpjg",
    "instagram_id": "17918877183561324",
    "youtube": {
-    "viewCount": 54,
+    "viewCount": 59,
     "likeCount": 1,
     "favoriteCount": 0,
     "commentCount": 0
@@ -375,7 +375,7 @@
    "youtube_id": "SaYMzzbeyYk",
    "instagram_id": "18161520970549869",
    "youtube": {
-    "viewCount": 20,
+    "viewCount": 25,
     "likeCount": 0,
     "favoriteCount": 0,
     "commentCount": 0
@@ -392,7 +392,7 @@
    "youtube_id": "TcoC_p93PTc",
    "instagram_id": "18188878729380591",
    "youtube": {
-    "viewCount": 12,
+    "viewCount": 19,
     "likeCount": 0,
     "favoriteCount": 0,
     "commentCount": 0
@@ -438,7 +438,7 @@
    "youtube_id": "TcoC_p93PTc",
    "title": "The First Mobile Call Was a Brag to a Rival",
    "published": "2026-12-25T15:05:46Z",
-   "viewCount": 12,
+   "viewCount": 19,
    "likeCount": 0,
    "favoriteCount": 0,
    "commentCount": 0
@@ -456,7 +456,7 @@
    "youtube_id": "SaYMzzbeyYk",
    "title": "Free Trials Are Built for You to Forget",
    "published": "2026-12-25T09:36:00Z",
-   "viewCount": 20,
+   "viewCount": 25,
    "likeCount": 0,
    "favoriteCount": 0,
    "commentCount": 0
@@ -465,7 +465,7 @@
    "youtube_id": "BDKw0QeTpjg",
    "title": "Platypuses Are Weird...",
    "published": "2026-12-25T04:05:44Z",
-   "viewCount": 54,
+   "viewCount": 59,
    "likeCount": 1,
    "favoriteCount": 0,
    "commentCount": 0
@@ -492,7 +492,7 @@
    "youtube_id": "UGNJL82ay4c",
    "title": "The 20-20-20 Rule for Tired Eyes \ud83d\udc40 #shorts",
    "published": "2026-12-24T04:05:46Z",
-   "viewCount": 13,
+   "viewCount": 15,
    "likeCount": 0,
    "favoriteCount": 0,
    "commentCount": 0
@@ -519,7 +519,7 @@
    "youtube_id": "VZyFiS5pmfk",
    "title": "The 24-Hour Rule That Stops Impulse Buys #shorts",
    "published": "2026-12-23T03:35:48Z",
-   "viewCount": 576,
+   "viewCount": 575,
    "likeCount": 6,
    "favoriteCount": 0,
    "commentCount": 0
@@ -564,7 +564,7 @@
    "youtube_id": "VVMsRkNOK88",
    "title": "One Black Blade Cut Bird Deaths by 70% #shorts",
    "published": "2026-12-21T09:41:11Z",
-   "viewCount": 1020,
+   "viewCount": 1021,
    "likeCount": 11,
    "favoriteCount": 0,
    "commentCount": 1
@@ -691,19 +691,19 @@
   {
    "comment_count": 0,
    "id": "7723261499946552584",
-   "like_count": 7,
+   "like_count": 8,
    "share_count": 0,
    "title": "April 1973: the engineer behind the first handheld mobile phone made the first c",
-   "view_count": 225,
+   "view_count": 310,
    "created": "2026-12-25T15:19:35+00:00"
   },
   {
-   "comment_count": 0,
-   "id": "7723174092693769480",
-   "like_count": 1,
    "share_count": 0,
    "title": "Free trials quietly turn into payments when you forget to cancel. Set a reminder",
-   "view_count": 101,
+   "view_count": 125,
+   "comment_count": 0,
+   "id": "7723174092693769480",
+   "like_count": 2,
    "created": "2026-12-25T09:40:09+00:00"
   },
   {
@@ -716,12 +716,12 @@
    "created": "2026-12-25T06:11:56+00:00"
   },
   {
-   "like_count": 0,
-   "share_count": 0,
-   "title": "A 2003 study found the same Y-chromosome pattern in about 8% of men across the f",
    "view_count": 30,
    "comment_count": 0,
    "id": "7722900360125500680",
+   "like_count": 0,
+   "share_count": 0,
+   "title": "A 2003 study found the same Y-chromosome pattern in about 8% of men across the f",
    "created": "2026-12-24T15:57:48+00:00"
   },
   {
@@ -729,7 +729,7 @@
    "like_count": 6,
    "share_count": 0,
    "title": "If an atom's nucleus were a marble, the whole atom would be roughly the size of ",
-   "view_count": 388,
+   "view_count": 389,
    "comment_count": 0,
    "created": "2026-12-24T11:19:57+00:00"
   },
@@ -743,129 +743,129 @@
    "created": "2026-12-24T04:23:21+00:00"
   },
   {
-   "like_count": 11,
-   "share_count": 0,
-   "title": "The ancient Egyptian word for cat was \"miu\", basically the sound cats make. Cats",
    "view_count": 150,
    "comment_count": 0,
    "id": "7722509072779513096",
+   "like_count": 11,
+   "share_count": 0,
+   "title": "The ancient Egyptian word for cat was \"miu\", basically the sound cats make. Cats",
    "created": "2026-12-23T14:39:27+00:00"
   },
   {
-   "comment_count": 0,
-   "id": "7722423838125968658",
-   "like_count": 3,
    "share_count": 0,
    "title": "Part 2 of the ocean video: below about 1,000 m there's no sunlight at all. The T",
    "view_count": 139,
+   "comment_count": 0,
+   "id": "7722423838125968658",
+   "like_count": 3,
    "created": "2026-12-23T09:08:47+00:00"
   },
   {
+   "comment_count": 0,
    "id": "7722338679368273160",
    "like_count": 6,
    "share_count": 0,
    "title": "Want something you don't need? Wait 24 hours before buying it. The urge to buy r",
    "view_count": 141,
-   "comment_count": 0,
    "created": "2026-12-23T03:38:16+00:00"
   },
   {
-   "comment_count": 0,
    "id": "7722132462805060871",
    "like_count": 5,
    "share_count": 0,
    "title": "Neil Armstrong took the first step on the Moon, and Buzz Aldrin has said he took",
    "view_count": 124,
+   "comment_count": 0,
    "created": "2026-12-22T14:18:13+00:00"
   },
   {
+   "id": "7722064533455637768",
+   "like_count": 5,
    "share_count": 0,
    "title": "The whole of Mars has been mapped at about 5 metres per pixel. Most of Earth's o",
    "view_count": 153,
    "comment_count": 1,
-   "id": "7722064533455637768",
-   "like_count": 5,
    "created": "2026-12-22T09:54:38+00:00"
   },
   {
+   "comment_count": 0,
+   "id": "7721963393703300359",
    "like_count": 6,
    "share_count": 0,
    "title": "Divide 72 by the yearly interest rate and you get roughly how many years it take",
    "view_count": 144,
-   "comment_count": 0,
-   "id": "7721963393703300359",
    "created": "2026-12-22T03:22:07+00:00"
   },
   {
+   "id": "7721779129426775303",
    "like_count": 12,
    "share_count": 0,
    "title": "Owls don't have eyeballs: their eyes are long tubes held in place by a ring of b",
    "view_count": 161,
    "comment_count": 0,
-   "id": "7721779129426775303",
    "created": "2026-12-21T15:26:57+00:00"
   },
   {
-   "title": "In a trial at a wind farm in Norway, researchers painted one of the three blades",
-   "view_count": 172,
-   "comment_count": 0,
    "id": "7721690836026543366",
    "like_count": 9,
    "share_count": 0,
+   "title": "In a trial at a wind farm in Norway, researchers painted one of the three blades",
+   "view_count": 173,
+   "comment_count": 0,
    "created": "2026-12-21T09:44:17+00:00"
   },
   {
-   "share_count": 0,
-   "title": "Get 1% better every day and, on paper, you're about 37 times better after a year",
    "view_count": 142,
    "comment_count": 0,
    "id": "7721604122406898962",
    "like_count": 6,
+   "share_count": 0,
+   "title": "Get 1% better every day and, on paper, you're about 37 times better after a year",
    "created": "2026-12-21T04:07:58+00:00"
   },
   {
-   "id": "7721379807245667592",
-   "like_count": 13,
    "share_count": 0,
    "title": "The oldest shark scales are about 450 million years old. The first trees showed ",
    "view_count": 140,
    "comment_count": 0,
+   "id": "7721379807245667592",
+   "like_count": 13,
    "created": "2026-12-20T13:37:19+00:00"
   },
   {
-   "view_count": 162,
    "comment_count": 0,
    "id": "7721299019078651154",
    "like_count": 8,
    "share_count": 0,
    "title": "In the late 1700s, two Scottish doctors, John Aitken and James Jeffray, came up ",
+   "view_count": 162,
    "created": "2026-12-20T08:24:00+00:00"
   },
   {
-   "id": "7721221382591302964",
-   "like_count": 8,
-   "share_count": 0,
    "title": "Two ways to pay off debt: the avalanche (extra money to the highest interest fir",
    "view_count": 152,
    "comment_count": 0,
+   "id": "7721221382591302964",
+   "like_count": 8,
+   "share_count": 0,
    "created": "2026-12-20T03:22:41+00:00"
   },
   {
-   "title": "Pay only the minimum on a $5,000 credit card at about 22% interest and it can ta",
-   "view_count": 154,
    "comment_count": 0,
    "id": "7721095893058866450",
    "like_count": 6,
    "share_count": 0,
+   "title": "Pay only the minimum on a $5,000 credit card at about 22% interest and it can ta",
+   "view_count": 154,
    "created": "2026-12-19T19:15:41+00:00"
   },
   {
-   "comment_count": 0,
-   "id": "7720930962397236498",
-   "like_count": 5,
    "share_count": 0,
    "title": "For a few days in July 2011, Apple had more cash than the U.S. government! Durin",
    "view_count": 143,
+   "comment_count": 0,
+   "id": "7720930962397236498",
+   "like_count": 5,
    "created": "2026-12-19T08:35:37+00:00"
   }
  ]
