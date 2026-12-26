@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T02:08:54.420821+00:00",
+ "updated": "2026-12-26T09:20:21.132648+00:00",
  "videos": [
   {
    "post": "2026-12-17-pm-sea-otters",
@@ -324,7 +324,7 @@
    "youtube_id": "Rq0TAEDiZjo",
    "instagram_id": "17885740653543834",
    "youtube": {
-    "viewCount": 13,
+    "viewCount": 15,
     "likeCount": 0,
     "favoriteCount": 0,
     "commentCount": 0
@@ -375,7 +375,7 @@
    "youtube_id": "SaYMzzbeyYk",
    "instagram_id": "18161520970549869",
    "youtube": {
-    "viewCount": 25,
+    "viewCount": 27,
     "likeCount": 0,
     "favoriteCount": 0,
     "commentCount": 0
@@ -392,13 +392,47 @@
    "youtube_id": "TcoC_p93PTc",
    "instagram_id": "18188878729380591",
    "youtube": {
-    "viewCount": 19,
+    "viewCount": 28,
     "likeCount": 0,
     "favoriteCount": 0,
     "commentCount": 0
    },
    "instagram": {
     "like_count": 1,
+    "comments_count": 0
+   }
+  },
+  {
+   "post": "2026-12-26-am-vampire-squid",
+   "slot": "am03",
+   "time": "2026-12-26T03:50:00Z",
+   "youtube_id": "JnKrfeYoHsA",
+   "instagram_id": "18029509307933491",
+   "youtube": {
+    "viewCount": 4,
+    "likeCount": 0,
+    "favoriteCount": 0,
+    "commentCount": 0
+   },
+   "instagram": {
+    "like_count": 2,
+    "comments_count": 0
+   }
+  },
+  {
+   "post": "2026-12-26-mid-seizure",
+   "slot": "mid09",
+   "time": "2026-12-26T09:20:00Z",
+   "youtube_id": "aK4f9zeEd0Y",
+   "instagram_id": "18119291942154171",
+   "youtube": {
+    "viewCount": 0,
+    "likeCount": 0,
+    "favoriteCount": 0,
+    "commentCount": 0
+   },
+   "instagram": {
+    "like_count": 0,
     "comments_count": 0
    }
   },
@@ -435,10 +469,28 @@
  ],
  "youtube_all": [
   {
+   "youtube_id": "aK4f9zeEd0Y",
+   "title": "If Someone Has a Seizure, Do This",
+   "published": "2026-12-26T09:20:55Z",
+   "viewCount": 0,
+   "likeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  {
+   "youtube_id": "JnKrfeYoHsA",
+   "title": "The Vampire Squid Isn't Even a Squid",
+   "published": "2026-12-26T03:50:40Z",
+   "viewCount": 4,
+   "likeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  {
    "youtube_id": "TcoC_p93PTc",
    "title": "The First Mobile Call Was a Brag to a Rival",
    "published": "2026-12-25T15:05:46Z",
-   "viewCount": 19,
+   "viewCount": 28,
    "likeCount": 0,
    "favoriteCount": 0,
    "commentCount": 0
@@ -456,7 +508,7 @@
    "youtube_id": "SaYMzzbeyYk",
    "title": "Free Trials Are Built for You to Forget",
    "published": "2026-12-25T09:36:00Z",
-   "viewCount": 25,
+   "viewCount": 27,
    "likeCount": 0,
    "favoriteCount": 0,
    "commentCount": 0
@@ -483,7 +535,7 @@
    "youtube_id": "Rq0TAEDiZjo",
    "title": "If the Nucleus Were a Marble, the Atom Is a Stadium #shorts",
    "published": "2026-12-24T09:35:42Z",
-   "viewCount": 13,
+   "viewCount": 15,
    "likeCount": 0,
    "favoriteCount": 0,
    "commentCount": 0
@@ -689,93 +741,102 @@
  ],
  "tiktok_recent": [
   {
+   "id": "7723458003776703762",
+   "like_count": 5,
+   "share_count": 1,
+   "title": "",
+   "view_count": 128,
    "comment_count": 0,
+   "created": "2026-12-26T04:01:48+00:00"
+  },
+  {
    "id": "7723261499946552584",
-   "like_count": 8,
+   "like_count": 9,
    "share_count": 0,
    "title": "April 1973: the engineer behind the first handheld mobile phone made the first c",
-   "view_count": 310,
+   "view_count": 398,
+   "comment_count": 0,
    "created": "2026-12-25T15:19:35+00:00"
   },
   {
-   "share_count": 0,
-   "title": "Free trials quietly turn into payments when you forget to cancel. Set a reminder",
-   "view_count": 125,
    "comment_count": 0,
    "id": "7723174092693769480",
-   "like_count": 2,
+   "like_count": 3,
+   "share_count": 0,
+   "title": "Free trials quietly turn into payments when you forget to cancel. Set a reminder",
+   "view_count": 207,
    "created": "2026-12-25T09:40:09+00:00"
   },
   {
+   "title": "A mammal that lays eggs, sweats milk, has no stomach, packs venom... and glows u",
+   "view_count": 407,
    "comment_count": 0,
    "id": "7723120447759322386",
    "like_count": 33,
    "share_count": 0,
-   "title": "A mammal that lays eggs, sweats milk, has no stomach, packs venom... and glows u",
-   "view_count": 407,
    "created": "2026-12-25T06:11:56+00:00"
   },
   {
+   "share_count": 0,
+   "title": "A 2003 study found the same Y-chromosome pattern in about 8% of men across the f",
    "view_count": 30,
    "comment_count": 0,
    "id": "7722900360125500680",
    "like_count": 0,
-   "share_count": 0,
-   "title": "A 2003 study found the same Y-chromosome pattern in about 8% of men across the f",
    "created": "2026-12-24T15:57:48+00:00"
   },
   {
+   "comment_count": 0,
    "id": "7722828741474716946",
    "like_count": 6,
    "share_count": 0,
    "title": "If an atom's nucleus were a marble, the whole atom would be roughly the size of ",
    "view_count": 389,
-   "comment_count": 0,
    "created": "2026-12-24T11:19:57+00:00"
   },
   {
+   "share_count": 0,
+   "title": "Every 20 minutes, look at something 20 feet (about 6 m) away for 20 seconds. Scr",
    "view_count": 425,
    "comment_count": 0,
    "id": "7722721352993541383",
    "like_count": 16,
-   "share_count": 0,
-   "title": "Every 20 minutes, look at something 20 feet (about 6 m) away for 20 seconds. Scr",
    "created": "2026-12-24T04:23:21+00:00"
   },
   {
+   "title": "The ancient Egyptian word for cat was \"miu\", basically the sound cats make. Cats",
    "view_count": 150,
    "comment_count": 0,
    "id": "7722509072779513096",
    "like_count": 11,
    "share_count": 0,
-   "title": "The ancient Egyptian word for cat was \"miu\", basically the sound cats make. Cats",
    "created": "2026-12-23T14:39:27+00:00"
   },
   {
+   "like_count": 3,
    "share_count": 0,
    "title": "Part 2 of the ocean video: below about 1,000 m there's no sunlight at all. The T",
    "view_count": 139,
    "comment_count": 0,
    "id": "7722423838125968658",
-   "like_count": 3,
    "created": "2026-12-23T09:08:47+00:00"
   },
   {
+   "title": "Want something you don't need? Wait 24 hours before buying it. The urge to buy r",
+   "view_count": 141,
    "comment_count": 0,
    "id": "7722338679368273160",
    "like_count": 6,
    "share_count": 0,
-   "title": "Want something you don't need? Wait 24 hours before buying it. The urge to buy r",
-   "view_count": 141,
    "created": "2026-12-23T03:38:16+00:00"
   },
   {
+   "view_count": 124,
+   "comment_count": 0,
    "id": "7722132462805060871",
    "like_count": 5,
    "share_count": 0,
    "title": "Neil Armstrong took the first step on the Moon, and Buzz Aldrin has said he took",
-   "view_count": 124,
-   "comment_count": 0,
    "created": "2026-12-22T14:18:13+00:00"
   },
   {
@@ -788,12 +849,12 @@
    "created": "2026-12-22T09:54:38+00:00"
   },
   {
-   "comment_count": 0,
-   "id": "7721963393703300359",
    "like_count": 6,
    "share_count": 0,
    "title": "Divide 72 by the yearly interest rate and you get roughly how many years it take",
    "view_count": 144,
+   "comment_count": 0,
+   "id": "7721963393703300359",
    "created": "2026-12-22T03:22:07+00:00"
   },
   {
@@ -806,16 +867,16 @@
    "created": "2026-12-21T15:26:57+00:00"
   },
   {
-   "id": "7721690836026543366",
    "like_count": 9,
    "share_count": 0,
    "title": "In a trial at a wind farm in Norway, researchers painted one of the three blades",
    "view_count": 173,
    "comment_count": 0,
+   "id": "7721690836026543366",
    "created": "2026-12-21T09:44:17+00:00"
   },
   {
-   "view_count": 142,
+   "view_count": 143,
    "comment_count": 0,
    "id": "7721604122406898962",
    "like_count": 6,
@@ -842,31 +903,22 @@
    "created": "2026-12-20T08:24:00+00:00"
   },
   {
-   "title": "Two ways to pay off debt: the avalanche (extra money to the highest interest fir",
-   "view_count": 152,
-   "comment_count": 0,
    "id": "7721221382591302964",
    "like_count": 8,
    "share_count": 0,
+   "title": "Two ways to pay off debt: the avalanche (extra money to the highest interest fir",
+   "view_count": 152,
+   "comment_count": 0,
    "created": "2026-12-20T03:22:41+00:00"
   },
   {
+   "title": "Pay only the minimum on a $5,000 credit card at about 22% interest and it can ta",
+   "view_count": 154,
    "comment_count": 0,
    "id": "7721095893058866450",
    "like_count": 6,
    "share_count": 0,
-   "title": "Pay only the minimum on a $5,000 credit card at about 22% interest and it can ta",
-   "view_count": 154,
    "created": "2026-12-19T19:15:41+00:00"
-  },
-  {
-   "share_count": 0,
-   "title": "For a few days in July 2011, Apple had more cash than the U.S. government! Durin",
-   "view_count": 143,
-   "comment_count": 0,
-   "id": "7720930962397236498",
-   "like_count": 5,
-   "created": "2026-12-19T08:35:37+00:00"
   }
  ]
 }
