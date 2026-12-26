@@ -6,7 +6,7 @@ The channel owner asked for this: **make 3 new Shorts every day (early morning, 
 - Videos are sometimes made days ahead (e.g. 26-31 Dec were made on 25 Dec). If `posts/<today>-*.json` already holds today's 3 Shorts (and, on Saturdays, the long-form), don't make new ones: check yesterday's `*.result.json` for posting errors, update stats, and send the owner the summary (with the TikTok captions from those posts).
 
 ## 1. Set up (fresh container)
-- Repository: `mpsidehustles21-lgtm/Stickfacts` (attach with push access, clone to `/home/user/stickfacts-repo`).
+- Repository: `Rosehood-Industries-techdev/Stickfacts` (attach with push access, clone to `/home/user/stickfacts-repo`).
 - Voice + tools: run `bash engine/tools/setup.sh` (natural voice Chatterbox Turbo in `/home/user/cbenv`, Kokoro fallback; the background generator it also installs is no longer needed for videos; ~10-15 min). Needs Hugging Face access, which this environment allows. Use `HF_HUB_DISABLE_XET=1` for any Hugging Face download.
 - Rendering: Playwright + Chromium are pre-installed; `ffmpeg` too.
 

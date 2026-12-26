@@ -23,7 +23,7 @@ You'll create a free Google Cloud project, get 3 keys, and save them as GitHub s
 4. **Exchange authorization code for tokens** -> copy the **Refresh token**.
 
 ## C. Save them in GitHub
-github.com/mpsidehustles21-lgtm/StickFacts -> Settings -> Secrets and variables -> Actions -> **New repository secret**, three times:
+github.com/Rosehood-Industries-techdev/StickFacts -> Settings -> Secrets and variables -> Actions -> **New repository secret**, three times:
 - `YT_CLIENT_ID`
 - `YT_CLIENT_SECRET`
 - `YT_REFRESH_TOKEN`

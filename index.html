@@ -16,12 +16,12 @@ code{display:block;word-break:break-all;background:#111;color:#F2B705;padding:14
 <div id="tt"></div>
 </div>
 <script>
-const REDIRECT="https://mpsidehustles21-lgtm.github.io/Stickfacts/";
+const REDIRECT="https://rosehood-industries-techdev.github.io/Stickfacts/";
 const q=new URLSearchParams(location.search), box=document.getElementById("tt");
 if(q.get("code")){
   box.innerHTML=`<h2>✅ TikTok sign-in worked</h2><p>Your code (works once, for a few minutes):</p><code id="c"></code>
   <button id="cp">Copy code</button><p class="muted">Scopes granted: <span id="s"></span></p>
-  <p>Next: open <a href="https://github.com/mpsidehustles21-lgtm/Stickfacts/actions/workflows/tiktok-connect.yml">Connect TikTok on GitHub</a>, click <b>Run workflow</b>, paste the code and run it. Do not share the code in chat.</p>`;
+  <p>Next: open <a href="https://github.com/Rosehood-Industries-techdev/Stickfacts/actions/workflows/tiktok-connect.yml">Connect TikTok on GitHub</a>, click <b>Run workflow</b>, paste the code and run it. Do not share the code in chat.</p>`;
   document.getElementById("c").textContent=q.get("code");
   document.getElementById("s").textContent=q.get("scopes")||"";
   document.getElementById("cp").onclick=()=>{navigator.clipboard.writeText(q.get("code"));document.getElementById("cp").textContent="Copied ✔"};

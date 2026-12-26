@@ -6,7 +6,7 @@ import post
 r = post.http("POST", "https://open.tiktokapis.com/v2/oauth/token/", {
     "client_key": os.environ["TT_CLIENT_KEY"], "client_secret": os.environ["TT_CLIENT_SECRET"],
     "code": os.environ["TT_CODE"].strip(), "grant_type": "authorization_code",
-    "redirect_uri": "https://mpsidehustles21-lgtm.github.io/Stickfacts/"})
+    "redirect_uri": "https://rosehood-industries-techdev.github.io/Stickfacts/"})
 if "refresh_token" not in r:
     sys.exit(f"TikTok sign-in failed: {r.get('error')} {r.get('error_description')} (codes work once, for a few minutes)")
 with open(os.path.join(os.environ["RUNNER_TEMP"], "tt_new_refresh"), "w") as fh:
